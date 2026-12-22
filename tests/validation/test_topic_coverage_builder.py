@@ -202,7 +202,7 @@ def test_catalog_adopted_counts_and_raw_only_legacy_not_adopted():
     gt_12m = [cell for cell in cells.values() if cell["attribute_id"] == "google-trends-12m"]
     gt_5y = [cell for cell in cells.values() if cell["attribute_id"] == "google-trends-5y"]
     assert sum(cell["progress_state"] == "covered" for cell in gt_12m) == 23
-    assert sum(cell["progress_state"] == "covered" for cell in gt_5y) == 47
+    assert sum(cell["progress_state"] == "covered" for cell in gt_5y) == 49
 
     query_by_id = {query["query_id"]: query for query in _query_registry()}
     for compound_id in LEGACY_12M_COMPOUNDS:
@@ -252,19 +252,23 @@ def test_catalog_adopted_counts_and_raw_only_legacy_not_adopted():
 
     # The extra CBX general queries are also not collapsed into the canonical
     # CBX cell: their 12m legacy run stays reconciliation-required and their
-    # 5y cells have no attempt.
+    # 5y cells are covered by the current-study runs.
     assert cells[
         ("compound_cbx", "google-trends", "google-trends-12m", "cbx-cannabinoid-ja")
     ]["progress_state"] == "reconciliation_required"
     assert cells[
         ("compound_cbx", "google-trends", "google-trends-12m", "cbx-cannabis-ja")
     ]["progress_state"] == "reconciliation_required"
-    assert cells[
-        ("compound_cbx", "google-trends", "google-trends-5y", "cbx-cannabinoid-ja")
-    ]["progress_state"] == "unperformed"
-    assert cells[
-        ("compound_cbx", "google-trends", "google-trends-5y", "cbx-cannabis-ja")
-    ]["progress_state"] == "unperformed"
+    for query_id, run_id in (
+        ("cbx-cannabinoid-ja", "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y"),
+        ("cbx-cannabis-ja", "20261222T134746Z-google-trends-cbx-cannabis-ja-5y"),
+    ):
+        cell = cells[
+            ("compound_cbx", "google-trends", "google-trends-5y", query_id)
+        ]
+        assert cell["progress_state"] == "covered"
+        assert [attempt["run_id"] for attempt in cell["attempts"]] == [run_id]
+        assert cell["attempts"][0]["adoption_state"] == "adopted"
 
 
 def test_youtube_seven_no_videos_and_two_partial_stay_distinct():

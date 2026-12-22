@@ -15,13 +15,13 @@
   ],
   "baseline": {
     "cell_count": 259,
-    "covered": 125,
+    "covered": 127,
     "partial": 2,
     "reconciliation_required": 19,
     "reinvestigation_needed": 53,
-    "unperformed": 60,
+    "unperformed": 58,
     "not_applicable": 0,
-    "gap_cell_count": 132
+    "gap_cell_count": 130
   },
   "summary": {
     "disposition_counts": {
@@ -29,12 +29,12 @@
       "source_record_unverified": 7,
       "request_failure_unresolved": 2,
       "no_result_review_required": 53,
-      "unperformed_in_scope": 60,
+      "unperformed_in_scope": 58,
       "unresolved_requires_review": 0
     },
     "planning_state_counts": {
       "review_required": 72,
-      "unplanned": 60
+      "unplanned": 58
     }
   },
   "dispositions": [
@@ -1098,50 +1098,6 @@
       ],
       "evidence_refs": [
         "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261001T132500Z-google-trends-disambiguated/run_metadata.json",
-        "datasets/cannabinoid-raw-collection/methodology.md",
-        "datasets/cannabinoid-raw-collection/methodology.md#L44",
-        "metadata/queries/query-registry.json"
-      ]
-    },
-    {
-      "compound_id": "compound_cbx",
-      "source_id": "google-trends",
-      "attribute_id": "google-trends-5y",
-      "query_id": "cbx-cannabinoid-ja",
-      "matrix_progress_state": "unperformed",
-      "disposition": "unperformed_in_scope",
-      "resolution": "unresolved",
-      "triage_phase": "phase_4_plan_unperformed_gaps",
-      "planning_state": "unplanned",
-      "reason_code": "no_recorded_attempt",
-      "next_action": "prepare_source_specific_plan_after_policy_check",
-      "source_outcomes": [],
-      "adoption_states": [],
-      "observation_units": [],
-      "retention_states": [],
-      "evidence_refs": [
-        "datasets/cannabinoid-raw-collection/methodology.md",
-        "datasets/cannabinoid-raw-collection/methodology.md#L44",
-        "metadata/queries/query-registry.json"
-      ]
-    },
-    {
-      "compound_id": "compound_cbx",
-      "source_id": "google-trends",
-      "attribute_id": "google-trends-5y",
-      "query_id": "cbx-cannabis-ja",
-      "matrix_progress_state": "unperformed",
-      "disposition": "unperformed_in_scope",
-      "resolution": "unresolved",
-      "triage_phase": "phase_4_plan_unperformed_gaps",
-      "planning_state": "unplanned",
-      "reason_code": "no_recorded_attempt",
-      "next_action": "prepare_source_specific_plan_after_policy_check",
-      "source_outcomes": [],
-      "adoption_states": [],
-      "observation_units": [],
-      "retention_states": [],
-      "evidence_refs": [
         "datasets/cannabinoid-raw-collection/methodology.md",
         "datasets/cannabinoid-raw-collection/methodology.md#L44",
         "metadata/queries/query-registry.json"

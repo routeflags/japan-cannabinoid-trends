@@ -4,13 +4,13 @@
   "spec": "docs/plans/20261013f.md §15 (local plan; not tracked)",
   "target_root": "datasets",
   "include_private": false,
-  "count": 832,
+  "count": 842,
   "extra_count": 44,
   "raw_modified": false,
   "state_summary": {
     "absent": 15,
     "ignored": 1,
-    "tracked": 860
+    "tracked": 870
   },
   "entries": [
     {
@@ -5834,6 +5834,86 @@
       "unchanged": true
     },
     {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/artifact-manifest.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "86317b480ab727046f99d81180560132029297a1db9997821d84c1a5161bcd06",
+      "sha256_after": "86317b480ab727046f99d81180560132029297a1db9997821d84c1a5161bcd06",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/payload.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "60e1f00a8fa105fbf986036cf8a30a30ffcfb65ba8bea3964640cda720f8b65b",
+      "sha256_after": "60e1f00a8fa105fbf986036cf8a30a30ffcfb65ba8bea3964640cda720f8b65b",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/records_cbx-カンナビノイド.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "0c53e6efc352d773a5b19ec24d004416d83a25529f2cd46664d19a35cfac2010",
+      "sha256_after": "0c53e6efc352d773a5b19ec24d004416d83a25529f2cd46664d19a35cfac2010",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/run_metadata.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "fd8781d8397d65fe283db00744516b257ad0666b2cefdbabb1e05e04cc6154db",
+      "sha256_after": "fd8781d8397d65fe283db00744516b257ad0666b2cefdbabb1e05e04cc6154db",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/artifact-manifest.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "40fbfa4ae9150f0b55799e7c4d72b4082aa702504eebd20a38e0e33cca2568ca",
+      "sha256_after": "40fbfa4ae9150f0b55799e7c4d72b4082aa702504eebd20a38e0e33cca2568ca",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/payload.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "306557b6e750fe2e0dc369ad230171791ead14a4ecc8b9cf1c1026a38ed56475",
+      "sha256_after": "306557b6e750fe2e0dc369ad230171791ead14a4ecc8b9cf1c1026a38ed56475",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/records_cbx-大麻.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "76b2c0efea4bf442ea4ca8c72e69b9cf73396efa9855c4ea9669d949cc68c2e2",
+      "sha256_after": "76b2c0efea4bf442ea4ca8c72e69b9cf73396efa9855c4ea9669d949cc68c2e2",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/run_metadata.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "3f5a67dc929ea8df8148f726fbe5fff681a19d4e60f252bc1b081a67972cd6fa",
+      "sha256_after": "3f5a67dc929ea8df8148f726fbe5fff681a19d4e60f252bc1b081a67972cd6fa",
+      "unchanged": true
+    },
+    {
       "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/README.md",
       "exists": true,
       "state": "tracked",
@@ -5849,8 +5929,8 @@
       "state": "tracked",
       "tracked": true,
       "ignored": false,
-      "sha256": "56fa165267156c8d31a48d479975a3a4fa2f2a5a3ac7cba4bf6551e0c6305c35",
-      "sha256_after": "56fa165267156c8d31a48d479975a3a4fa2f2a5a3ac7cba4bf6551e0c6305c35",
+      "sha256": "8976280054f4ee19efe39cb07b8e137b957bdd9946757e881273398bf58d4c43",
+      "sha256_after": "8976280054f4ee19efe39cb07b8e137b957bdd9946757e881273398bf58d4c43",
       "unchanged": true
     },
     {
@@ -5859,8 +5939,8 @@
       "state": "tracked",
       "tracked": true,
       "ignored": false,
-      "sha256": "95b2296f51ea7a4946839ce0ceee449013b81badf1457678e83fe2385cd41ead",
-      "sha256_after": "95b2296f51ea7a4946839ce0ceee449013b81badf1457678e83fe2385cd41ead",
+      "sha256": "a2a0767c7dd0f7e02bc055cd077f1a14c9cff1b09958302802f3e725a8d714d9",
+      "sha256_after": "a2a0767c7dd0f7e02bc055cd077f1a14c9cff1b09958302802f3e725a8d714d9",
       "unchanged": true
     },
     {
@@ -6851,6 +6931,26 @@
       "ignored": false,
       "sha256": "a3acec39cc0d282af706209406367ca3270a4fc586662e4ee077c79678eaaefe",
       "sha256_after": "a3acec39cc0d282af706209406367ca3270a4fc586662e4ee077c79678eaaefe",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/metadata/plans/gt-5y-cbx-cannabinoid-ja-20261222.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "5ebea497df1ae33d5fd525ec4e586265c4d555d7bd82cb7875934bb77d7afdf8",
+      "sha256_after": "5ebea497df1ae33d5fd525ec4e586265c4d555d7bd82cb7875934bb77d7afdf8",
+      "unchanged": true
+    },
+    {
+      "path": "datasets/cannabinoid-raw-collection/metadata/plans/gt-5y-cbx-cannabis-ja-20261222.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "42533b8151e1728cd9bb7ce78680c06258ddef22a180c0bbf1a0122b6091e154",
+      "sha256_after": "42533b8151e1728cd9bb7ce78680c06258ddef22a180c0bbf1a0122b6091e154",
       "unchanged": true
     },
     {
@@ -7979,8 +8079,8 @@
       "state": "tracked",
       "tracked": true,
       "ignored": false,
-      "sha256": "cb06315ec6fbe978ce14c02aa0207a9957c4fe92875315f664cf20483e5f85df",
-      "sha256_after": "cb06315ec6fbe978ce14c02aa0207a9957c4fe92875315f664cf20483e5f85df",
+      "sha256": "8fb07cbbe8159b7768f8dd10bef4224948a6be9f5eac1de52ddb288b2155e515",
+      "sha256_after": "8fb07cbbe8159b7768f8dd10bef4224948a6be9f5eac1de52ddb288b2155e515",
       "unchanged": true
     },
     {

@@ -5,8 +5,8 @@
     "collection-run-v1"
   ],
   "datasets_root": "data",
-  "manifest_count": 155,
-  "count": 251,
+  "manifest_count": 157,
+  "count": 255,
   "errors": [],
   "entries": [
     {
@@ -3355,6 +3355,76 @@
       "path": "data/raw/google_trends/20261205T080838Z-google-trends-cannabinoid-raw-collection/records_thcjd-o-acetate.json",
       "derived_from": [
         "20261205T080838Z-google-trends-cannabinoid-raw-collection-payload-json"
+      ]
+    },
+    {
+      "artifact_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y-payload-json",
+      "study_id": "cannabinoid-raw-collection",
+      "run_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y",
+      "source_id": "google-trends",
+      "compound_id": "compound_cbx",
+      "query_id": "cbx-cannabinoid-ja",
+      "window_id": "2021-12-19_2026-12-20",
+      "artifact_type": "raw_response",
+      "format": "json",
+      "schema_id": "google-trends-mcp-tool-result-v1",
+      "layer": "raw",
+      "record_count": 262,
+      "completeness": "complete",
+      "path": "data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/payload.json"
+    },
+    {
+      "artifact_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y-records-cbx-カンナビノイド-json",
+      "study_id": "cannabinoid-raw-collection",
+      "run_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y",
+      "source_id": "google-trends",
+      "compound_id": "compound_cbx",
+      "query_id": "cbx-cannabinoid-ja",
+      "window_id": "2021-12-19_2026-12-20",
+      "artifact_type": "timeseries",
+      "format": "json",
+      "schema_id": "google-trends-interest-over-time-v1",
+      "layer": "raw",
+      "record_count": 262,
+      "completeness": "complete",
+      "path": "data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/records_cbx-カンナビノイド.json",
+      "derived_from": [
+        "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y-payload-json"
+      ]
+    },
+    {
+      "artifact_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-payload-json",
+      "study_id": "cannabinoid-raw-collection",
+      "run_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y",
+      "source_id": "google-trends",
+      "compound_id": "compound_cbx",
+      "query_id": "cbx-cannabis-ja",
+      "window_id": "2021-12-19_2026-12-20",
+      "artifact_type": "raw_response",
+      "format": "json",
+      "schema_id": "google-trends-mcp-tool-result-v1",
+      "layer": "raw",
+      "record_count": 262,
+      "completeness": "complete",
+      "path": "data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/payload.json"
+    },
+    {
+      "artifact_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-records-cbx-大麻-json",
+      "study_id": "cannabinoid-raw-collection",
+      "run_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y",
+      "source_id": "google-trends",
+      "compound_id": "compound_cbx",
+      "query_id": "cbx-cannabis-ja",
+      "window_id": "2021-12-19_2026-12-20",
+      "artifact_type": "timeseries",
+      "format": "json",
+      "schema_id": "google-trends-interest-over-time-v1",
+      "layer": "raw",
+      "record_count": 262,
+      "completeness": "complete",
+      "path": "data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/records_cbx-大麻.json",
+      "derived_from": [
+        "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-payload-json"
       ]
     },
     {

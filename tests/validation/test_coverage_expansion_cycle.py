@@ -117,12 +117,12 @@ def test_baseline_matches_the_committed_matrix():
         "gap_cell_count": sum(counts[state] for state in GAP_STATES),
     }
     assert baseline["cell_count"] == 259
-    assert baseline["covered"] == 125
+    assert baseline["covered"] == 127
     assert baseline["partial"] == 2
     assert baseline["reconciliation_required"] == 19
     assert baseline["reinvestigation_needed"] == 53
-    assert baseline["unperformed"] == 60
-    assert baseline["gap_cell_count"] == 132
+    assert baseline["unperformed"] == 58
+    assert baseline["gap_cell_count"] == 130
 
 
 def test_every_gap_and_reconciliation_cell_gets_one_disposition():
@@ -134,7 +134,7 @@ def test_every_gap_and_reconciliation_cell_gets_one_disposition():
         if cell["progress_state"] in GAP_STATES
     }
     actual = [_disposition_key(row) for row in cycle["dispositions"]]
-    assert len(actual) == len(set(actual)) == 132
+    assert len(actual) == len(set(actual)) == 130
     assert set(actual) == expected
 
     covered_or_partial = {
@@ -241,7 +241,7 @@ def test_unperformed_cells_are_documented_but_remain_unplanned():
         for row in cycle["dispositions"]
         if row["matrix_progress_state"] == "unperformed"
     ]
-    assert len(rows) == 60
+    assert len(rows) == 58
     for row in rows:
         assert row["disposition"] == "unperformed_in_scope"
         assert row["resolution"] == "unresolved"
@@ -259,7 +259,6 @@ def test_unperformed_cells_are_documented_but_remain_unplanned():
 
     assert Counter(row["source_id"] for row in rows) == {
         "x": 58,
-        "google-trends": 2,
     }
     assert len({row["compound_id"] for row in rows if row["source_id"] == "x"}) == 56
 
@@ -281,7 +280,7 @@ def test_summary_counts_match_the_dispositions():
     }
     assert cycle["summary"]["planning_state_counts"] == {
         "review_required": 72,
-        "unplanned": 60,
+        "unplanned": 58,
     }
 
 

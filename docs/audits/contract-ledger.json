@@ -3,7 +3,7 @@
   "generated_by": "validation.cli contract-ledger",
   "summary": {
     "contract_count": 45,
-    "document_count": 45,
+    "document_count": 46,
     "by_kind": {
       "gate_contract": 7,
       "interface_contract": 3,
@@ -576,6 +576,12 @@
     },
     {
       "path": "metadata/windows/2021-12-05_2026-11-29.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/windows/2021-12-19_2026-12-20.json",
       "kind": "registry_document",
       "schema_contract": "temporal-window-v1",
       "exists": true
