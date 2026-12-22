@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "record": "publication_review_evidence",
+  "artifact_id": "research-delta8-thcb",
+  "recorded_at": "2026-12-05",
+  "integrity": "verified",
+  "citations": {
+    "integrity": [
+      "sha256(publication/research_delta8-thcb.html, 2026-12-05) = 34e34a4e1ad764d252647613cfd7a102165c5aa9a47da26bd6fb5974e74f0d4c"
+    ],
+    "publication_contract": [
+      "validation.cli audit-publication（2026-12-05）: 4 ページ追加後も exit 0。本 artifact の PC-2（run 参照）finding は無く、PC-7 は本 envelope の存在と hash 固定を検査する。",
+      "run 参照はすべて metadata/data-catalog.json に存在する run id のみ。quarantine の run id はページに記載しない。"
+    ],
+    "content_review": [
+      "ページは収集状態のみを記載し、系列値・平均・ピーク・図を持たない（ページのスコープ宣言どおり）。",
+      "5年・12ヶ月の状態、run id、収集開始時刻、週数、宣言窓を run_metadata.json（execution.returned_count / temporal_provenance / collection_started_at）と照合し一致を確認した。12ヶ月の先行試行（HTTP 429）のため .quarantine/ 保持は本 worktree で実物を確認できなかった。",
+      "YouTube 未収集・X 設計外は 0 件の観測ではないと明記した。",
+      "登録と同一性は ISS-20261111-TAX-041（compound_identity_unverified）に従い、識別子・規制状態を主張しない。",
+      "C3 内容レビューは C1〜C45（metadata/publication/content-review-checklist.json v1.0.0）の 45 項目を本ページと run 記録・窓登録・query レジストリに照合し、evidence.content_review に記録した（pass 20 / not_applicable 25）。not_applicable は本ページが系列値・平均・ピーク・共通スケール・図を持たず検査対象が無い項目で、確認していない検査を pass として記録していない。"
+    ],
+    "raw_evidence": [
+      "5年 run: datasets/cannabinoid-raw-collection/data/raw/google_trends/ の各 run ディレクトリ（run_metadata.json / records_*.json / artifact-manifest.json）。",
+      "12ヶ月: 採用 run 20261205T075500Z-google-trends-cannabinoid-raw-collection。"
+    ]
+  },
+  "content_review": {
+    "checklist_id": "publication-content-review-c1-c45",
+    "checklist_version": "1.0.0",
+    "artifact_sha256": "34e34a4e1ad764d252647613cfd7a102165c5aa9a47da26bd6fb5974e74f0d4c",
+    "reviewer": "Delta agent (owner instruction: レビューOK, 2026-12-05)",
+    "reviewed_at": "2026-12-05",
+    "items": [
+      {
+        "id": "C1",
+        "verdict": "not_applicable",
+        "basis": "12ヶ月共通スケール（compare_terms）run が無く、平均値は掲載していない。単独系列の平均も掲載しない。"
+      },
+      {
+        "id": "C2",
+        "verdict": "not_applicable",
+        "basis": "12ヶ月共通スケールの中央値・最大・最大の日付はいずれも掲載していない。"
+      },
+      {
+        "id": "C3",
+        "verdict": "not_applicable",
+        "basis": "12ヶ月共通スケールの非ゼロ点は掲載していない。"
+      },
+      {
+        "id": "C4",
+        "verdict": "not_applicable",
+        "basis": "3ヶ月の窓を扱っておらず、3ヶ月共通スケールの平均値を掲載していない。"
+      },
+      {
+        "id": "C5",
+        "verdict": "not_applicable",
+        "basis": "3ヶ月共通スケールの中央値・最大・最大の日付は掲載していない。"
+      },
+      {
+        "id": "C6",
+        "verdict": "not_applicable",
+        "basis": "3ヶ月共通スケールの非ゼロ点の数・分布は掲載していない。"
+      },
+      {
+        "id": "C7",
+        "verdict": "not_applicable",
+        "basis": "5年共通スケール（compare_terms）run が無く、共通スケールの値は掲載していない。単独系列の値で代用していない。"
+      },
+      {
+        "id": "C8",
+        "verdict": "not_applicable",
+        "basis": "12ヶ月の採用系列はあるが、平均・ピーク・初出・非ゼロ週はいずれも掲載していない（週数のみ記載）。"
+      },
+      {
+        "id": "C9",
+        "verdict": "not_applicable",
+        "basis": "5年の採用系列はあるが、平均・ピーク・初出・非ゼロ週はいずれも掲載していない（週数のみ記載）。"
+      },
+      {
+        "id": "C10",
+        "verdict": "not_applicable",
+        "basis": "YouTube は未収集（run なし）で、返却件数・実行状態を掲載していない。"
+      },
+      {
+        "id": "C11",
+        "verdict": "not_applicable",
+        "basis": "YouTube を収集していないため、観測した公開日範囲・半開区間の記載は無い。"
+      },
+      {
+        "id": "C12",
+        "verdict": "pass",
+        "basis": "5年節の要求条件（JP / today 5-y / 単独系列）・query_id・収集開始時刻は run_metadata.json の temporal_provenance.submitted_parameters（geo JP / timeframe today 5-y）・query_provenance.query_id・collection_started_at（2026-12-05T08:07:42Z）と一致する（2026-12-05 に照合）。 12ヶ月節も要求条件 today 12-m / geo JP で run_metadata.json の submitted_parameters と一致する。"
+      },
+      {
+        "id": "C13",
+        "verdict": "pass",
+        "basis": "12ヶ月節の「読み方」が、値は要求内の最大検索量を 100 とした相対指数であり絶対検索数ではないと明記している。"
+      },
+      {
+        "id": "C14",
+        "verdict": "pass",
+        "basis": "共通スケール節の「代替」欄が「なし（単独系列の値を共通スケールへ換算しない）」と明記し、単独系列と共通スケールを換算しないことを示している。"
+      },
+      {
+        "id": "C15",
+        "verdict": "not_applicable",
+        "basis": "平均値を掲載していないため、run 間・窓間の平均比較は存在しない（系列値・平均を載せない方針を本文に明記）。"
+      },
+      {
+        "id": "C16",
+        "verdict": "not_applicable",
+        "basis": "共通スケール（compare_terms）run が無く、共通スケールの正規化値は掲載していない。"
+      },
+      {
+        "id": "C17",
+        "verdict": "not_applicable",
+        "basis": "共通スケールの要求語集合は存在しない（compare_terms run なし）。単独系列の登録文字列 Δ8-THCB は「登録クエリ」の表に開示している。"
+      },
+      {
+        "id": "C18",
+        "verdict": "pass",
+        "basis": "データソースの「合算しない」が Google Trends の相対指数と YouTube の検索結果サンプルをソース間で合算・換算しないと明記し、YouTube 節の「制約」が他の検索語・run の値で代用しないと明記している。"
+      },
+      {
+        "id": "C19",
+        "verdict": "pass",
+        "basis": "12ヶ月・5年節の「読み方」が、0 は相対指数の最小値への丸めであり検索が無かったことを意味しないと明記している（ISS-20261115-COL-034 を引く）。"
+      },
+      {
+        "id": "C20",
+        "verdict": "not_applicable",
+        "basis": "THCNM に言及せず、12ヶ月共通スケールの表も無い。"
+      },
+      {
+        "id": "C21",
+        "verdict": "not_applicable",
+        "basis": "3ヶ月の節が無く、2026-08-13 の孤立値（= 12）に言及していない。"
+      },
+      {
+        "id": "C22",
+        "verdict": "pass",
+        "basis": "要約表・データソース・YouTube 節が、YouTube 未収集・X 設計外・compare_terms run なしを 0 件の観測ではないと明記し、YouTube 節の「状態の区分」が 未収集 と 観測 0 件 を別状態として定義している。"
+      },
+      {
+        "id": "C23",
+        "verdict": "not_applicable",
+        "basis": "反復実行や安定性に関する記載・主張は無い（窓ごとに採用 run 1 件の収集状態のみを示し、安定性を主張していない）。"
+      },
+      {
+        "id": "C24",
+        "verdict": "pass",
+        "basis": "要求条件の行（JP / today 5-y / 単独系列）と窓の行（計画窓・宣言窓）を分けて記載し、timeframe は reference time で名目上解決した近似窓で実際の境界は未検証と明記している（観測範囲の範囲値を掲載せず、要求窓を観測範囲として提示していない）。"
+      },
+      {
+        "id": "C25",
+        "verdict": "pass",
+        "basis": "掲載する数値は週数と収集開始時刻のみで、run_id・query_id と同じ表に記載している。5年: 261 週 / 2026-12-05T08:07:42Z、12ヶ月: 53 週 / 2026-12-05T07:55:00Z は、各 run_metadata.json の execution.returned_count と collection_started_at に一致する（2026-12-05 に照合）。"
+      },
+      {
+        "id": "C26",
+        "verdict": "not_applicable",
+        "basis": "本 envelope の raw_evidence は対象 run ディレクトリの参照のみで、raw ファイルの SHA-256 は記録していない（ページも派生統計・系列値を掲載しないため、hash を固定した算出値は無い）。"
+      },
+      {
+        "id": "C27",
+        "verdict": "pass",
+        "basis": "窓 id 2021-12-05_2026-11-29（5年）と 2025-11-30_2026-11-29（12ヶ月）は metadata/windows/ の同名ファイルに登録され、5年は run_metadata.json の temporal_provenance.window_id とも一致する（2026-12-05 に照合）。"
+      },
+      {
+        "id": "C28",
+        "verdict": "not_applicable",
+        "basis": "平均・非ゼロ点を掲載していない（掲載する件数は返却点の週数で、run 記録の returned_count との一致は C25 で確認した）。"
+      },
+      {
+        "id": "C29",
+        "verdict": "pass",
+        "basis": "掲載する週数は保持済み raw から再計算でき、5年 records ファイルの点数 261・12ヶ月 53 は run_metadata.json の returned_count と一致する（2026-12-05 に点数を数えて確認）。系列値・平均は掲載せず、区分を偽っていない。"
+      },
+      {
+        "id": "C30",
+        "verdict": "pass",
+        "basis": "データソースに収集手段 google-trends-mcp 0.1.1 と 2026-12-05 の収集、各節に収集開始時刻（UTC）を記載し、run_metadata.json の collector.version 0.1.1・collection_started_at と一致する。"
+      },
+      {
+        "id": "C31",
+        "verdict": "not_applicable",
+        "basis": "窓ごとに採用 run 1 件のみを扱い、複数 run からの選択・合算の規則を要する状態ではない。12ヶ月節は先行試行が HTTP 429 で失敗したことを記載し、採用 run がクエリ・geo・timeframe・窓を変えない再試行であると明記している（試行の保持先 .quarantine/ は本 worktree に実体が無く、保持の実物は確認できなかった）。"
+      },
+      {
+        "id": "C32",
+        "verdict": "pass",
+        "basis": "THCNM・THA との化学的同一性を断定していない。「登録と同一性」が同一性は未確認（ISS-20261111-TAX-041、管理カテゴリ compound_identity_unverified）と明記し、登録経緯の説明にとどめている。"
+      },
+      {
+        "id": "C33",
+        "verdict": "pass",
+        "basis": "CAS・PubChem・ChEBI・Wikidata の識別子、exactMatch、分子式、化学クラス・天然存在・別名・規制状態を載せていない（ページがそれらを主張しないと明記し、本文に該当値が無いことを確認した）。"
+      },
+      {
+        "id": "C34",
+        "verdict": "not_applicable",
+        "basis": "THAH・THC-O に言及しておらず、混同を招く記述も無い。"
+      },
+      {
+        "id": "C35",
+        "verdict": "pass",
+        "basis": "データソースの「規制資料」が本ページでは扱わない（登録語の同一性が未確認のため規制状態を推定しない）と明記し、法的地位の判定を行っていない。"
+      },
+      {
+        "id": "C36",
+        "verdict": "pass",
+        "basis": "動画単位の行・ID・タイトル・チャンネル・URL・再生数は無い（YouTube 節は収集状態と状態区分の表のみで、収集後に採用した場合も行単位は公開しないと明記）。"
+      },
+      {
+        "id": "C37",
+        "verdict": "pass",
+        "basis": "本文・表・リンクを個人データの観点で確認した: メールアドレス 0、@ ハンドル 0、動画単位・投稿単位の行 0。外部参照は doi.org と zenodo.org（DOI バッジ）のみ。"
+      },
+      {
+        "id": "C38",
+        "verdict": "not_applicable",
+        "basis": "本ページは raw の保持・公開条件に言及しておらず、raw のパスも掲載していない。"
+      },
+      {
+        "id": "C39",
+        "verdict": "not_applicable",
+        "basis": "本 envelope は再配布条件の根拠（source_terms_basis 等）を記録していない。ページは収集状態のみで第三者コンテンツを再配布していない。"
+      },
+      {
+        "id": "C40",
+        "verdict": "pass",
+        "basis": "因果・影響を主張する記述は無い（研究質問は推移を問う形で、本文は収集状態の記述と読み方の注意にとどまる）。"
+      },
+      {
+        "id": "C41",
+        "verdict": "not_applicable",
+        "basis": "観測値・派生統計・解釈を掲載しておらず、区分する対象が無い（示すのは 未収集 / adopted / NO_DATA の状態区分）。"
+      },
+      {
+        "id": "C42",
+        "verdict": "pass",
+        "basis": "YouTube 節の「制約」、12ヶ月・5年節の「読み方」、状態の区分の表が、未収集≠0 件、近似窓の境界未検証、系列値を載せない、他の run・語で代用しない、といった限界を列挙している。"
+      },
+      {
+        "id": "C43",
+        "verdict": "pass",
+        "basis": "引用の Version 1.14.9 は CITATION.cff の version 1.14.9 と一致する（2026-12-05 に照合）。"
+      },
+      {
+        "id": "C44",
+        "verdict": "pass",
+        "basis": "公開状態は approved で、decision.json の status=approved と artifact_sha256、artifact.json の sha256 が現行 HTML の SHA-256（34e34a4e1ad764d252647613cfd7a102165c5aa9a47da26bd6fb5974e74f0d4c）と一致することを確認した。内容レビューは本 envelope の content_review に記録した。"
+      },
+      {
+        "id": "C45",
+        "verdict": "not_applicable",
+        "basis": "改訂履歴の節を持たない（2026-12-05 の新規作成ページで、最終更新の日付のみを記載する）。"
+      }
+    ]
+  }
+}

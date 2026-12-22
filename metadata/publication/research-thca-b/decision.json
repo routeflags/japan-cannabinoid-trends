@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "record": "publication_decision",
+  "decision_id": "publication-review-research-thca-b",
+  "artifact_id": "research-thca-b",
+  "artifact_sha256": "a5a6e656782c5d3eb209945eb1e7b695cf29750936091eaecc706cad0c757c1c",
+  "status": "approved",
+  "reviewed_at": "2026-12-05",
+  "reviewer": "owner (thread instruction: レビューOK, 2026-12-05)",
+  "criteria_version": "PC-7 / publication-contract-v1.0.0 (2026-10-15)",
+  "recorded_at": "2026-12-05",
+  "basis": "owner が 2026-12-05 のスレッドで 4 ページの内容レビューを承認した（レビューOK）。承認の対象は現行 sha256 の artifact（publication/research_thca-b.html）。本ページが載せるのは収集状態のみ（5年 adopted（20261205T080749Z）・12ヶ月 NO_DATA・YouTube 未収集・X 設計外）で、系列値・図・派生統計は持たない。",
+  "notes": "PC-7 は判断記録の存在と hash 固定を検査する。artifact が変われば承認は自動継承されない。版表記・公開日・DOI は owner が決める（本 decision はリリース判断を含まない）。"
+}

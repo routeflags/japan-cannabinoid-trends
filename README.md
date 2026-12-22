@@ -23,7 +23,7 @@ Potential data sources include:
 * Public web data
 * Other relevant public or first-party datasets
 
-The objective is to create reproducible time-series datasets that can be independently inspected, cited, and reused for research.
+The moonshot is a comprehensive domestic trend study across every cannabinoid topic in the current research dictionaries and all sources declared by study designs. The operational scope is registry-bounded and does not claim an exhaustive universe of chemically possible cannabinoids or a census of every platform. Data are accumulated through separate, reproducible studies and released in validated, versioned slices.
 
 ## Research Scope
 
@@ -40,6 +40,14 @@ The repository may contain datasets concerning:
 * E-commerce trends
 
 Individual studies are organized separately so that their methodology and provenance can be evaluated independently.
+
+## Public data and publicity
+
+The project aims to make validated, reproducible, citable research datasets publicly available through versioned releases as part of the broader all-registered-topics domestic-trends goal. This repository is authoritative for collection evidence, processing, methodology, schemas, and release metadata. Track coverage against the active registries and each study's declared source design; do not treat a narrow published slice as the full research program.
+
+The SEO-operations repository is a publicity channel for the research, not a data source or substitute for a dataset release. Guides may explain or publicize released evidence and should link to the specific version they describe. Keep that version's scope and limitations visible: a published distribution slice may be narrower than the broader research data collected for future releases. Do not silently add newer data to an existing DOI-pinned release; prepare a new version through the publication and release gates.
+
+Publicity and release do not authorize redistribution of raw social/video rows or other restricted data. Use reviewed aggregates and retain source-specific units and uncertainty.
 
 ## Repository Structure
 
@@ -100,6 +108,27 @@ judgement, then `adopt` applies the L1 verdict — catalog to
 `data/raw/<source>/<run-id>/`, or quarantine with the recorded reason.
 Adoption never happens silently: payloads from outside the pipeline require a
 committed `staging-declaration-v1` document first.
+
+### Local task status index
+
+Local task/workflow state can be tracked in an ignored SQLite index under
+`.agents/task-manager/task-manager.db`. Markdown task/issue documents remain
+the canonical content; the index stores only references, statuses, timestamps,
+short enums and hashes (never task prose, raw payloads, issue bodies or secrets).
+It is a local work-management aid, not a source of truth for research data, the
+source matrix, milestones or publication/release state.
+
+```text
+make task-init     # create/migrate the ignored local index
+make task-status   # read-only local status report
+make task-audit    # read-only integrity audit
+```
+
+Use `task_management.TaskManager` from Python or `python -m task_management.cli`
+for lifecycle operations; see `docs/specs/task-management.md`. The layer never
+edits `docs/issues/`, milestones, publication decisions, release records or
+research data, and does not publish, release, commit or call the network.
+Reports are scoped to the local index and do not claim global source coverage.
 
 ### JSON Files
 

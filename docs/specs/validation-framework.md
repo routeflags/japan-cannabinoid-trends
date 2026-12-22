@@ -331,11 +331,15 @@ Cerberus は**構造検証のみ**を担当する。
 6. 契約バージョンは `schema_registry.SCHEMA_VERSIONS` と文書の
    `schema_version` の両方を更新する（CV-20: 不一致は検出される）。
 
-## 10. スキーマ一覧（19件、契約バージョンはいずれも 1.0.0）
+## 10. スキーマ一覧（32件、契約バージョンはいずれも 1.0.0）
 
 「契約」は総称である。用語の定義・所有コンテキスト・宣言場所・検査手段は
-`docs/specs/contracts.md`（契約のドメインモデル）を正本とする。下表の**グループ**列は
-Cerberus の作業グループ（`G1`〜`G7` / `P6`）を指す。
+`docs/specs/contracts.md`（契約のドメインモデル）を正本とする。下表の**グループ**
+列は Cerberus の作業グループ（`G1`〜`G7` / `P6` / `TM`）を指す。
+
+`TM` の 12 スキーマはローカル作業索引（`docs/specs/task-management.md`）の
+レコード構造だけを検証する。状態遷移・gate・waiver・claim・replan の意味検証は
+Cerberus ではなく `task_management.domain` / `facade` / `audit` が担当する。
 
 | Schema ID | グループ | 主な内容 |
 |---|---|---|
@@ -357,7 +361,20 @@ Cerberus の作業グループ（`G1`〜`G7` / `P6`）を指す。
 | `study-registry-v1` | G7 | `metadata/studies/study-registry.json` |
 | `measurement-registry-v1` | G7 | `metadata/measurements/measurement-registry.json` |
 | `research-view-v1` | G7 | 研究 view 定義（合算モード禁止） |
+| `release-manifest-v1` | G6 | Release manifest（ISS-20261015-REL-014 validation-only slice） |
 | `collection-plan-v1` | P6 | 収集前ゲート入力（初期契約。G1 垂直スライスで adapter 向けの任意フィールド `query` / `window.granularity|week_start|timezone|window_id` を追加 — §13。G3 で `window.exact_required` を追加 — §16。共通スケール比較の任意 `comparison` ブロックを追加 — §13、ISS-20261105-GT-030） |
+| `task-record-v1` | TM | ローカル task 索引の task レコード（構造のみ） |
+| `task-document-ref-v1` | TM | task が参照する文書 path / checksum レコード |
+| `task-required-ref-v1` | TM | Required Condition Set の required ref レコード |
+| `task-event-v1` | TM | append-only task event レコード |
+| `task-link-v1` | TM | replan 等の task 間リンク（supersedes / superseded-by / related） |
+| `task-claim-v1` | TM | TTL 付き agent claim レコード |
+| `task-artifact-v1` | TM | artifact 参照レコード（content は保存しない） |
+| `task-evaluation-v1` | TM | Acceptance Evaluation レコード |
+| `task-storage-target-v1` | TM | Storage Target 解決レコード |
+| `task-inventory-record-v1` | TM | 非破壊 Inventory レコード |
+| `task-validation-v1` | TM | Validation Result レコード |
+| `task-deliverable-v1` | TM | Deliverable 候補レコード（release 実行ではない） |
 
 G5 `collection-run-v1` には G3 で `temporal_provenance.reference_time` /
 `temporal_provenance.limitations` を**任意フィールド**として追加した（後方互換。

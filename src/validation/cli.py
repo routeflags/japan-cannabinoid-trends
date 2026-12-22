@@ -38,6 +38,10 @@ Commands
 - ``audit-distribution-scope``
                         the release slice's COL-033 YouTube scope against the
                         raw study (report-only; ``--strict`` for drift)
+- ``build-topic-coverage``
+                        build the derived topic × platform coverage matrix
+                        snapshot from committed metadata only (no raw
+                        payload reads)
 - ``contract-ledger``     the derived inventory of every declared contract
 - ``audit-publication``   the publication contract (record-only; see the module)
 - ``gate-publication``    record-only G6 §10 publication eligibility gate
@@ -117,6 +121,11 @@ from validation.raw_completeness import (
 from validation.raw_retention import build_retention_report
 from validation.snapshot_guard import postflight as snapshot_postflight
 from validation.snapshot_guard import preflight as snapshot_preflight
+from validation.topic_coverage import (
+    DEFAULT_AS_OF_DATE,
+    STUDY_ID as COVERAGE_STUDY_ID,
+    build_topic_platform_coverage_matrix,
+)
 from validation.youtube_scope import build_youtube_scope
 from validation.query_semantics import (
     build_query_inventory,
@@ -1319,6 +1328,54 @@ def cmd_snapshot_guard(args) -> int:
             f"refused={report['refused']}"
         )
     return EXIT_DATA if report["refused"] else EXIT_OK
+
+
+def cmd_build_topic_coverage(args) -> int:
+    """Build the metadata-derived topic × platform coverage matrix snapshot.
+
+    Reads only registries, query design, catalog, declarations, run metadata
+    and the documented status tables; raw payload/result files are never
+    opened.  ``--output`` writes the snapshot; without it JSON goes to stdout
+    in ``--format json`` or a summary goes to stderr in text mode.
+    """
+    try:
+        matrix = build_topic_platform_coverage_matrix(
+            args.repo_root,
+            study_id=args.study,
+            as_of_date=args.as_of_date,
+        )
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        _err(
+            f"topic coverage build failed: {error.__class__.__name__}: {error}"
+        )
+        return EXIT_CONFIG
+
+    if args.output:
+        try:
+            _write_output(args.output, matrix)
+        except OSError as error:
+            _err(
+                f"cannot write topic coverage snapshot: {args.output} "
+                f"({error.__class__.__name__})"
+            )
+            return EXIT_IO
+    elif args.format == "json":
+        print(dump_json(matrix), end="")
+
+    cells = matrix["cells"]
+    progress_counts: dict[str, int] = {}
+    for cell in cells:
+        state = cell["progress_state"]
+        progress_counts[state] = progress_counts.get(state, 0) + 1
+    _err(
+        f"topic coverage matrix: study={matrix['study_id']} "
+        f"as_of_date={matrix['as_of_date']} cells={len(cells)} "
+        + " ".join(
+            f"{state}={progress_counts[state]}"
+            for state in sorted(progress_counts)
+        )
+    )
+    return EXIT_OK
 
 
 def cmd_audit_youtube_coverage(args) -> int:
@@ -2853,6 +2910,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--format", choices=("text", "json"), default="text"
     )
     audit_youtube.set_defaults(handler=cmd_audit_youtube_coverage)
+
+    build_topic_coverage = sub.add_parser(
+        "build-topic-coverage",
+        help=(
+            "build the derived topic × platform coverage matrix snapshot "
+            "from committed metadata only (no raw payload reads)"
+        ),
+    )
+    build_topic_coverage.add_argument("--repo-root", default=".")
+    build_topic_coverage.add_argument("--study", default=COVERAGE_STUDY_ID)
+    build_topic_coverage.add_argument(
+        "--as-of-date", default=DEFAULT_AS_OF_DATE
+    )
+    build_topic_coverage.add_argument("--output", default=None)
+    build_topic_coverage.add_argument(
+        "--format", choices=("text", "json"), default="text"
+    )
+    build_topic_coverage.set_defaults(handler=cmd_build_topic_coverage)
 
     comparison_scale = sub.add_parser(
         "audit-comparison-scale",

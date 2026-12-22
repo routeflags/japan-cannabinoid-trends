@@ -2,19 +2,20 @@
   "schema_version": "1.0.0",
   "generated_by": "validation.cli contract-ledger",
   "summary": {
-    "contract_count": 30,
-    "document_count": 37,
+    "contract_count": 44,
+    "document_count": 45,
     "by_kind": {
       "gate_contract": 7,
       "interface_contract": 3,
-      "schema_contract": 20
+      "schema_contract": 34
     },
     "by_owner": {
       "collection": 11,
       "contract": 7,
       "publication": 1,
-      "research": 5,
+      "research": 7,
       "storage": 4,
+      "task_management": 12,
       "validation": 2
     },
     "by_group": {
@@ -24,8 +25,9 @@
       "G4": 3,
       "G5": 4,
       "G6": 5,
-      "G7": 4,
-      "P6": 4
+      "G7": 6,
+      "P6": 4,
+      "TM": 12
     },
     "gap_count": 8
   },
@@ -311,10 +313,150 @@
       "test": "tests/validation/test_schema_coverage.py"
     },
     {
+      "contract_id": "task-artifact-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-claim-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-deliverable-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-document-ref-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-evaluation-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-event-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-inventory-record-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-link-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-record-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-required-ref-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-storage-target-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "task-validation-v1",
+      "kind": "schema_contract",
+      "group": "TM",
+      "owner": "task_management",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
       "contract_id": "temporal-window-v1",
       "kind": "schema_contract",
       "group": "G3",
       "owner": "collection",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "topic-platform-coverage-matrix-v1",
+      "kind": "schema_contract",
+      "group": "G7",
+      "owner": "research",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "topic-platform-coverage-v1",
+      "kind": "schema_contract",
+      "group": "G7",
+      "owner": "research",
       "version": "1.0.0",
       "declared_at": "src/validation/schemas/",
       "enforced_by": "validation.cli validate-all",
@@ -411,6 +553,24 @@
       "exists": true
     },
     {
+      "path": "metadata/windows/2021-11-14_2026-11-15.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/windows/2021-11-28_2026-11-29.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/windows/2021-12-05_2026-11-29.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
       "path": "metadata/windows/2025-10-12_2026-10-12.json",
       "kind": "registry_document",
       "schema_contract": "temporal-window-v1",
@@ -430,6 +590,12 @@
     },
     {
       "path": "metadata/windows/2025-11-09_2026-11-15.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/windows/2025-11-30_2026-11-29.json",
       "kind": "registry_document",
       "schema_contract": "temporal-window-v1",
       "exists": true
@@ -477,6 +643,18 @@
       "exists": true
     },
     {
+      "path": "metadata/publication/research-delta8-thcb/",
+      "kind": "decision_record",
+      "schema_contract": "publication-decision-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/publication/research-delta9-thca-a/",
+      "kind": "decision_record",
+      "schema_contract": "publication-decision-v1",
+      "exists": true
+    },
+    {
       "path": "metadata/publication/research-h4cbh/",
       "kind": "decision_record",
       "schema_contract": "publication-decision-v1",
@@ -508,6 +686,18 @@
     },
     {
       "path": "metadata/publication/research-thc-o/",
+      "kind": "decision_record",
+      "schema_contract": "publication-decision-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/publication/research-thca-b/",
+      "kind": "decision_record",
+      "schema_contract": "publication-decision-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/publication/research-thcb-o-acetate/",
       "kind": "decision_record",
       "schema_contract": "publication-decision-v1",
       "exists": true

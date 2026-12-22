@@ -1,10 +1,10 @@
 # ドメイン用語集（Glossary）
 
-**版:** 0.1.1（草案、2026-11-01）
+**版:** 0.1.2（草案、2026-11-16）
 
 **正本:** 定義は `docs/specs/contracts.md` §2・§2.1・§2.2・§3.1 と `docs/specs/validation-framework.md` §17 の引用。本ファイルは DDD 導入のための写しであり、定義の変更は各正本側で行う。
 
-**選定:** owner 選定キーワード 4 件（生産・研究・加工・契約、2026-10-16）。バージョン・リリースは owner 決定（2026-10-16）で追加。U3 判断補助のため保管・目録（インベントリー）を追加。生産とリリースの間の工程として出荷を追加。保持（retention）の語義を固定するため追跡状態を追加（owner決定 2026-11-01）。基幹10件。採用ER（`docs/plan/20261016.md`）を読むための補助語29件を別表で整理する。合計39件。
+基幹10語、採用ER（`docs/plan/20261016.md`）を読むための補助語29語、および文書で用いる多義語1語を収録する（計40語）。
 
 | 用語 | 定義 | コンテキスト | 出典 | 曖昧さ |
 |---|---|---|---|---|
@@ -54,6 +54,14 @@
 | 手動検証 Manual Validation | 人間の確認・承認・reviewer 判断を要する検証 | 検証・公開 | `docs/plan/20261016.md`、Publication Gate | 機械検査で代替できない判断を含む。承認者・日時・根拠を記録する |
 | 自動検証 Automated Validation | スキーマ検証、hash照合、freshness test、CI等、機械的に実行できる検証 | 検証 | `docs/plan/20261016.md` | 自動検証が通っても手動承認が不要になるとは限らない |
 | 納品物 Deliverable | 検証を通過し、出荷・公開・リリース対象になり得る成果物 | 公開・保管・生産 | `docs/plan/20261016.md` | artifact の部分集合。raw や private artifact が常に deliverable になるわけではない |
+
+## 文書で用いる多義語
+
+以下は単一の法的属性を表す語として定義せず、文脈別の用例を区別する。正本は [`contracts.md` §2](../specs/contracts.md) に置く。
+
+| 用語 | 定義 | 関連コンテキスト | 出典 | 曖昧さ |
+|---|---|---|---|---|
+| プロプライエタリー Proprietary | 文脈依存の修飾語。研究者が構成する独自指標、アクセス制限のある他者管理データ、組成が開示されていない市販ブレンドを指す用例がある | 契約（語彙定義）、研究・公開・分類（用例） | `contracts.md` §2、`.github/skills/cannabinoid-trend-whitepaper-validator/SKILL.md` §22、`.github/skills/citation-stakeholder-strategist/SKILL.md`、`metadata/taxonomy/compound-taxonomy.skos.jsonld` | 単語だけでは所有権・独占権・ライセンス・再配布条件を示さない。対象と文脈を明記し、3用例を同義語として扱わない |
 
 ## 備考（確立済み規則の引用）
 

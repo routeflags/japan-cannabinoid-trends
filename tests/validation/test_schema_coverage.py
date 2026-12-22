@@ -23,6 +23,8 @@ EXPECTED_COVERAGE = {
     "query-variants-registry-v1": "test_query_registry.py",
     "temporal-window-v1": "test_temporal_window.py",
     "coverage-manifest-v1": "test_coverage.py",
+    "topic-platform-coverage-v1": "test_topic_platform_coverage.py",
+    "topic-platform-coverage-matrix-v1": "test_topic_platform_coverage.py",
     "artifact-manifest-v1": "test_artifact_manifest.py",
     "artifact-registry-v1": "test_artifact_registry.py",
     "transformation-v1": "test_transformation.py",
@@ -34,6 +36,18 @@ EXPECTED_COVERAGE = {
     "measurement-registry-v1": "test_study_registry.py",
     "research-view-v1": "test_study_registry.py",
     "collection-plan-v1": "test_collection_plan.py",
+    "task-record-v1": "test_task_management_schemas.py",
+    "task-document-ref-v1": "test_task_management_schemas.py",
+    "task-required-ref-v1": "test_task_management_schemas.py",
+    "task-event-v1": "test_task_management_schemas.py",
+    "task-link-v1": "test_task_management_schemas.py",
+    "task-claim-v1": "test_task_management_schemas.py",
+    "task-artifact-v1": "test_task_management_schemas.py",
+    "task-evaluation-v1": "test_task_management_schemas.py",
+    "task-storage-target-v1": "test_task_management_schemas.py",
+    "task-inventory-record-v1": "test_task_management_schemas.py",
+    "task-validation-v1": "test_task_management_schemas.py",
+    "task-deliverable-v1": "test_task_management_schemas.py",
 }
 
 

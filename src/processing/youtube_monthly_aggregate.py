@@ -41,6 +41,7 @@ OUTPUT_COLUMNS = (
     "status",
 )
 METRIC = "returned_video_sample_count"
+_PERIOD_STATUSES = frozenset({"observed_nonzero", "partial"})
 
 
 class YouTubeAggregationError(ValueError):
@@ -72,13 +73,26 @@ def _month_of(raw_date: str, *, row_number: int) -> str:
 
 
 def aggregate_youtube_rows(
-    rows: list[dict[str, str]], *, query_text: str = QUERY_TEXT
+    rows: list[dict[str, str]],
+    *,
+    run_id: str = RUN_ID,
+    query_id: str = QUERY_ID,
+    query_text: str = QUERY_TEXT,
+    status: str = "observed_nonzero",
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """Count distinct returned video IDs by UTC publication month.
+
+    ``run_id`` / ``query_id`` / ``query_text`` identify the one run the rows
+    came from; they default to the approved HHBD source so the single-run
+    caller keeps its contract.  ``status`` labels every emitted period row
+    (``partial`` marks a run whose source is known to be incomplete).
 
     Duplicate IDs within this run are counted once. If duplicates place the same
     video in different months, fail rather than choosing an arbitrary date.
     """
+    if status not in _PERIOD_STATUSES:
+        raise YouTubeAggregationError(f"unsupported period status: {status!r}")
+
     month_by_video: dict[str, str] = {}
     counts: Counter[str] = Counter()
     duplicates_removed = 0
@@ -117,8 +131,8 @@ def aggregate_youtube_rows(
         output.append(
             {
                 "source": "youtube",
-                "run_id": RUN_ID,
-                "query_id": QUERY_ID,
+                "run_id": run_id,
+                "query_id": query_id,
                 "query_text": query_text,
                 "metric": METRIC,
                 "value": str(count),
@@ -126,7 +140,7 @@ def aggregate_youtube_rows(
                 "period_start": f"{year:04d}-{month_number:02d}-01",
                 "period_end_exclusive": f"{next_year:04d}-{next_month:02d}-01",
                 "granularity": "month",
-                "status": "observed_nonzero",
+                "status": status,
             }
         )
 

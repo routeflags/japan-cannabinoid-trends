@@ -1,11 +1,9 @@
 Issue directory layout
 ======================
 
-This directory stores machine-readable issue records and a milestone index.
+This directory stores repository-local issue evidence records and a milestone index. GitHub Issues are the authoritative tracker for issue status and owner actions. Keep a local Markdown record only when it preserves repository-specific provenance, detailed evidence, a resolution record not fully represented in GitHub, or a stable path referenced by another artifact. Do not mirror a GitHub issue verbatim: use a short pointer stub when only the path must remain resolvable. Retained local records should link to their GitHub issue when one exists.
 
-validation.cli audit-issues scans Markdown issue records recursively under this
-directory. Non-issue index files intentionally use non-Markdown extensions so
-they are not confused with issue records.
+`validation.cli audit-issues` scans retained Markdown issue records recursively under this directory. Non-issue index files intentionally use non-Markdown extensions so they are not confused with issue records.
 
 Layout
 ------
@@ -48,8 +46,8 @@ closed/archived/
   Archived issues.
 
 milestones.json
-  Local milestone index generated from issue metadata. It is an index, not the
-  source of truth. The issue files remain the source of truth.
+  Local grouping index for retained issue records. GitHub is authoritative for
+  tracker status; the index is not a second issue tracker.
 
 Rules
 -----

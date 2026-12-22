@@ -9,13 +9,17 @@
 
 ## 決定（owner, 2026-10-24）
 
-**選択肢 1（リキッド 13 語を追加収集し、オイル 2 run を公開集計から外す）**を採用する。
-オイル 2 run の除外は、**置換となる 13 リキッド run が採用されてから**適用する（それまでは公開集計に残す）。
-actor と `max_videos` は既存 7 run に合わせる（`gJvjeCYNraSfhIaNd`、CBD/THC 100・他 50）。別 actor を使う場合は別途指示が必要。
+**選択肢 1（リキッドを今後の製品語として採用する）**の語彙方針は維持する。
+ただし、2026-10-02 の7 runは API 疎通試験で研究観測ではないため、そのうちの CBD / THC オイル2 runは代替となるリキッドrunの有無にかかわらず研究exportから除外する。従来の「代替13 runを採用してからオイルを外す」という条件は、この7 test runには適用しない（ISS-20261024-YT-013、methodology §2.3）。
+actor と `max_videos` は収集条件の記録が残る有効な観測に基づいて別途宣言する。2026-10-02 test runの出力件数を観測根拠として使わない。
+
+## 訂正: 2026-10-02 run の観測区分
+
+2026-10-02 の7 run（CBD / THC / CBG / HHC / THCV / CBD オイル / THC オイル）は API 疎通試験であり、研究観測ではない（owner correction; methodology §2.3）。したがって #7 の当時の 182 行集計やオイル2 runの件数を、研究需要・製品語比較の根拠にしない。現在の exporter は7 runすべてを除外する。これは液体製品語を用いる設計判断とは別の区分である（ISS-20261024-YT-013）。
 
 ## 概要
 
-同じ製品軸をプラットフォームごとに別の語で測っている。Google Trends は単独系列として「化合物語 + ` リキッド`」のみ（12ヶ月 13 語、5年 5 語）を収集し、YouTube は「オイル」2 語（`CBD オイル` / `THC オイル`）のみを収集している。X は製品語を持たない。提案は製品語を「化合物語 + ` リキッド`」に統一し、YouTube で不足する 13 run を追加収集すること。既存オイル 2 run の扱いは未決。raw は不変とする（除外は公開集計層のみ）。
+同じ製品軸をプラットフォームごとに別の語で測っている。Google Trends は単独系列として「化合物語 + ` リキッド`」のみ（12ヶ月 13 語、5年 5 語）を収集し、X は製品語を持たない。YouTube の `CBD オイル` / `THC オイル` 2 run は2026-10-02のAPI疎通試験で、研究上のオイル観測には数えず、exportから除外済みである。13語のリキッドrunを収集するという本issueの設計決定は未実施であり、新規取得はこの記録の更新では行っていない。raw は不変とする。
 
 ## 実測（2026-10-23 検証）
 
@@ -24,8 +28,8 @@ actor と `max_videos` は既存 7 run に合わせる（`gJvjeCYNraSfhIaNd`、C
 | Google Trends（12ヶ月単独系列） | リキッド | 13 | phase-a 5 語 + phase-b 8 語の `run_metadata.json` |
 | Google Trends（5年単独系列） | リキッド | 5 | `20261012T064246Z-...-5y-main5/run_metadata.json` |
 | Google Trends（`records_*.json` 全体） | オイル | 0 | 下記コマンドで 0 件 |
-| YouTube（`youtube_runs.csv`） | オイル | 2 | `20261002T064905Z-youtube-cbd-オイル`（23 件）、`20261002T064911Z-youtube-thc-オイル`（27 件） |
-| YouTube（`youtube_runs.csv`） | リキッド | 0 | `grep リキッド` は 0 件 |
+| YouTube（2026-10-02 test batch） | オイル表記 | 2 test run（研究観測ではないためexport対象外） | `20261002T064905Z-youtube-cbd-オイル`、`20261002T064911Z-youtube-thc-オイル` |
+| YouTube（2026-10-08 Apify batch） | 検索語 | 未記録 | raw が現在見つからず、run ID からは補完しない（ISS-20261024-YT-013） |
 | X | 製品語なし | 0 | — |
 
 検証コマンド（いずれも `PYTHONPATH=src python3` で実行、`.venv` 不使用）:
@@ -60,36 +64,17 @@ CBX study が `CBX リキッド` を Apify actor `gJvjeCYNraSfhIaNd`（danek/you
 - `datasets/cbx-social-trends/methodology.md` §3.4: 2026-09-07 の `CBX リキッド`（`max_videos: 50`）は “returned 0 CBX-related” と記録。
 - `datasets/cbx-social-trends/data/processed/youtube_filtered_202607/filter_metadata.json`: 別 run（`20261001T075500Z-youtube-cbx-rikiddo-v2`）は取得 26 件 → フィルタ後 24 件。
 
-すなわち「リキッド語は YouTube でヒットする」こと自体は 2 件の独立した証拠で裏付けられるが、件数は run ごとに変動する。前例は actor `gJvjeCYNraSfhIaNd` のものであり、現行パイプラインの採用 actor（下記）とは異なる。
+CBX study の別 run では「リキッド」語で動画を取得できているが、件数は run ごとに変動する。前例は actor `gJvjeCYNraSfhIaNd` のものであり、現行パイプラインの採用 actor（下記）とは異なる。
 
-## オイル 2 run の除外：必要な変更（未適用）
+## 2026-10-02 API試験runの除外（実装済み）
 
-`src/processing/youtube_export.py` の公開可否は allowlist 制。`youtube_runs.csv` / `youtube_videos.csv` に書かれるのは `PUBLISHABLE_RUNS` に載った run のみで、`EXCLUSION_REASONS` に載った run は集計から外れる（理由はコード内と operator summary に残り、データには書かれない）。raw ディレクトリには触れない。
+2026-10-02 の7 run（CBD / THC / CBG / HHC / THCV / CBD オイル / THC オイル）はAPI疎通試験であり、研究観測ではない。`PUBLISHABLE_RUNS` から7 runを除外し、`EXCLUSION_REASONS` に理由を記録する変更は実装済みである。rawは変更していない。
 
-必要なコード変更（`PUBLISHABLE_RUNS` から 2 行削除、`EXCLUSION_REASONS` に 2 行追加）:
-
-```python
-# 削除（PUBLISHABLE_RUNS から）:
-#   "20261002T064905Z-youtube-cbd-オイル": "CBD オイル",
-#   "20261002T064911Z-youtube-thc-オイル": "THC オイル",
-# 追加（EXCLUSION_REASONS に）:
-#   "20261002T064905Z-youtube-cbd-オイル": "superseded by liquid vocabulary, excluded from evidence (ISS-20261023-YT-011 / GitHub #7)",
-#   "20261002T064911Z-youtube-thc-オイル": "superseded by liquid vocabulary, excluded from evidence (ISS-20261023-YT-011 / GitHub #7)",
-```
-
-再生成後（`python -m processing.cli youtube-export`）のテーブル内容:
-
-| 成果物 | 現行 | 除外後 |
-|---|---:|---:|
-| `youtube_runs.csv` | 7 行 | **5 行**（オイル 2 行が消える） |
-| `youtube_videos.csv` | 182 行（22+25+34+28+23+23+27） | **132 行**（オイル 50 行 = 23+27 が消える） |
-| `withheld`（summary のみ、データに書かれない） | 6 run | 8 run |
-
-これは公開集計層の変更であり、**publication gate の対象**。`make audit-publication` の再実行、件数の突合せ（processed ⇄ raw）、`methodology.md` §2.3・§6 と README キーワード表の更新、制限事項の文書化が必要。COL-030 §4.1 により、行単位の動画集計であっても公開レビュー承認までは公開しない。
+この訂正により、旧7 run / 182行の集計と「オイル2 runだけ除外した場合の132行」という計算は、いずれも研究観測の現在値として使えない。10-08の9 Apify runは別の観測バッチであり、そのrawが利用可能になった後に初めて9 runのexportを再生成・検算する。
 
 ## 経路（13 リキッド run）
 
-既存 YouTube 7 run の `collection-summary.md` §3 では `max_videos` 50（CBG/HHC/THCV/オイル2）と 100（CBD/THC）が混在。13 語の `max_videos` 方針は未決。
+当時は YouTube の取得上限として CBD/THC 100、他 50 を owner が選択した。2026-10-02 の7 runは試験なので、この値は観測結果の根拠ではなく、将来の取得条件を決めた owner 指示としてのみ扱う。
 
 経路の制約:
 
@@ -98,16 +83,18 @@ CBX study が `CBX リキッド` を Apify actor `gJvjeCYNraSfhIaNd`（danek/you
 - actor 選択は未決。前例は `gJvjeCYNraSfhIaNd`（danek/youtube-search。入力は `search_term` + `max_videos` のみ）だが、現行パイプラインの採用 actor は `h7sDV53CddomktSi5`（streamers/youtube-scraper、日付フィルタ対応、`config/collectors.json` 登録）。**日付フィルタを取るか、入力の単純さを取るか**が選択の分岐で、どちらを使うかは owner 判断。
 - いずれも Apify トークンと明示的承認が前提。**本タスクでは収集を実行していない。**
 
-## 選択肢
+## 選択肢（2026-10-24時点の設計記録）
 
-1. **YouTube にリキッド 13 語を追加収集し、オイル 2 run は公開集計から外す**（語彙を一本化）。`youtube_videos.csv` は 132 行 + 新規 13 run 分になる。除外は上記の `EXCLUSION_REASONS` 変更 + gate 再実行。
-2. **リキッド 13 語を追加し、オイルは別軸として残す**（両方を公開）。`youtube_videos.csv` は 182 行 + 新規分。ただし「オイル軸は n=2 語のみ・今後の追加なし」という偏った軸を公開物として維持する理由の文書化が必要。
-3. **語彙統一はせず、現状を methodology に明記する**。プラットフォーム間で製品語が異なることを制限事項として記録し、比較時は語彙差を明示する。
+10-02 の oil 2 run は後に API 接続試験と判定されたため、当時の「リキッドに置換するまで残す」案と 182 / 132 行の見積りは現行研究集計には適用しない。test run は代替の有無にかかわらず研究観測として export しない。
+
+1. **有効なYouTube観測の製品語を「リキッド」に統一する**（当時の owner 選択）。10-02 test run は別途除外し、液体語の観測を置換データとして扱わない。
+2. オイルを独立した研究軸として残すには、test runではない有効な oil 観測と、その範囲を定める owner 決定が必要。10-02 の2 runはその根拠にできない。
+3. 語彙差を制限事項として記録する場合も、test runを研究観測の例に使わない。
 
 ## 完了条件
 
-- [x] 方針の決定（owner）: 選択肢 1（リキッド 13 語を収集し、オイル 2 run を公開集計から外す、2026-10-24）
-- [ ] 実施（YouTube のリキッド 13 run 収集 + `youtube-export` 再生成 + オイル 2 run の除外）
+- [x] 方針の決定（owner）: 有効なYouTube観測の製品語はリキッドとする（2026-10-24）。2026-10-02のオイル2 runはAPI試験として除外済みで、研究上のオイル観測ではない。
+- [ ] 実施: 13語のリキッドrunを収集し、raw採用後に `youtube-export` を生成・検算する。新規収集・raw採用は本更新では行っていない。
 - [ ] README のキーワード表で製品語がプラットフォーム間で説明可能な状態になっている
 
 ## 実行準備（2026-10-24）
@@ -123,7 +110,7 @@ CBX study が `CBX リキッド` を Apify actor `gJvjeCYNraSfhIaNd`（danek/you
 ### 1. 13 語の実行仕様
 
 - `search_term` は `metadata/queries/query-registry.json` の `*-liquid-ja`（CBX を除く 13 件）の `canonical_text` を実測して確定。13 件すべて `status: active`。
-- `max_videos` は owner 決定（「CBD/THC 100・他 50」）を化合物語幹に適用する。`CBD リキッド` / `THC リキッド` は 100、他の 11 語は 50。根拠は methodology §2.3 の表が正本であり、既存 7 run（CBD/THC 100・他 50）と同じ基準を語幹で引き継ぐため。13 語は別時点の別観測になる（AGENTS.md: 同一クエリの再実行は非決定的になりうる）。
+- `max_videos` の request 方針は owner が明示的に CBD/THC 100・他 50 と決めたもの。これは収集条件であり、2026-10-02 の API 接続試験runの件数から導いた研究結果ではない。13 語は別時点の別観測として扱う（AGENTS.md: 同一クエリの再実行は非決定的になりうる）。
 - run-id は YouTube 層の既存規約（日本語スラグ、例 `20261002T064905Z-youtube-cbd-オイル`）に寄せる: `<UTC>-youtube-<lower>-リキッド`。理由: (1) `PUBLISHABLE_RUNS` の値（日本語 `search_term`）との対応が一目瞭然、(2) `research-youtube-search` SKILL の生成式（`tr ' ' '-'` + 小文字化）に `CBD リキッド` を通すと `cbd-リキッド` になり一致する（SKILL 内の `cbd-liquid` は例示に過ぎない）、(3) GT 層の `rikiddo` ローマ字は GT run-id 規約（source + phase 情報を含む別層）のもので YouTube 層には適用されない、(4) 日本語 run-id の path 安全性は既存 7 run で実証済み。`THC-O` は registry の `thc-o` と整合させ `thc-o-リキッド` とする。日時部は実行時の UTC に置換する。
 
 | 語 | `search_term`（`canonical_text`） | `query_id` | `max_videos` | run-id 案（日時部は実行時 UTC） |
@@ -144,37 +131,11 @@ CBX study が `CBX リキッド` を Apify actor `gJvjeCYNraSfhIaNd`（danek/you
 
 - 13 run は 1 バッチ・逐次実行（1 実行 1 キーワード。SKILL 推奨の `wait` 45 秒 + 1 秒間隔）。分割の必要はない。429・失敗時は待機して再試行し、リトライ番号を宣言に記録する。失敗は `collection_failed` として残し、`observed_zero` に読み替えない（#6 と同一方針）。
 
-### 2. オイル 2 run の除外: 適用可能な最小差分（未適用）
+### 2. 2026-10-02 API試験runの除外（実装済み）
 
-`src/processing/youtube_export.py` を読解して確定。`_status()` / `build_video_export()` 自体の変更は不要（allowlist 駆動のため）。必要なのは `PUBLISHABLE_RUNS` から 2 行削除し、`EXCLUSION_REASONS` に 2 行追加することだけである。**適用してはいけない**（置換となる 13 リキッド run が存在しないため。先に外すと公開表が 7 run → 5 run / 182 行 → 132 行に縮み、置換なしに証拠が減る）。
+2026-10-02 の7 runはすべてAPI疎通試験で研究観測ではないため、`src/processing/youtube_export.py` は7 run全てを `EXCLUSION_REASONS` に置き、`PUBLISHABLE_RUNS` から除外する。液体語の置換runを待って除外を遅らせない。
 
-```python
-# 削除（PUBLISHABLE_RUNS から）:
-#   "20261002T064905Z-youtube-cbd-オイル": "CBD オイル",
-#   "20261002T064911Z-youtube-thc-オイル": "THC オイル",
-# 追加（EXCLUSION_REASONS に）:
-#   "20261002T064905Z-youtube-cbd-オイル": "superseded by liquid vocabulary, excluded from evidence (ISS-20261023-YT-011 / GitHub #7)",
-#   "20261002T064911Z-youtube-thc-オイル": "superseded by liquid vocabulary, excluded from evidence (ISS-20261023-YT-011 / GitHub #7)",
-```
-
-適用後の変化（追跡層 2 表を実測して算出。`youtube_runs.csv` 7 行 = CBD 22 / THC 25 / CBG 34 / HHC 28 / THCV 23 / CBD オイル 23 / THC オイル 27、合計 182 行）:
-
-| 成果物 | 現行 | 除外適用後 |
-|---|---:|---:|
-| `youtube_runs.csv` | 7 行 | **5 行**（オイル 2 行が消える） |
-| `youtube_videos.csv` | 182 行 | **132 行**（オイル 50 行 = 23+27 が消える） |
-| `withheld`（summary のみ、データに書かれない） | 6 run（`EXCLUSION_REASONS` 6 件） | 8 run |
-
-テストへの影響: `tests/processing/test_youtube_export.py` は tmp fixture のみで構成され、オイル run-id・7 run・182 行の固定期待値を**持たない**（唯一の件数 assertion は `runs[0]["video_rows"] == "1"`）。ゆえにこの除外差分だけでは既存テストは壊れない。他に `182` / オイル run-id を参照するのは `youtube_export.py` のコメントと `src/processing/reproduce.py` の `NonReproducible` notes（`22+25+34+28+23+23+27 = 182 rows` / `the 7 reviewed 2026-10-02 runs`）のみで、テストではない。ただし除外適用時は `reproduce.py` の文言更新が同時に必須になる（最小差分の 4 行だけでは不完全）。#6 の前例どおり、`PUBLISHABLE_RUNS` 変更時はテスト更新を同梱する運用とする。
-
-除外と同時に必要な作業（適用順序つき）:
-
-1. 13 リキッド run の採用（§4 の手順）。
-2. 上記 4 行のコード変更 + `reproduce.py` notes の更新 + テスト更新。
-3. `python -m processing.cli youtube-export` で 2 表を再生成（Makefile に target は無い）。
-4. `make audit-publication` の再実行と件数の突合せ（processed ⇄ raw）。
-5. README のキーワード表・methodology §2.3（YouTube 表にリキッド 13 語を追加し、オイル 2 語を除外済みとして記載）・`collection-summary.md` §3（7 run / 182 行の更新）の更新。
-6. 監査スナップショットの再生成（`make audit-new-runs` / `make audit-snapshots` 等）。
+この訂正により、以前の「オイル2 runだけを外す」コード案と 7 run / 182 行から 5 run / 132 行に変わるという計算は superseded である。10-02 test runの出力は研究集計の現行値として使わない。変更後の9 run / 215 unique rowsの export は、10-08 raw が利用できる環境で再生成・検算する（詳細は `ISS-20261024-YT-013`）。
 
 ### 3. リキッド run の公開可否と GT no-data 5 語の扱い
 

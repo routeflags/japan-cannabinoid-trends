@@ -26,9 +26,9 @@ description: |
 
 ## 前提
 
-- **netloom v0.5.4+**（`netloom google-trends …`。ピン留めした `google-trends-mcp@0.1.1` の 5 ツールを全部呼べる）
-- Node / `npx`（netloom が `google-trends-mcp` を npx で起動する。API キー不要）
-- OpenCode の MCP 登録（`opencode.json` の `mcp.google-trends`）は**任意**。netloom 経由なら不要
+- **netloom v0.5.4+**（`netloom google-trends …`。ピン留めした `google-trends-mcp@0.1.1` の5ツールを呼べる）
+- Node / `npx`。netloom と repository pipeline は `google-trends-mcp@0.1.1` を npx で起動する。Google Trends API key は不要
+- OpenCode の MCP 登録（`opencode.json` の `mcp.google-trends`）は**任意**。netloom と repository pipeline は各自 stdio MCP child を起動する
 - MCP サーバーはローカルで起動し、trends.google.com の内部エンドポイントを使用する
 
 ---
@@ -89,81 +89,38 @@ netloom google-trends interest-by-region --term "CBX" --geo JP --timeframe "toda
 - 往復は cassette に残る（`.cassettes/` のみ・コミットしない）。`--replay` でオフライン再現できる
 - `--out FILE` で応答を保存できる（省略時は stdout）
 
-### 方法B — 収集結果を raw run として保存する場合
+### 方法B — repository pipeline で adopted raw run を作る
 
-netloom の応答は**独自の envelope**（`{source, tool, geo, timeframe, terms:[…]}`）で、repository pipeline が読む MCP verbatim 形状（`src/collection/adapters/google_trends/adapter.py`）とは異なる。pipeline 用の run は従来どおり `make collect … --live`（collector: `google-trends-mcp`）で作り、この手順は手動・探索的な収集に使う。
-
-これは netloom 非対応という意味ではない。**意図的な選択**である: (a) adapter は `data` 配列と `content`（MCP tool result）の 2 形状だけを契約として受ける、(b) production の収集経路は CI（`.venv` + pytest）に閉じており、netloom バイナリを配備していない、(c) raw run は verbatim の MCP payload・導出系列・境界検証を既に保存している。transport を差し替える場合は、別 collector（例 `netloom-google-trends`）として registry に載せ、境界検証を再実行した上で owner 判断とする。
+研究 raw は登録済み `collection-plan-v1` から生成する。手動で `data/raw/` に書き込まない。
 
 ```bash
-# パラメータ設定（研究ごとに指定）
-KEYWORD="${1:?keyword required}"        # 例: "CBX リキッド"
-STUDY_ID="${2:?study_id required}"      # 例: "cbx-search-trends"
-GEO="${3:-JP}"
-TIMEFRAME="${4:-today 12-m}"
-OUTPUT_DIR="${5:-datasets/${STUDY_ID}/data/raw/google_trends}"
-
-TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
-RUN_ID="${TIMESTAMP}-google-trends-$(echo "$KEYWORD" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')"
-SAVE_DIR="${OUTPUT_DIR}/${RUN_ID}"
-mkdir -p "$SAVE_DIR"
-
-netloom google-trends interest-over-time \
-  --keyword "$KEYWORD" --geo "$GEO" --timeframe "$TIMEFRAME" \
-  --format json --out "$SAVE_DIR/records.json"
-
-# run_metadata.json には最低限を記録する（response_shape を必ず入れる）:
-#   keyword, geo, timeframe, study_id, run_id, collection_timestamp,
-#   response_shape: "netloom-envelope-v1"
-# datasets/**/data/raw/google_trends 配下の run は collection-run-v1 の対象で、
-# `make audit-new-runs` が現行契約を検査する。契約を満たさない run を置くと監査で落ちる。
+make gate-plan PLAN=metadata/plans/<plan>.json
+make collect ARGS="--live --plan metadata/plans/<plan>.json"
 ```
+
+`make collect --live` の repository CLI は `start_live_session` を呼び、`npx -y google-trends-mcp@0.1.1` を stdio child として起動して adapter に接続する。OpenCode / Delta の MCP server 登録や、事前起動した server は不要。Node / `npx` と repository の `.venv` が必要で、collector に Google Trends API key は要求されない。
+
+`make gate-plan` は plan / registry gate であり、実行時 G3 window compile の代わりではない。`collect --live` は実行時刻で G3 を再検証し、窓が一致しなければ request 前に停止する。`--now` は deterministic replay 用であり、live collection の backdate に使わない。成功 run は pipeline が metadata / manifest とともに raw に書き、failure / `NO_DATA` は quarantine に分ける。
+
+### 方法C — netloom の探索的応答
+
+方法Aの netloom 応答は **repository adapter が採用する MCP verbatim 形状とは異なる独自 envelope**（`{source, tool, geo, timeframe, terms:[…]}`）。`--out` は一時的な探索出力に使い、`datasets/**/data/raw/` に直接保存したり、手書きで run metadata を付けたりしない。repository raw として必要なときは、登録済み plan を用いて方法Bで収集する。
 
 ---
 
 ## データ品質チェック
 
-収集後、必ず以下を確認:
-
-```bash
-SAVE_DIR="<保存先パス>"
-KEYWORD="<使用したキーワード>"
-
-# 1. データ存在確認
-echo "=== データ存在 ==="
-ls -la "$SAVE_DIR/"
-
-# 2. 興味度スコアの分布確認（0-100 の範囲内か）
-echo "=== スコア範囲 ==="
-# JSON から interest 値を抽出して確認
-
-# 3. 期間カバレッジ確認
-echo "=== 期間カバレッジ ==="
-# 過去12ヶ月分のデータがあるか確認
-
-# 4. キーワード一致確認
-echo "=== キーワード ==="
-# 収集したキーワードが意図したものか確認
-```
+- Repository collection は `make collect --live --plan <plan.json>` が G3 compile、adapter validation、L1 adoption/quarantine を実行する。出力状態は `adopted` / `NO_DATA` / failure として区別し、failure を0観測に変換しない。
+- netloom の探索的応答を読む場合は、`--out` で保存した envelope の `source` / `tool` / `geo` / `timeframe` / `terms` を確認する。これは repository raw run や adopted observation ではない。
 
 ---
 
 ## 保存先
 
-研究IDごとに保存先が分かれる。
+- Repository collection: pipeline が `datasets/<study-id>/data/raw/google_trends/<run-id>/` を作成し、採用可能な raw payload、`run_metadata.json`、`artifact-manifest.json` を記録する。手動作成・上書きしない。
+- netloom exploratory output: `--out` の指定先（例 `/tmp/records.json`）と cassette `.cassettes/` に保存する。これは raw run ではない。
 
-```
-datasets/<study-id>/data/raw/google_trends/
-└── {YYYYMMDDTHHMMSSZ}-google-trends-{keyword-slug}/
-    ├── records.json          ← 収集データ（interest-over-time。netloom envelope v1）
-    ├── comparison.json       ← 比較データ（compare-terms 結果、場合のみ）
-    ├── related_queries.json  ← 関連クエリ（related-queries 結果、場合のみ）
-    ├── trending_now.json     ← 本日のトレンド（trending-now 結果、場合のみ）
-    ├── interest_by_region.json ← 地域別（interest-by-region 結果、場合のみ）
-    └── run_metadata.json     ← 実行メタデータ（keyword / geo / timeframe / study_id / response_shape 付き）
-```
-
-**run-id 形式:** `YYYYMMDDTHHMMSSZ-google-trends-{keyword-slug}`（keyword を小文字・ハイフン連結）
+**run-id 形式:** `YYYYMMDDTHHMMSSZ-google-trends-{keyword-slug}`（collector が UTC 実行時刻と登録 query から生成）
 **例:** `20261001T120000Z-google-trends-cbx-rikiddo`（キーワード `CBX リキッド` の場合）
 
 ---
@@ -174,16 +131,18 @@ datasets/<study-id>/data/raw/google_trends/
 |------|------|
 | **低ボリュームクエリ** | 「CBX リキッド」等のニッチキーワードは 0 件や不安定な値になる可能性。比較用に「CBX」等の広いキーワードも収集 |
 | **相対指数 (0-100)** | Google Trends の値は相対的。絶対検索数ではない |
-| **レート制限 (429)** | 複数リクエストを短時間に連打しない。2-5分待機で回復 |
+| **レート制限 (429)** | 連続要求をしない。1 バースト 25 request 以下、間隔 2 秒以上を目安にする（推定根拠は「429 の発生しきい値」）。retry は owner-approved plan と確認済みの実行間隔に従う |
 | **非公式エンドポイント** | trends.google.com の内部API使用。仕様変更の可能性あり |
-| **データ非決定性** | 同一クエリでも結果が変動する場合あり。複数回収集してばらつきを記録 |
+| **データ非決定性** | 同一クエリでも結果が変動する場合あり。複数回収集は owner-approved の反復計画がある場合だけ実施し、各runを別々に記録 |
 | **期間の制約** | 短い期間（1ヶ月未満）はデータが表示されない場合あり。`today 3-m` 以上推奨 |
 
 ---
 
 ## 低ボリュームクエリへの対処
 
-「CBX リキッド」のようなニッチキーワードで Google Trends がデータを返さない場合：
+「CBX リキッド」のようなニッチキーワードで Google Trends がデータを返さない場合、次表は**候補となる別の問い**であり、自動実行する手順ではない。
+
+登録済み study の query・geo・timeframe を変える、比較語を足す、別sourceを収集する、または retry するには、それぞれ owner が認めた plan が必要。既存 plan が複数あっても一括実行せず、owner が「1語ずつ確認」と指示した場合は1 plan / 1 attempt の実行結果を報告して停止する。「時間をあけて retry」は間隔または後続の明示指示が確認できるまで待つ。収集後は `run_id` と `NO_DATA` / failure / adopted の状態を区別し、失敗を0観測やplot入力にしない。Repository run は netloom の探索出力でなく `make collect --live --plan <file>` を通す。study拡張時の再確認規則は [study-compound-extension skill](../../../.agents/skills/study-compound-extension/SKILL.md) を参照。
 
 | 対策 | 説明 |
 |------|------|
@@ -208,13 +167,38 @@ datasets/<study-id>/data/raw/google_trends/
 
 ---
 
-## コスト
+## 認証とtransport
 
-| 項目 | コスト |
+| 項目 | 状態 |
 |------|--------|
-| API キー | 不要 |
-| 収集コスト | **無料** |
-| レート制限 | 短時間の連続リクエストのみ制限あり |
+| Google Trends API key | 不要。pinned `google-trends-mcp@0.1.1` を使用する |
+| Repository live transport | `make collect --live --plan <file>` がローカル stdio MCP child を起動する |
+| Separate IDE/Delta MCP registration | Repository pipeline には不要 |
+
+---
+
+## 429 の発生しきい値（保存済み run からの推定）
+
+repository の `interest_over_time` run **153 件**（`data/raw/google_trends/` と `.quarantine/`、2026-10-14〜2026-12-05）のうち **16 件が HTTP 429**。同一バースト内で 429 の直前に通常応答していた request 数は次のとおり。
+
+| バースト（UTC） | 429 までに通常応答した request | 429 件数 |
+|---|---:|---:|
+| 2026-12-05 08:07:19–08:08:38（5年 31 query、間隔 1.8–2.5 秒） | 27（直前 2 分で 27） | 1 |
+| 2026-11-15 11:53:18–12:18:26（5年候補） | 26（直前 15 分で 26） | 3 |
+| 2026-11-10 19:08:05–19:50:08（13 語バッチ） | 6・12・6 | 5 |
+| 2026-12-02 20:44:58 / 2026-12-03 15:26:52 | 0（当日 1 件目） | 1 ずつ |
+
+推定:
+
+- **1 バースト 25–30 request を超えると 429 が出始める。** 観測された最長の無制限連続応答は 33 request（2026-12-05、2 つのバースト合計）、429 の直前は 26–27 request。
+- **件数だけでは決まらない。** 2026-12-02・12-03 は 24 時間ぶりの 1 件目で 429、2026-12-05 は 429 の直前 27 request が通り、429 の 6 秒後（08:08:38）に別 query が採用された。件数の閾値は**確率を上げる目安**であり、保証ではない。
+- **request 間隔は 1.8–2.5 秒**（2026-12-05 の実測）。待機を入れずに連続実行した場合の値で、より長い間隔での閾値は未計測。
+
+運用:
+
+- 1 バーストは **25 request まで**とし、それ以上は plan を分けて owner の指示を待つ。
+- 429 が出たら、その run は quarantine（`PARSE_FAILED`、payload に HTTP 429）として保持する。自動 retry はしない。
+- 429 直後の別 query は通る場合がある（2026-12-05）。ただし「429 の次は必ず通る」を再試行の根拠にしない。連続して 2 回 429 が出たら停止して報告する（2026-11-15 は同一 query で 3 回連続）。
 
 ---
 
@@ -223,7 +207,7 @@ datasets/<study-id>/data/raw/google_trends/
 | 症状 | 原因 | 対処 |
 |------|------|------|
 | 0 件 / データなし | 低ボリュームクエリ | キーワードを広げる、期間を延長 |
-| 429 Too Many Requests | レート制限 | 2-5分待機して再試行 |
+| 429 Too Many Requests | MCP error payload が HTTP 429 を報告する。repository run では保存された `execution.errors[].code` が `PARSE_FAILED` でも、message がHTTP429を示す場合がある | 元のpayloadとquarantineを保持し、自動retryしない。retryにはowner-approved planとowner-confirmed execution intervalが必要。再試行前にG3を実行時刻で再検証する。件数の目安は「429 の発生しきい値」を参照 |
 | データが不安定 | 相対指数の特性 | 複数回収集、比較で補完 |
 | MCP ツールが見つからない（netloom 経由） | npx / Node が無い、またはサーバー起動失敗 | `npx --version` を確認し、`netloom google-trends …` の stderr と cassette を読む |
 | `--format csv` で exit 2 | GT の related-queries / trending-now / interest-by-region は csv 非対応 | `json` / `text` / `verbatim` を使う |

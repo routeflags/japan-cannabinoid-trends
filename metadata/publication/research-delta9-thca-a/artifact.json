@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "record": "publication_artifact_descriptor",
+  "artifact_id": "research-delta9-thca-a",
+  "path": "publication/research_delta9-thca-a.html",
+  "layer": "publication",
+  "source_kind": "html",
+  "storage_policy_id": "publication-html-candidate",
+  "sha256": "2a38ea37f2e0f952eabb4be588579e10ed3cc1e9be9be5bcd3c2d33edd69e47e",
+  "byte_length": 13069,
+  "recorded_at": "2026-12-05",
+  "notes": "2026-12-05 に新規作成した未公開 publication HTML。Google Trends の 5年採用 run と 12ヶ月の状態のみを載せ、系列値・図は持たない。承認後に対象 HTML の hash を固定した。"
+}

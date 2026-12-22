@@ -1,0 +1,798 @@
+{
+  "batch_id": "20261205-youtube-missing-primary",
+  "document": "youtube-batch-request-plan",
+  "study_id": "cannabinoid-raw-collection",
+  "source_id": "youtube",
+  "design_id": "youtube-liquid-only-primary",
+  "design_authority": "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+  "collector_id": "youtube-apify-scraper",
+  "actor_id": "h7sDV53CddomktSi5",
+  "purpose": "Results record for the 15 registered primary liquid queries that the pre-batch coverage audit reported missing. The owner authorized exactly one actor run per listed query; this batch completed without retries. Coverage remains unadopted until the declared staging workflow is completed.",
+  "scope_authority": {
+    "command": "make audit-youtube-coverage",
+    "report": {
+      "primary_runs": 50,
+      "primary_compounds": "48/63",
+      "primary_queries_covered": "49/64",
+      "missing_compounds": 15,
+      "violations": 0
+    },
+    "verified_from": "committed records only (query design, query registry, staging declarations and data-catalog.json as committed at HEAD)"
+  },
+  "shared_actor_input": {
+    "searchQueries": "exactly one element per run; queries are never combined into one run",
+    "maxResults": 500,
+    "maxResultsShorts": 0,
+    "maxResultStreams": 0,
+    "dateFilter": null,
+    "geo": null,
+    "sortingOrder": null,
+    "basis": "equals `collection_request.actor_input` in the adopted 2026-11-15 candidate-form declarations"
+  },
+  "generation": {
+    "module": "collection.adapters.youtube.request",
+    "function": "plan_actor_input",
+    "arguments": {
+      "date_filter": "all",
+      "max_results": 500,
+      "max_results_shorts": 0,
+      "max_result_streams": 0
+    },
+    "term_source": "metadata/queries/query-registry.json canonical_text",
+    "ordering": "queries sorted by query_id; no timestamps; regeneration is byte-identical"
+  },
+  "recorded_state_definitions": {
+    "no_videos": {
+      "meaning": "The actor run SUCCEEDED and returned one `NO_VIDEOS` error row with zero video rows. With no video rows there is no observable publish-date range, so the payload cannot satisfy a staging declaration and was not adopted. Run IDs are recorded per query when evidence exists.",
+      "attempted": true,
+      "attempt_run_id": null,
+      "run_id_absent_because": "No run ID is recorded for the 2026-11-15 candidate-form attempts; their status survives only in local marker evidence. `thca-liquid-ja` is an exception: its 2026-11-10 run ID is recorded on that query entry and in `.staging/youtube-20261110/thca/status.json`.",
+      "is_zero_observation": false,
+      "evidence": [
+        "datasets/cannabinoid-raw-collection/methodology.md §1.3 (compound-table note) and §2.3",
+        "datasets/cannabinoid-raw-collection/README.md 63-topic coverage table (cell: YouTube 未採用（NO_VIDEOS）) and the YouTube coverage list"
+      ]
+    },
+    "uncollected": {
+      "meaning": "No attempt is recorded for this query. It was registered active on 2026-11-11 and no staging declaration, catalog entry, run id or actor marker exists for it.",
+      "attempted": false,
+      "attempt_run_id": null,
+      "is_zero_observation": false,
+      "evidence": [
+        "datasets/cannabinoid-raw-collection/README.md 63-topic coverage table (cell: YouTube 未収集)",
+        "datasets/cannabinoid-raw-collection/methodology.md §1.3 and §2.3 (the six 2026-11-11 topics are listed apart from the NO_VIDEOS groups)",
+        "metadata/queries/query-registry.json (registered active, intent_id=product_liquid)"
+      ]
+    }
+  },
+  "gates": {
+    "gate-plan": "not applied: `make gate-plan PLAN=<file>` validates `collection-plan-v1` documents (declared absolute window, required capabilities, comparison anchors). These request plans declare no window, so the Google Trends plan gate is the wrong contract.",
+    "pre_collection_capability_gate": "`make collect` cannot execute YouTube in this checkout: no YouTube adapter factory or live session is registered, and the available handover adapter returns LIVE_TRANSPORT_UNIMPLEMENTED. The external Apify handover route does not use this gate; keep the collector status unverified and record that limitation in each declaration (docs/specs/collection-pipeline.md §2)."
+  },
+  "execution": {
+    "authorized": true,
+    "approval_reference": "Owner reply `ok, go` to the 15-request execution hold in this thread (2026-12-06).",
+    "authorization_scope": "Exactly these 15 listed query plans, one run per plan; no retries, alternate inputs, or additional queries.",
+    "approval_required": false,
+    "execution_status": "completed",
+    "attempt_count": 15,
+    "retry_count": 0,
+    "actor_status_counts": {
+      "SUCCEEDED": 15
+    },
+    "video_payload_query_count": 8,
+    "no_videos_marker_query_count": 7,
+    "video_record_count": 1331,
+    "error_marker_count": 7,
+    "first_started_at": "2026-12-06T03:34:26.109Z",
+    "last_finished_at": "2026-12-06T03:47:00.041Z",
+    "payload_root": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch",
+    "payload_retention": "Eight video-bearing payloads adopted to datasets/cannabinoid-raw-collection/data/raw/youtube/<run_id>/ as local git_untracked/private. The original source payloads remain under execution.payload_root. Raw payload files were not committed.",
+    "stage_status": "completed",
+    "staged_run_count": 8,
+    "l1_adoption_status": "completed",
+    "l1_adopted_run_count": 8,
+    "l1_stopped_run_count": 0,
+    "l1_findings_per_run": [
+      "COLLECTOR_LEGACY_REFERENCE (informational; collector remains unverified)",
+      "COMPARISON_NOT_COMPARABLE (informational; each single series is normalized to its own peak)"
+    ],
+    "raw_retention": "git_untracked/private; raw YouTube rows were not added to Git.",
+    "catalog_status": "persisted/reconciled locally",
+    "catalog_manifest_count": 155,
+    "catalog_artifact_count": 251,
+    "catalog_errors": 0,
+    "current_youtube_coverage_audit": {
+      "primary_runs": 58,
+      "primary_compounds": "56/63",
+      "primary_queries": "57/64",
+      "missing_compounds": 7,
+      "violations": 0,
+      "interpretation": "8 video-bearing declarations/runs now cover 8 queries; seven NO_VIDEOS remain missing. Coverage report describes primary query coverage; raw payloads are local git_untracked."
+    },
+    "remaining_after_adoption": [
+      "Do not commit raw payloads; retain local git_untracked policy.",
+      "No retries are authorized; seven NO_VIDEOS markers remain unadopted.",
+      "The data-catalog, README and batch manifest changes remain uncommitted; commit only if separately directed."
+    ]
+  },
+  "sending": "Completed: exactly 15 actor runs were sent once each, all terminal status SUCCEEDED, no retries. Eight queries returned 1,331 video rows and were L1-adopted; seven queries returned one NO_VIDEOS marker each and remain unadopted. Raw YouTube payloads are local git_untracked/private; none was committed.",
+  "queries": [
+    {
+      "query_id": "6ar-9r-10as-hhc-liquid-ja",
+      "term": "(6aR,9R,10aS)-HHC リキッド",
+      "compound_id": "compound_6ar_9r_10as_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6ar-9r-10as-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6ar-9r-10as-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6ar-9r-10as-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "X7n6m1a6VdK0g6iij",
+        "dataset_id": "iTJkxzD11E5kdxOs6",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:34:26.109Z",
+        "collection_finished_at": "2026-12-06T03:34:29.335Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6ar-9r-10as-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "295c85d9dcedfd7ee5b3b2f196553fd44f003f232fc7840d5a4af307ebd8d24f",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6ar-9r-10as-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "d69b562642031db4a44229591e8b3662a17d1e0edf3718f7a06fec535b6a56ea",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "6ar-9s-10as-hhc-liquid-ja",
+      "term": "(6aR,9S,10aS)-HHC リキッド",
+      "compound_id": "compound_6ar_9s_10as_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6ar-9s-10as-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6ar-9s-10as-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6ar-9s-10as-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "him6WsSqFL6W2Lylg",
+        "dataset_id": "QX0sx2S9B2GE8WzOh",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:34:31.713Z",
+        "collection_finished_at": "2026-12-06T03:34:36.663Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6ar-9s-10as-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "e21ede130cc211bd86e8f3ba29c46dec1a385c9d5f9c0d639fe256efa18fa9bc",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6ar-9s-10as-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "d9aca2a8bf17fe3a5cf07adddb737264b3a83151a53ac5d37c011047493e7e37",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "6as-9r-10ar-hhc-liquid-ja",
+      "term": "(6aS,9R,10aR)-HHC リキッド",
+      "compound_id": "compound_6as_9r_10ar_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6as-9r-10ar-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6as-9r-10ar-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6as-9r-10ar-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "X92RWvHLMobgO3caK",
+        "dataset_id": "FCz7UgfYmKph4370b",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:34:39.085Z",
+        "collection_finished_at": "2026-12-06T03:34:46.957Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9r-10ar-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "76a020cde3c6caae6213c21246015f19367ceefb4121cd7478273863113aef52",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9r-10ar-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "86c4837be8b9c535e5290be7ed693a4883bf42260056aba9456da4e991637c4f",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "6as-9r-10as-hhc-liquid-ja",
+      "term": "(6aS,9R,10aS)-HHC リキッド",
+      "compound_id": "compound_6as_9r_10as_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6as-9r-10as-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6as-9r-10as-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6as-9r-10as-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "2RhvFFdddf28q6RNY",
+        "dataset_id": "Qg5CFK547mrEgZJeJ",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:34:49.323Z",
+        "collection_finished_at": "2026-12-06T03:34:52.835Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9r-10as-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "2dd75123a62d86ded8b55e4697f42f65bbb8e0656da2927aac74de7f01810568",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9r-10as-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "f0c74f198c65ea1985074f0e0c0e465da99d71fde6f77dbe99157c09addcfaf9",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "6as-9s-10ar-hhc-liquid-ja",
+      "term": "(6aS,9S,10aR)-HHC リキッド",
+      "compound_id": "compound_6as_9s_10ar_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6as-9s-10ar-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6as-9s-10ar-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6as-9s-10ar-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "hZooszy4vc1AQCzqc",
+        "dataset_id": "Aj2pcReIG3OrzRrWZ",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:34:55.074Z",
+        "collection_finished_at": "2026-12-06T03:34:58.010Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9s-10ar-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "24a0320f2759b5afd4d36e29dc7d7bf21f1806fda2243f28af6991c1338bf5ea",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9s-10ar-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "c045b1a800784b003cdfba419184cce413b618bf72284b15a8180569e7e1767c",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "6as-9s-10as-hhc-liquid-ja",
+      "term": "(6aS,9S,10aS)-HHC リキッド",
+      "compound_id": "compound_6as_9s_10as_hhc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-6as-9s-10as-hhc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_6as-9s-10as-hhc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `6as-9s-10as-hhc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "ndSr5UWEBUdEcoYNn",
+        "dataset_id": "GrVrpedrDwIKZTjzx",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:35:00.301Z",
+        "collection_finished_at": "2026-12-06T03:35:06.001Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9s-10as-hhc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "b4bc6a666534e6bdca153a6adf078875f5fb474e6b537546adc7443fec329438",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/6as-9s-10as-hhc-liquid-ja/payload.json",
+        "final_payload_sha256": "81759d2c88bbdec2434f7b191bd3c23cc4c39d46c2c32c96c3acf4fa7384cca3",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "delta6a-7-thc-liquid-ja",
+      "term": "Δ6a(7)-THC リキッド",
+      "compound_id": "compound_delta6a_7_thc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta6a-7-thc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_delta6a-7-thc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta6a-7-thc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "dhASK3d8bxNx41Dpm",
+        "dataset_id": "dy57Q3RBrttHdp052",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:35:08.297Z",
+        "collection_finished_at": "2026-12-06T03:35:16.941Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta6a-7-thc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "e1bf8cdc981d372a7ed68bb02981b544039ac0c70cc413dd1606cbc0607be585",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta6a-7-thc-liquid-ja/payload.json",
+        "final_payload_sha256": "6e8ea9d4dfc39141d0293bc1aeb89075a259486ff03a5bb3c023c7a4e4d06478",
+        "dataset_item_count": 1,
+        "video_record_count": 1,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 1,
+        "observed_date_min_utc": "2025-08-21T14:31:58+00:00",
+        "observed_date_max_utc": "2025-08-21T14:31:58+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033508Z-youtube-cannabinoid-raw-collection-delta6a-7-thc-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033508Z-youtube-cannabinoid-raw-collection-delta6a-7-thc-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "delta7-thc-liquid-ja",
+      "term": "Δ7-THC リキッド",
+      "compound_id": "compound_delta7_thc",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta7-thc-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-15 (actor build not recorded)",
+        "evidence": [
+          "publication/research_delta7-thc.html (this query's state record; attempt 2026-11-15 (actor build not recorded))",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta7-thc-liquid-ja`"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "SU5YvAahBGgU6KzIq",
+        "dataset_id": "YmYqEXfeabb3CLf2N",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:35:19.214Z",
+        "collection_finished_at": "2026-12-06T03:35:26.206Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta7-thc-liquid-ja/actor-input.json",
+        "actor_input_sha256": "068c79356004f188f7347bd7e275b94748e204f9aecba06967bd30865db6ab71",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta7-thc-liquid-ja/payload.json",
+        "final_payload_sha256": "08eba11e688bc7d9e2d1c4661d133a3e730e61b77fe8258b9371c864d98562da",
+        "dataset_item_count": 1,
+        "video_record_count": 0,
+        "error_marker_count": 1,
+        "result_state": "NO_VIDEOS",
+        "unique_video_id_count_within_run": 0,
+        "observed_date_min_utc": null,
+        "observed_date_max_utc": null,
+        "observed_date_basis": null,
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "not_adopted",
+        "reason": "NO_VIDEOS marker has no observable publish-date window; not a zero observation; no retry authorized."
+      }
+    },
+    {
+      "query_id": "delta8-thca-liquid-ja",
+      "term": "Δ8-THCA リキッド",
+      "compound_id": "compound_delta8_thca",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta8-thca-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta8-thca-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "s6oSlkquaMRBAAkiP",
+        "dataset_id": "0vjVLm2UAI4uchu3g",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:35:28.472Z",
+        "collection_finished_at": "2026-12-06T03:43:00.855Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thca-liquid-ja/actor-input.json",
+        "actor_input_sha256": "ff7464ec64911928f54eef416e9e1dfcd6c30878bc058c13aa412969362acd43",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thca-liquid-ja/payload-final.json",
+        "final_payload_sha256": "be6ab83dc0ab700b4e9e81aab59821ba2aee9a90a90262b4f017a06205914daf",
+        "dataset_item_count": 437,
+        "video_record_count": 437,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 437,
+        "observed_date_min_utc": "2012-05-10T22:03:52+00:00",
+        "observed_date_max_utc": "2026-12-02T01:00:36+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0,
+        "intermediate_dataset_snapshot": {
+          "path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thca-liquid-ja/payload.json",
+          "item_count": 65,
+          "sha256": "43908a15d34f1363fc06cc2a228980df08651f826566449dcc0a7736ab7c03b3",
+          "note": "fetched while actor status was RUNNING; not used as final payload"
+        }
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033528Z-youtube-cannabinoid-raw-collection-delta8-thca-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033528Z-youtube-cannabinoid-raw-collection-delta8-thca-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "delta8-thcb-liquid-ja",
+      "term": "Δ8-THCB リキッド",
+      "compound_id": "compound_delta8_thcb",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta8-thcb-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta8-thcb-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "xKLxaoc1mwFi7XETd",
+        "dataset_id": "sMo4zas5e2xhpx1DZ",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:36:31.425Z",
+        "collection_finished_at": "2026-12-06T03:38:32.283Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thcb-liquid-ja/actor-input.json",
+        "actor_input_sha256": "86d48a890208af8cdc7760a4c1602d6535713a6039963d420346ad132e8ff020",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thcb-liquid-ja/payload-final.json",
+        "final_payload_sha256": "32bbcf13dc305881bbcb3e9b0c31d416a4cd9bfd89439be69d2e2e82288db3a3",
+        "dataset_item_count": 77,
+        "video_record_count": 77,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 77,
+        "observed_date_min_utc": "2021-11-26T16:08:53+00:00",
+        "observed_date_max_utc": "2025-08-21T14:31:58+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0,
+        "intermediate_dataset_snapshot": {
+          "path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta8-thcb-liquid-ja/payload.json",
+          "item_count": 45,
+          "sha256": "568307415bac57088a21f609b250814bc865de0fa8ff72ee2a6c518420f72f73",
+          "note": "fetched while actor status was RUNNING; not used as final payload"
+        }
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033631Z-youtube-cannabinoid-raw-collection-delta8-thcb-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033631Z-youtube-cannabinoid-raw-collection-delta8-thcb-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "delta9-thca-a-liquid-ja",
+      "term": "Δ9-THCA-A リキッド",
+      "compound_id": "compound_delta9_thca_a",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta9-thca-a-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta9-thca-a-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "uTnmA2CylSdeKpzEk",
+        "dataset_id": "YYr4oK7i3gyJ77LYm",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:37:34.088Z",
+        "collection_finished_at": "2026-12-06T03:39:12.816Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta9-thca-a-liquid-ja/actor-input.json",
+        "actor_input_sha256": "666445513ab374e921e97b63ca73cab58adf161d5a6956bd77447bb2c52a55f6",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta9-thca-a-liquid-ja/payload-final.json",
+        "final_payload_sha256": "3914e89f0af49926f747ff2332ac519dc3b0fb63ae308d31a3d0eeb5696c701f",
+        "dataset_item_count": 59,
+        "video_record_count": 59,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 59,
+        "observed_date_min_utc": "2015-04-02T23:13:05+00:00",
+        "observed_date_max_utc": "2026-11-16T22:20:05+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0,
+        "intermediate_dataset_snapshot": {
+          "path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta9-thca-a-liquid-ja/payload.json",
+          "item_count": 58,
+          "sha256": "cd5d3081e87db95762d6823db15f6154aef0a893732d94384f3ef66b1fd74913",
+          "note": "fetched while actor status was RUNNING; not used as final payload"
+        }
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033734Z-youtube-cannabinoid-raw-collection-delta9-thca-a-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033734Z-youtube-cannabinoid-raw-collection-delta9-thca-a-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "delta9-thcb-liquid-ja",
+      "term": "Δ9-THCB リキッド",
+      "compound_id": "compound_delta9_thcb",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-delta9-thcb-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `delta9-thcb-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "jC14RKoy5DSbBkwem",
+        "dataset_id": "KyC4df8WRHjasaGPy",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:38:36.890Z",
+        "collection_finished_at": "2026-12-06T03:38:59.798Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta9-thcb-liquid-ja/actor-input.json",
+        "actor_input_sha256": "d5a142c75f3cd98fdfe21062c946eb7b9308208014189857ec1585373752b438",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/delta9-thcb-liquid-ja/payload.json",
+        "final_payload_sha256": "7df9fc7c5edb23ade99c0876253aa3b5530a9f50cf3243dcd286d52f763e51b0",
+        "dataset_item_count": 20,
+        "video_record_count": 20,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 20,
+        "observed_date_min_utc": "2022-06-23T18:42:34+00:00",
+        "observed_date_max_utc": "2025-12-26T08:00:58+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033836Z-youtube-cannabinoid-raw-collection-delta9-thcb-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033836Z-youtube-cannabinoid-raw-collection-delta9-thcb-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "thca-b-liquid-ja",
+      "term": "THCA-B リキッド",
+      "compound_id": "compound_thca_b",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-thca-b-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `thca-b-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "bb9J9r1KvfBGjxRrF",
+        "dataset_id": "FAv2nnwO9AStq2py9",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:39:02.348Z",
+        "collection_finished_at": "2026-12-06T03:45:33.114Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-b-liquid-ja/actor-input.json",
+        "actor_input_sha256": "ede42d7640d338ebf12af5bea9d1d3d98c54177d40a484eb0b47390b2ca50ab4",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-b-liquid-ja/payload-final.json",
+        "final_payload_sha256": "dc1d8cb3f9eabda4b950ff492b033b0494d44f046fc60f49377acf051c96922c",
+        "dataset_item_count": 276,
+        "video_record_count": 276,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 276,
+        "observed_date_min_utc": "2010-05-25T07:04:24+00:00",
+        "observed_date_max_utc": "2026-11-13T02:40:58+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0,
+        "intermediate_dataset_snapshot": {
+          "path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-b-liquid-ja/payload.json",
+          "item_count": 73,
+          "sha256": "36fd68857fa6c03fe9cf108a57a95a55bf56e020ba7291de69a069404ae4e8c4",
+          "note": "fetched while actor status was RUNNING; not used as final payload"
+        }
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T033902Z-youtube-cannabinoid-raw-collection-thca-b-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T033902Z-youtube-cannabinoid-raw-collection-thca-b-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "thca-liquid-ja",
+      "term": "THCA リキッド",
+      "compound_id": "compound_thca",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-thca-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "no_videos",
+        "attempted_at": "2026-11-10T20:13:49.942Z (actor build 0.0.329)",
+        "evidence": [
+          "publication/research_thca.html (this query's state record; attempt 2026-11-10 (actor build 0.0.329))",
+          ".staging/youtube-20261110/thca/status.json (run WTpeEmC802Q8m5eiZ, dataset rgRrCqLxlY4pgzVWV, SUCCEEDED)",
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `thca-liquid-ja`"
+        ],
+        "attempt_run_id": "WTpeEmC802Q8m5eiZ",
+        "dataset_id": "rgRrCqLxlY4pgzVWV",
+        "recorded_status": "SUCCEEDED"
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "lOoCmBlnZglx5VLqS",
+        "dataset_id": "uJeVNL4dHiSlDevho",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:40:05.014Z",
+        "collection_finished_at": "2026-12-06T03:47:00.041Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-liquid-ja/actor-input.json",
+        "actor_input_sha256": "96c79a5fa9f0137d353f0fa9ea7197750addc6f51bd76846c5edef5fa83a3585",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-liquid-ja/payload-final.json",
+        "final_payload_sha256": "eb42acf202e5280a1881a1b8584d06052ae84d9681a94180eaa3bd5624dc0ec4",
+        "dataset_item_count": 414,
+        "video_record_count": 414,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 414,
+        "observed_date_min_utc": "2016-03-09T20:34:17+00:00",
+        "observed_date_max_utc": "2026-12-03T15:00:11+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0,
+        "intermediate_dataset_snapshot": {
+          "path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thca-liquid-ja/payload.json",
+          "item_count": 52,
+          "sha256": "cba6b7e2ee8e1d4c74a176cc654ae5b63c4fa4fb8ad9a1eee32eef8125d6c181",
+          "note": "fetched while actor status was RUNNING; not used as final payload"
+        }
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T034005Z-youtube-cannabinoid-raw-collection-thca-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T034005Z-youtube-cannabinoid-raw-collection-thca-liquid-ja",
+        "catalog_entry": true
+      }
+    },
+    {
+      "query_id": "thcb-o-acetate-liquid-ja",
+      "term": "THCB-O-acetate リキッド",
+      "compound_id": "compound_thcb_o_acetate",
+      "plan_file": "metadata/plans/youtube/20261205-youtube-thcb-o-acetate-liquid-ja.json",
+      "state_before_authorized_batch": {
+        "state": "uncollected",
+        "attempted_at": null,
+        "evidence": [
+          "datasets/cannabinoid-raw-collection/README.md coverage table row for `thcb-o-acetate-liquid-ja` (YouTube 未収集)"
+        ]
+      },
+      "latest_attempt": {
+        "actor_status": "SUCCEEDED",
+        "actor_run_id": "JHT510hew6u1sS7Kl",
+        "dataset_id": "GXVsY4yNCC5EQc4lJ",
+        "actor_build_id": "4vepiiGb2FmIkcewq",
+        "actor_build_number": "0.0.346",
+        "collection_started_at": "2026-12-06T03:41:07.594Z",
+        "collection_finished_at": "2026-12-06T03:41:54.266Z",
+        "actor_input_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thcb-o-acetate-liquid-ja/actor-input.json",
+        "actor_input_sha256": "a92ad99a867afeeb0a1b493a562624894c81793e86586f7fe41aeb4e20b4314c",
+        "final_payload_path": ".staging/.inputs/youtube/20261206T032609Z-authorized-15-query-batch/thcb-o-acetate-liquid-ja/payload.json",
+        "final_payload_sha256": "748dcceb6e5ba5e74067a41cfc3ac6352daa0b1444b3f8f90f1623990ff9a950",
+        "dataset_item_count": 47,
+        "video_record_count": 47,
+        "error_marker_count": 0,
+        "result_state": "video_rows_returned",
+        "unique_video_id_count_within_run": 47,
+        "observed_date_min_utc": "2021-11-26T16:08:53+00:00",
+        "observed_date_max_utc": "2025-08-21T14:31:58+00:00",
+        "observed_date_basis": "min/max of returned `date` values; not an actor request filter",
+        "retries": 0
+      },
+      "l1_adoption": {
+        "status": "adopted",
+        "run_id": "20261206T034107Z-youtube-cannabinoid-raw-collection-thcb-o-acetate-liquid-ja",
+        "raw_path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261206T034107Z-youtube-cannabinoid-raw-collection-thcb-o-acetate-liquid-ja",
+        "catalog_entry": true
+      }
+    }
+  ],
+  "execution_results": {
+    "run_status": "15/15 SUCCEEDED",
+    "queries_with_video_rows": 8,
+    "queries_with_NO_VIDEOS": 7,
+    "video_records_returned": 1331,
+    "error_marker_rows": 7,
+    "deduplication": "No cross-run deduplication. Within-run unique video IDs were counted for verification; all video rows had distinct IDs in their own run.",
+    "request_condition": "Unbounded keyword search: one canonical liquid query, maxResults 500, Shorts/streams excluded, no dateFilter and no geo filter. Observed date ranges are payload-derived, not request filters.",
+    "l1_adoption": {
+      "status": "8/8 adopted",
+      "stopped": 0,
+      "informational_findings_per_run": [
+        "COLLECTOR_LEGACY_REFERENCE (informational; collector remains unverified)",
+        "COMPARISON_NOT_COMPARABLE (informational; each single series is normalized to its own peak)"
+      ],
+      "raw_retention": "git_untracked/private"
+    },
+    "catalog": {
+      "status": "reconciled locally",
+      "manifest_count": 155,
+      "artifact_count": 251,
+      "errors": 0,
+      "reconciliation_note": "A full regeneration from this checkout had only 123 manifests / 219 artifacts because 32 older git_untracked YouTube artifacts in HEAD had no local raw directory. Those prior catalog entries were preserved, and all 46 generated additions (38 Google Trends artifacts from existing local work plus 8 new YouTube artifacts) were merged."
+    },
+    "coverage_after_adoption": {
+      "primary_runs": 58,
+      "primary_compounds": "56/63",
+      "primary_queries": "57/64",
+      "missing_compounds": 7,
+      "violations": 0
+    }
+  }
+}

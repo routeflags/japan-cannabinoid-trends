@@ -9,6 +9,13 @@
 #   make adopt-all                    adopt every staged run (L1 verdict each)
 #   make platform-trends              rebuild processed Google Trends + YouTube release tables
 #   make youtube-aggregate            build HHBD YouTube monthly result counts
+#   make youtube-aggregate-candidate-forms
+#                                     build per-run monthly counts for the 19
+#                                     adopted 2026-11-15 candidate-form runs
+#   make youtube-aggregate-20261206-batch
+#                                     build per-run monthly counts for the 8
+#                                     adopted 2026-12-06 liquid runs (local
+#                                     candidate; not publication-approved)
 #   make audit-new-runs               new-run contract audit (read-only)
 #   make audit-adoption               adoption backlog: raw run dirs and the metadata a
 #                                     declaration needs (run where the raw layer is)
@@ -23,6 +30,9 @@
 #   make audit-distribution-scope     release slice vs raw study scope
 #   make audit-snapshots              regenerate tracked docs/audits snapshots
 #   make gates                        validation gate scripts
+#   make task-init                    create/migrate ignored local task index
+#   make task-status                  read-only local task status report
+#   make task-audit                   read-only task index integrity audit
 
 PYTHON ?= .venv/bin/python
 WORKSPACE ?= .
@@ -33,11 +43,13 @@ RETENTION ?= metadata/provenance/retention
 GATE ?= registries
 GATE_ARGS ?=
 PLAN ?=
+TASK_DB ?= .agents/task-manager/task-manager.db
+TASK_ARGS ?=
 
-.PHONY: help test collect stage adopt-all platform-trends youtube-aggregate audit-new-runs audit-adoption audit-publication audit-raw-completeness audit-raw-retention audit-youtube-coverage audit-comparison-scale gate-plan audit-distribution-scope audit-snapshots release-preflight gates check-venv
+.PHONY: help test collect stage adopt-all platform-trends youtube-aggregate youtube-aggregate-candidate-forms youtube-aggregate-20261206-batch audit-new-runs audit-adoption audit-publication audit-raw-completeness audit-raw-retention audit-youtube-coverage audit-comparison-scale gate-plan audit-distribution-scope audit-snapshots release-preflight gates check-venv gt-aggregate task-init task-status task-audit
 
 help:
-        @echo "Targets: test | stage DECLARATION=<file> | adopt-all | platform-trends | youtube-aggregate | audit-new-runs | audit-adoption | audit-publication | audit-raw-completeness | audit-raw-retention | audit-youtube-coverage | audit-comparison-scale | gate-plan PLAN=<file> | audit-distribution-scope | audit-snapshots | release-preflight | gates"
+	@echo "Targets: test | stage DECLARATION=<file> | adopt-all | platform-trends | youtube-aggregate | youtube-aggregate-candidate-forms | youtube-aggregate-20261206-batch | audit-new-runs | audit-adoption | audit-publication | audit-raw-completeness | audit-raw-retention | audit-youtube-coverage | audit-comparison-scale | gate-plan PLAN=<file> | audit-distribution-scope | audit-snapshots | release-preflight | gates | task-init | task-status | task-audit"
 
 # Local development runs through .venv (see docs/specs/validation-framework.md
 # §2).  Fail fast with setup guidance when the interpreter is absent instead of
@@ -68,6 +80,28 @@ platform-trends: check-venv
 
 youtube-aggregate: check-venv
 	$(PYTHON) -m processing.cli youtube-monthly-aggregate
+
+# Multi-run aggregate for the declared 2026-11-15 candidate-form batch.  The
+# selection is committed provenance; the raw runs are machine-local.  Without
+# them the command fails closed and writes nothing (missing is not zero), and
+# it never touches the approved HHBD artifact or its publication decision.
+youtube-aggregate-candidate-forms: check-venv
+	$(PYTHON) -m processing.cli youtube-multi-run-aggregate
+
+# Multi-run aggregate for the 8 adopted 2026-12-06 liquid runs.  A separate
+# selection and output directory from the candidate-form batch (batches are
+# never folded together); the raw runs are machine-local and the output is a
+# local candidate only, not publication-approved.  Without local raw the
+# command fails closed and writes nothing.
+youtube-aggregate-20261206-batch: check-venv
+	$(PYTHON) -m processing.cli youtube-batch-20261206-aggregate
+
+# Weekly series of every adopted single-series Google Trends run of one
+# window, selected from the committed catalog.  Each row keeps its run_id
+# (a series is normalised to its own peak), so this is a long table, not a
+# cross-run total.
+gt-aggregate: check-venv
+	$(PYTHON) -m processing.cli google-trends-aggregate
 
 audit-new-runs: check-venv
 	$(PYTHON) -m validation.cli audit-new-runs
@@ -147,3 +181,15 @@ release-preflight: check-venv
 
 gates: check-venv
 	bash scripts/validation/run-gates.sh $(GATE) $(GATE_ARGS)
+
+# Local task-status index (ignored .agents/task-manager/task-manager.db).
+# These targets only touch the local SQLite index; task/issue Markdown stays
+# canonical and release/publication/research data are untouched.
+task-init: check-venv
+	$(PYTHON) -m task_management.cli init --db $(TASK_DB)
+
+task-status: check-venv
+	$(PYTHON) -m task_management.cli status --db $(TASK_DB) $(TASK_ARGS)
+
+task-audit: check-venv
+	$(PYTHON) -m task_management.cli audit --db $(TASK_DB) $(TASK_ARGS)

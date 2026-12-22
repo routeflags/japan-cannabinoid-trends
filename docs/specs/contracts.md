@@ -1,6 +1,6 @@
 # 契約（Contract）のドメインモデル
 
-**版:** 1.2.4（2026-11-01）
+**版:** 1.2.5（2026-11-16）
 **目的:** リポジトリ内で多義的に使われてきた「契約」を、境界づけられたコンテキストごとの
 **版を持つ検証可能な合意**として定義し、宣言場所・所有者・検査手段を 1 つの台帳に集約する。
 併せて、**パイプライン**をドメイン上 **生産 (Production)** として定義し、契約に沿う
@@ -42,6 +42,7 @@
 | **インターフェース契約** | 実装が満たすべき型・振る舞いの宣言 | 収集・保管 | `collection/core/contracts.py`、`collection/core/staging.py`、`storage/contracts.py` | モジュール定数 | 各 contract test |
 | **ゲート契約** | 段階遷移の可否判定 | 契約 | `src/validation/`、`src/research/`（宣言場所。所有とは分離する） | （未宣言。§10） | 検証・研究の CLI + 監査レポート |
 | **判断記録** | 人間の判断と根拠（公開承認・証拠フラグ） | 公開 | `metadata/publication/<artifact_id>/` | — | `validation.cli gate-publication` |
+| **プロプライエタリー (Proprietary)** | 文脈依存の修飾語で、単独では法的な所有権・独占権・ライセンス条件を確定しない。本リポジトリでは、(1) 研究者が構成する独自指標、(2) アクセス制限のある他者管理データ、(3) 組成が開示されていない市販ブレンドを指す用例がある。用例ごとに対象と、該当するアクセス・開示・再配布条件を明記する | 契約（語彙定義）。使用は研究・公開・分類の各文脈 | 本仕様 §2、`.github/skills/cannabinoid-trend-whitepaper-validator/SKILL.md` §22、`.github/skills/citation-stakeholder-strategist/SKILL.md`、`metadata/taxonomy/compound-taxonomy.skos.jsonld` | — | 文書レビューで対象・意味を特定する。用語だけから法的地位を推定しない |
 
 「契約」は**総称としてのみ**使う。個別の文書名には使わない（`collection-run-v1` であって
 `collection-run契約` ではない）。
@@ -168,6 +169,10 @@ flowchart TD
 4. **ゲート契約の owner は契約**。検証・研究は検査・行使を分担する
    （AGENTS.md Domain Language）。宣言場所が `src/validation/` /
    `src/research/` にあっても所有は変わらない。
+5. **ローカル作業索引は補助層**。`src/task_management/` は研究データ・契約条件・
+   判定意味を所有しない横断的なローカル作業管理であり、その schema 契約の
+   owner `task_management` / group `TM` は暫定登録である（最終分類は owner
+   確認待ち。`docs/specs/task-management.md`）。
 
 ---
 
@@ -260,7 +265,7 @@ python -m validation.cli contract-ledger --output docs/audits/contract-ledger.js
 | ゲート契約 | `GATE_CONTRACTS` |
 | ギャップ | 未宣言のスコープ / 版、存在しない宣言先、存在しない文書 |
 
-2026-10-15 の実測: **28 契約（スキーマ 19 / インターフェース 3 / ゲート 6）、文書 12、ギャップ 7**。
+2026-10-16 の実測: **42 契約（スキーマ 32 / インターフェース 3 / ゲート 7）、文書 45、ギャップ 8**。
 
 ---
 
@@ -294,6 +299,7 @@ python -m validation.cli contract-ledger --output docs/audits/contract-ledger.js
 
 | 日付 | 版 | 内容 |
 |---|---|---|
+| 2026-11-16 | 1.2.5 | §2 にプロプライエタリーの文脈別用例を追加し、権利状態・アクセス条件を用語だけから推定しない規則を明記 |
 | 2026-11-01 | 1.2.4 | 追跡状態（tracking state）を §2 に追加し、§2.2 でローカル存在・追跡状態・公開可否・リリースを区別。「保持」＝Git 追跡（Repository Storage）とする owner 決定を反映 |
 | 2026-10-16 | 1.2.3 | 生産を「判定しない」から「契約に沿って検収するが、判定ルール・理由・可否意味を独自所有しない」に更新し、出荷（Shipping）を追加 |
 | 2026-10-16 | 1.2.2 | U4 案C（未宣言維持＋トリガー正式化）の owner 決定を §10 に同期。G1 は意図的に open のまま残し、再判断トリガー T1–T3 を記録 |

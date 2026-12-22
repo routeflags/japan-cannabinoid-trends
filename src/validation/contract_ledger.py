@@ -48,7 +48,19 @@ LEDGER_SCHEMA_VERSION = "1.0.0"
 #: (contracts.md 3.1/3.2).  ``contract`` is the owner of gate contracts only:
 #: the governance context that bundles the verdicts validation and research
 #: execute and inspect (contracts.md §2/§4, AGENTS.md Domain Language).
-CONTEXTS = ("collection", "storage", "validation", "research", "publication", "contract")
+CONTEXTS = (
+    "collection",
+    "storage",
+    "validation",
+    "research",
+    "publication",
+    "contract",
+    # Cross-cutting local workflow index (src/task_management).  It produces
+    # task-state records, never research data or verdict meanings.  The
+    # contract-ledger owner for the schema layer is provisional pending the
+    # owner's bounded-context decision (plan §10/§11).
+    "task_management",
+)
 
 KIND_SCHEMA = "schema_contract"
 KIND_INTERFACE = "interface_contract"
@@ -98,6 +110,24 @@ SCHEMA_SCOPE: dict[str, tuple[str, str]] = {
     "study-registry-v1": ("research", "G7"),
     "measurement-registry-v1": ("research", "G7"),
     "research-view-v1": ("research", "G7"),
+    # Derived study-level topic/source coverage matrix and its cells.
+    "topic-platform-coverage-v1": ("research", "G7"),
+    "topic-platform-coverage-matrix-v1": ("research", "G7"),
+    # Local task-management workflow index records (TM).  Structural shapes
+    # only; the producing context is the cross-cutting task_management layer
+    # and validation remains the enforcer (contracts.md §4).
+    "task-record-v1": ("task_management", "TM"),
+    "task-document-ref-v1": ("task_management", "TM"),
+    "task-required-ref-v1": ("task_management", "TM"),
+    "task-event-v1": ("task_management", "TM"),
+    "task-link-v1": ("task_management", "TM"),
+    "task-claim-v1": ("task_management", "TM"),
+    "task-artifact-v1": ("task_management", "TM"),
+    "task-evaluation-v1": ("task_management", "TM"),
+    "task-storage-target-v1": ("task_management", "TM"),
+    "task-inventory-record-v1": ("task_management", "TM"),
+    "task-validation-v1": ("task_management", "TM"),
+    "task-deliverable-v1": ("task_management", "TM"),
 }
 
 #: Interface contracts: what an implementation must provide at a boundary.

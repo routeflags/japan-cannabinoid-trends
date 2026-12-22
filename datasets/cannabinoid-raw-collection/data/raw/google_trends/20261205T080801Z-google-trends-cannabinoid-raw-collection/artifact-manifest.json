@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20261205T080801Z-google-trends-cannabinoid-raw-collection",
+  "artifacts": [
+    {
+      "artifact_id": "20261205T080801Z-google-trends-cannabinoid-raw-collection-payload-json",
+      "path": "payload.json",
+      "artifact_type": "raw_response",
+      "format": "json",
+      "schema_id": "google-trends-mcp-tool-result-v1",
+      "byte_length": 7799,
+      "sha256": "bbc2322cf35c56d505c04033641a509aac4e2f9bdcb3ec32c4afa1f680a4f06f",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 261
+    },
+    {
+      "artifact_id": "20261205T080801Z-google-trends-cannabinoid-raw-collection-records-9-r-hhc-json",
+      "path": "records_9-r-hhc.json",
+      "artifact_type": "timeseries",
+      "format": "json",
+      "schema_id": "google-trends-interest-over-time-v1",
+      "byte_length": 15536,
+      "sha256": "02460adee19f99795b048baa880b7e121e6b169dfd265e579c76eee6557f3431",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 261,
+      "derived_from": [
+        "20261205T080801Z-google-trends-cannabinoid-raw-collection-payload-json"
+      ]
+    }
+  ]
+}

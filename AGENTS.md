@@ -2,7 +2,11 @@
 
 ## Repository Mission
 
-This repository maintains reproducible longitudinal datasets concerning cannabinoid-related trends in Japan.
+This repository maintains reproducible longitudinal datasets concerning cannabinoid-related trends in Japan. The moonshot is comprehensive domestic trend evidence across all cannabinoid topics registered in the current research dictionaries and all sources declared by study designs, with validated, citable outputs made publicly available through versioned releases. “All” is registry-bounded and does not claim an exhaustive universe of every chemically possible cannabinoid or a census of every platform.
+
+A current published release is one distribution slice of the broader research program, not the boundary of the repository's research scope. New, provenance-backed data outside a released slice may be processed and considered for a later version; do not silently add it to or rewrite an existing DOI-pinned release.
+
+The SEO-operations repository is a publicity and reader-facing communication channel for this research, not a source of truth for data. Guides may explain or publicize released evidence, but must point to the authoritative versioned dataset and preserve its source-specific units, scope, and limitations. Publicity does not replace publication review or data release.
 
 Data may originate from:
 
@@ -604,7 +608,7 @@ Published versions should remain historically reproducible.
 
 # Citation and DOI
 
-The repository is intended to support formal citation.
+The repository is intended to support formal citation and public availability of validated research outputs. Public release is a project goal, but an individual dataset/version must pass the Publication Gate and follow the release workflow before distribution.
 
 Maintain:
 
@@ -786,6 +790,34 @@ ensure the transformation is reproducible.
 If PUBLICATION:
 
 run the publication validation gate.
+
+---
+
+# Task Status Index (Local)
+
+Local task/workflow state may be indexed in an ignored SQLite file at
+`.agents/task-manager/task-manager.db` (never commit the DB or its WAL).
+Task / issue / plan / evidence / summary Markdown documents remain canonical;
+the index stores only paths/references, statuses, timestamps, short enums and
+hashes. It must never store payloads, task or issue prose, credentials or
+research conclusions.
+
+Use the Python facade (`task_management.TaskManager`) or CLI
+(`python -m task_management.cli`) — or the Makefile targets `task-init`,
+`task-status`, `task-audit` — and follow `docs/specs/task-management.md`.
+
+- The index is a local work-management layer for the moonshot roadmap. It is
+  not a global source/compound coverage matrix, study registry or publication
+  state; read authoritative per-source records for global status.
+- Cerberus schemas (`src/validation/schemas/task_management.py`) validate record
+  structure only. State transitions, required-condition gates, waivers, claims,
+  fail/quarantine/replan and audit live in `task_management.domain` /
+  `facade` / `audit`.
+- Claims and locks are local to one DB file/worktree/clone, not cross-agent
+  locks on other machines.
+- Never auto-edit `docs/issues/`, milestones, publication decisions, release
+  records or research data from this layer; synchronize by explicit path/ID
+  references only. It has no network, release, push or commit path.
 
 ---
 

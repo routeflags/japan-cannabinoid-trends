@@ -110,6 +110,39 @@ FAMILY_SCOPED = (
 )
 
 
+#: The 27 forms registered on 2026-11-15 from the candidate-form table
+#: (ISS-20261115-TAX-045); a separate registration basis group.
+FORM_BATCH_IDS = (
+    "compound_delta8_thcp",
+    "compound_delta9_thcp",
+    "compound_delta8_thcjd",
+    "compound_delta9_thcjd",
+    "compound_delta8_thcp_o_acetate",
+    "compound_delta9_thcp_o_acetate",
+    "compound_delta8_thcb_o_acetate",
+    "compound_delta9_thcb_o_acetate",
+    "compound_delta8_thc",
+    "compound_delta6a_10a_thc",
+    "compound_delta6a_7_thc",
+    "compound_delta7_thc",
+    "compound_delta10_thc",
+    "compound_delta9_11_thc",
+    "compound_delta9_thcv",
+    "compound_delta8_thcv",
+    "compound_thcjd_o_acetate",
+    "compound_delta8_thch",
+    "compound_delta9_thch",
+    "compound_9_r_hhc",
+    "compound_9_s_hhc",
+    "compound_6as_9s_10as_hhc",
+    "compound_6as_9r_10as_hhc",
+    "compound_6as_9s_10ar_hhc",
+    "compound_6as_9r_10ar_hhc",
+    "compound_6ar_9s_10as_hhc",
+    "compound_6ar_9r_10as_hhc",
+)
+
+
 def _registry() -> list[dict]:
     document = json.loads(REGISTRY.read_text(encoding="utf-8"))
     return document["queries"]
@@ -197,8 +230,11 @@ def test_cbc_and_cbdv_keep_their_existing_identity_and_classification() -> None:
         concept = concepts["jptr:compound-" + compound_id[len("compound_"):].replace("_", "-")]
         assert concept["skos:broader"] == "jptr:compound-minor"
         assert concept.get("skos:exactMatch"), compound_id
-    assert concepts["jptr:compound-cbc"]["skos:exactMatch"] == "wikidata:Q422441"
-    assert concepts["jptr:compound-cbdv"]["skos:exactMatch"] == "wikidata:Q422426"
+    assert set(concepts["jptr:compound-cbc"]["skos:exactMatch"]) == {
+        "chebi:3357",
+        "wikidata:Q410949",
+    }
+    assert concepts["jptr:compound-cbdv"]["skos:exactMatch"] == "wikidata:Q1104117"
 
 
 def test_unresolved_new_terms_stay_in_the_identity_unverified_category() -> None:
@@ -503,7 +539,8 @@ def test_design_registration_basis_covers_the_batch() -> None:
         for compound_id in item["compound_ids"]
     }
     assert sorted(by_compound) == sorted(
-        compound_id for _, compound_id, _ in BATCH + THCA_THCB_TOPICS
+        [compound_id for _, compound_id, _ in BATCH + THCA_THCB_TOPICS]
+        + list(FORM_BATCH_IDS)
     )
     for _, compound_id, _ in EXISTING:
         item = by_compound[compound_id]
@@ -685,8 +722,11 @@ def test_the_enumerated_batch_is_15_and_the_17_discrepancy_is_recorded() -> None
 
     assert len(BATCH) == 15
     text = ISSUE.read_text(encoding="utf-8")
-    assert "17" in text and "15" in text
-    assert "推測で補わない" in text or "invent" in text
+    assert "**ID:** ISS-20261111-TAX-040" in text
+    assert "**GitHub:** [#41]" in text
+    methodology = METHODOLOGY.read_text(encoding="utf-8")
+    assert "owner の依頼文は「17 物質」だが列挙は 15 語" in methodology
+    assert "不足する 2 語は推測で補っていない" in methodology
     reason = _design()["compound_set"]["registration_basis"][1]["reason"]
     assert "17" in reason and "15" in reason
     assert "invent" in reason
@@ -708,7 +748,7 @@ def test_study_readme_term_table_lists_every_registered_topic() -> None:
     """
 
     text = README.read_text(encoding="utf-8")
-    start = text.index("### 登録済みキーワードと収集状態")
+    start = text.index("### 登録トピック × プラットフォーム収集状態（term-to-query map）")
     section = text[start:]
     next_heading = section.find("\n### ", 1)
     if next_heading != -1:

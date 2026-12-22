@@ -48,24 +48,15 @@ RUN_COLUMNS = (
 )
 
 #: Runs whose videos may be exported.  An allowlist, not a pattern: a run is
-#: published only once its provenance has been reviewed, and the numbers here
-#: reconcile with the collection summary the study already reports
-#: (22+25+34+28+23+23+27 = 182 videos, 2026-10-02; plus
-#: 27+20+30+24+22+20+27+21+24 = 215 videos, 2026-10-08; 397 total in 16 runs).
+#: published only once its provenance has been reviewed.  The nine 2026-10-08
+#: Apify observations are the current scope (215 unique video rows as recorded
+#: in ISS-20261024-YT-013).  The seven 2026-10-02 runs were API connectivity
+#: tests, not research observations, and are explicitly withheld below.
 PUBLISHABLE_RUNS = {
-    "20261002T064739Z-youtube-cbd": "CBD",
-    "20261002T064821Z-youtube-thc": "THC",
-    "20261002T064828Z-youtube-cbg": "CBG",
-    "20261002T064850Z-youtube-hhc": "HHC",
-    "20261002T064857Z-youtube-thcv": "THCV",
-    "20261002T064905Z-youtube-cbd-オイル": "CBD オイル",
-    "20261002T064911Z-youtube-thc-オイル": "THC オイル",
     # 2026-10-08 batch (ISS-20261024-YT-013): actor, search_term and the
     # retrieval limit are unrecorded, so the value stays "" (empty).  The
-    # exporter must not infer the term from the run-id or the row count, and
-    # these runs do not supply a search_term via run_metadata.json (6 runs
-    # have no such file; the other 3 carry only an Apify id/status with no
-    # collection fields).
+    # exporter must not infer the term from the run-id or row count, and these
+    # runs do not supply collection conditions in run_metadata.json.
     "20261008T122515Z-youtube-hhc": "",
     "20261008T122605Z-youtube-thch": "",
     "20261008T122647Z-youtube-thc-o": "",
@@ -82,6 +73,13 @@ PUBLISHABLE_RUNS = {
 #: reason stays here and in the operator's summary, never in the data (AGENTS.md:
 #: missing is not zero).
 EXCLUSION_REASONS = {
+    "20261002T064739Z-youtube-cbd": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064821Z-youtube-thc": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064828Z-youtube-cbg": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064850Z-youtube-hhc": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064857Z-youtube-thcv": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064905Z-youtube-cbd-オイル": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
+    "20261002T064911Z-youtube-thc-オイル": "API connectivity test, not a research observation (methodology §2.3; owner correction recorded in ISS-20261024-YT-013)",
     "20261004T142147Z-youtube-cbd-10years": "incomplete 10-year series excluded from evidence (ISS-20261012-CBD-003): 2025 missing, 2023-2024 partial",
     "20261004T142430Z-youtube-cbg-10years": "incomplete 10-year series excluded from evidence (ISS-20261012-CBD-003)",
     "20261004T142508Z-youtube-thc-10years": "incomplete 10-year series excluded from evidence (ISS-20261012-CBD-003)",

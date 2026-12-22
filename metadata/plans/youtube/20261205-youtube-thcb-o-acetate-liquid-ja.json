@@ -1,0 +1,42 @@
+{
+  "plan_id": "20261205-youtube-thcb-o-acetate-liquid-ja",
+  "document": "youtube-actor-request-plan",
+  "study_id": "cannabinoid-raw-collection",
+  "source_id": "youtube",
+  "collector_id": "youtube-apify-scraper",
+  "actor_id": "h7sDV53CddomktSi5",
+  "query": {
+    "query_id": "thcb-o-acetate-liquid-ja",
+    "term": "THCB-O-acetate リキッド",
+    "intent_id": "product_liquid",
+    "language": "ja",
+    "compound_id": "compound_thcb_o_acetate",
+    "term_source": "metadata/queries/query-registry.json canonical_text"
+  },
+  "actor_input": {
+    "searchQueries": [
+      "THCB-O-acetate リキッド"
+    ],
+    "maxResults": 500,
+    "maxResultsShorts": 0,
+    "maxResultStreams": 0
+  },
+  "request_vocabulary": {
+    "date_filter": "all",
+    "date_filter_meaning": "no `dateFilter` key is sent; `all` is this repository's declaration vocabulary for the unbounded request, not an actor value",
+    "geo_filter": null,
+    "one_query_per_run": true
+  },
+  "generated_by": {
+    "module": "collection.adapters.youtube.request",
+    "function": "plan_actor_input",
+    "arguments": {
+      "date_filter": "all",
+      "max_results": 500,
+      "max_results_shorts": 0,
+      "max_result_streams": 0
+    }
+  },
+  "not_a_collection_plan": "This is a planner-derived request plan, not a `collection-plan-v1` document: the request is unbounded, so no window is declared and `make gate-plan` does not apply.",
+  "sending": "Out of scope. No actor run was started, no Apify token was read or used, and nothing was staged or adopted. Sending this input is a charged collection attempt and awaits explicit owner approval."
+}

@@ -12,73 +12,104 @@ cannabinoid-raw-collection
 
 | データソース | 観測期間 | 根拠 |
 |-------------|---------|------|
-| Google Trends（12ヶ月） | 既存 15 語: 2025-09-28 〜 2026-09-27（8 化合物）/ 2025-10-19 〜 2026-10-18（THCV・H4CBH・HHBD・CRDH）/ 2025-10-12 〜 2026-10-11（CBX）/ 2025-11-02 〜 2026-11-01（THCNM）。追加 15 語: 宣言窓 `2025-11-09_2026-11-15`（観測 2025-11-09 〜 2026-11-08、53 週）。CBX bridge（3 語の共通スケール）は 2025-11-02 〜 2026-11-01。2026-11-11 登録の 6 検索トピックは未収集（観測窓なし） | §2.1.3、§2.1.6 |
-| Google Trends（5年） | 既存 15 語: 2021-10-10 〜 2026-10-11（10 化合物。CBX を含む）/ 2021-10-17 〜 2026-10-18（THC・CBG・HHC・THCV、および共通スケール setA〜D）/ 2021-10-31 〜 2026-11-01（THCNM、および CBX bridge）。追加 15 語: 宣言窓 `2021-11-07_2026-11-15`（観測 2021-11-07 〜 2026-11-08、262 週）。リキッドは main5 の 5 語が 2021-10-10 〜 2026-10-11、新規 7 語が 2021-10-17 〜 2026-10-18（THC-O は系列なし）。2026-11-11 登録の 6 検索トピックは未収集（観測窓なし） | §2.1.2、§2.1.4、§2.1.6 |
+| Google Trends（12ヶ月） | 既存 15 語: 2025-09-28 〜 2026-09-27（8 化合物）/ 2025-10-19 〜 2026-10-18（THCV・H4CBH・HHBD・CRDH）/ 2025-10-12 〜 2026-10-11（CBX）/ 2025-11-02 〜 2026-11-01（THCNM）。追加 15 語: 宣言窓 `2025-11-09_2026-11-15`（53 週、観測 2025-11-09 〜 2026-11-08）。候補形式27 queryも同じ宣言窓で計画したが、採用9 runは54週（観測 2025-11-09 〜 2026-11-15）で、既存の53週とは最終バケットが異なる。CBX bridge（3 語の共通スケール）は 2025-11-02 〜 2026-11-01。2026-11-11 登録6 topicはwindow `2025-11-30_2026-11-29`で6 planあり。`delta8-thcb-general-ja`はrun `20261205T075500Z-google-trends-cannabinoid-raw-collection`で採用（53週、観測 2025-11-30 〜 2026-11-29）。他5 queryは系列なし: `delta8-thca-general-ja`はruns `20261202T204458Z-google-trends-cannabinoid-raw-collection` / `20261203T152652Z-google-trends-cannabinoid-raw-collection`がHTTP 429の後、run `20261205T075451Z-google-trends-cannabinoid-raw-collection`が`NO_DATA`、`delta9-thca-a-general-ja`はHTTP 429の後run `20261205T075506Z-google-trends-cannabinoid-raw-collection`が`NO_DATA`、`delta9-thcb-general-ja` / `thca-b-general-ja` / `thcb-o-acetate-general-ja`はruns `20261205T075526Z` / `20261205T075535Z` / `20261205T075542Z`が`NO_DATA`（429 runのstored codeは`PARSE_FAILED`）。adopted seriesは1/6 | §2.1.3、§2.1.6 |
+| Google Trends（5年） | 既存 15 語: 2021-10-10 〜 2026-10-11（10 化合物。CBX を含む）/ 2021-10-17 〜 2026-10-18（THC・CBG・HHC・THCV、および共通スケール setA〜D）/ 2021-10-31 〜 2026-11-01（THCNM、および CBX bridge）。追加 15 語: 宣言窓 `2021-11-07_2026-11-15`（観測 2021-11-07 〜 2026-11-08、262 週）。候補形式27 query は `2021-11-14_2026-11-15` で計画し、窓guard停止1回の後に1 queryを3回試行したが全てHTTP 429、別の1 queryは`NO_DATA`。残る25 queryは2026-12-05にwindow `2021-12-05_2026-11-29`で試行し、14 adopted・`NO_DATA` 10・HTTP 429 1。リキッドは main5 の 5 語が 2021-10-10 〜 2026-10-11、新規 7 語が 2021-10-17 〜 2026-10-18（THC-O は系列なし）。2026-11-11 登録6 topicは2026-12-05にwindow `2021-12-05_2026-11-29`で6 queryを試行し、4 adopted・`NO_DATA` 2 | §2.1.2、§2.1.4、§2.1.6 |
 | X (Twitter) | 2026-09-01 〜 2026-10-01（主系列、7 語）。CBD は追加で 1 年 / 1ヶ月 / latest10 の 3 run（2026-10-08）もある（§2.2） | §2.2 |
-| YouTube | 既存 15 化合物: 2026-10-10 / 10-11 / 11-01 / 11-04、追加 14 クエリ: 2026-11-10。primary のリキッド 31 run（29 化合物、観測窓は run ごとに異なる。primary の全体の包絡は 2006-02-14 〜 2026-11-11）+ primary 外の裸語 `HHC` 1 run（2006-09-05 〜 2026-11-02）。2026-11-11 登録の 6 検索トピックは未収集（run なし） | §2.3 |
+| YouTube | 既存 15 化合物: 2026-10-10 / 10-11 / 11-01 / 11-04、追加14 query: 2026-11-10、候補形式27 query: 2026-11-15、15 query batch: 2026-12-06。primaryのリキッド58 run（56化合物、観測窓はrunごとに異なる。primary全体の包絡は2006-02-14〜2026-12-03）+ primary外の裸語`HHC`1 run（2006-09-05〜2026-11-02）。候補27 queryは全件試行済みで20 adopted / 7 `NO_VIDEOS`（未採用）。2026-11-11登録の6検索トピックの liquid 6 queryは全て試行済みで全てadopted | §2.3 |
 
 Google Trends の追加 15 語の窓は `today 12-m` / `today 5-y` を reference time で nominal に解決した**宣言値**であり、収集時刻で解決される実際の境界は未検証なので**近似**として扱う。各系列は自分のピーク=100 に正規化され、化合物間・run 間で比較できない。
 
 ### 1.3 対象化合物
 
-Google Trends は**登録 36 語のうち 29 語が 5年、21 語が 12ヶ月で adopted 系列**を持つ。既存 15 化合物はすべてこの study 自身の raw で、CBX は 2026-11-04 の owner 決定で `cbx-search-trends` から所有を移管した（単独系列 5年・12ヶ月と boundary probe 4、2026-10-01 の legacy 4。§2.1.6）。YouTube は **liquid-only primary の 31 run / 29 化合物**がこの study の own raw で、required primary query 37 本のうち 30 本に adopted run がある（欠けは `compound_thca` の `NO_VIDEOS` と 6 検索トピックの 6 本）。THCNM（別名 THA）は 2 本の required primary query（`THCNM リキッド` / `THA リキッド`）を各 1 run で持つ。
+Google Trends は登録63語のうち5年47語がcatalog-adopted。12ヶ月は23/63 topicがcatalog-adopted、別の8 topicはraw-only legacyのみ（要照合）で、合わせて31/63 topicに系列記録がある（既存15化合物は6 adopted・8 raw-only legacy・1 `NO_DATA`、追加15語は7/15 adopted、候補形式は9/27、2026-11-11登録6 topicは1/6）。2026-11-11登録6 topicは5年4/6 adopted（`delta8-thca-general-ja`・`delta9-thcb-general-ja`は`NO_DATA`）、12ヶ月1/6 adopted（`delta8-thcb-general-ja`が53週で採用。他5 queryは系列なし: `delta8-thca-general-ja`・`delta9-thca-a-general-ja`はHTTP 429の後に`NO_DATA`、`delta9-thcb-general-ja`・`thca-b-general-ja`・`thcb-o-acetate-general-ja`は`NO_DATA`）。5年候補形式は14 adopted / 13 系列なし（HTTP 429 2 query、`NO_DATA` 11 query）。既存15化合物はすべてこのstudy自身のrawで、CBXは2026-11-04のowner決定で`cbx-search-trends`から所有を移管した（単独系列5年・12ヶ月とboundary probe 4、2026-10-01のlegacy 4。§2.1.6）。YouTubeの現行監査はliquid-only primary **58 run / 56化合物**、required primary query 64本中**57本にadopted run**を報告する。2026-12-06 の15 query batchで6検索トピック・`thca-liquid-ja`・`delta6a-7-thc-liquid-ja`の8 queryを追加採用した。候補形式27 queryは20 adopted、7 `NO_VIDEOS`（未採用）。残る未被覆7 queryはすべて2026-11-15候補形式（HHC 6形式と`Δ7-THC`）であり、候補形式27本は全て試行済み（batch開始時点は50 run / 48化合物 / 49/64、未被覆15）。`NO_VIDEOS` は絶対窓を作れないため未採用であり、0観測ではない。27語の登録は検索文字列の固定であり、収集の許可ではない（ISS-20261115-TAX-045）。THCNM（別名THA）は2本のrequired primary query（`THCNM リキッド` / `THA リキッド`）を各1 runで持つ。
 
-登録集合は **36 語**。既存 15 化合物（CBX, CBD, THC, CBG, HHC, THCV, THC-O, THCH, CBN, CRDH, CRDP, H4CBH, HHBD, HHCH, THCNM）に、追加 15 語（CBC, CBDV, THCB, THCP, THCJD, THCPO, CBE, HHCPO, CBND, CBL, CBGa, CBP, 10-OH-HHC, THXE, THCA）と、2026-11-11 に owner が総称 `THCA` / `THCB` の化学的解釈を置き換える検索トピックとして確認した 6 語（`Δ9-THCA-A`, `THCA-B`, `Δ8-THCA`, `Δ8-THCB`, `Δ9-THCB`, `THCB-O-acetate`）を加えた。CBC・CBDV は taxonomy に既存の canonical concept（`compound_cbc` / `compound_cbdv`）があるためその ID を再利用し、残り 13 語のうち 10 語は**管理上の登録状態カテゴリ `compound_identity_unverified`** に登録した。うち `THCP`・`THCJD` は 2026-11-11 に owner が意図された範囲を C7 同族体（tetrahydrocannabiphorol）・C8 同族体（THC-JD / 3-octyl-THC）の異性体未指定ファミリーと確認した。`THCPO` は owner が確認質問「`THCPO` は THCP-O-acetate を指しますか？」に `y` と回答し、異性体を名指ししなかったため、登録を**異性体未指定の THCP-O-acetate ファミリー**として扱う（ファミリー扱いは回答の登録上の整理であり、owner がファミリーを明示的に確認したものではない）。いずれも単一物質の同定ではなく、管理カテゴリに留まる。`THCPO` の両異性体が 2024 年の厚生労働省令の構造グループに該当することは、省令の**「麻薬を除く」除外規定**の下での法令上の構造の事実として台帳に記録する（個々の製品・検索結果の分類ではなく、owner の同一性確認の一部でもない）。カテゴリ所属は同義関係を確立せず、`compound_thcpo` の英語 `skos:altLabel` `THCP-O-acetate` は scopeNote に根拠を記録した検索スコープの別名である。`CBE` は 2026-11-11 に owner が cannabielsoin と確認し、taxonomy の `compound_cbe` を `compound_minor`（非主要フィトカンナビノイド）へ移した。`CBL` は cannabicyclol、`CBGa` は cannabigerolic acid（標準表記 CBGA）と同日に確認し、`compound_cbl` / `compound_cbga` も `compound_minor` へ移した。owner の依頼文は「17 物質」だが列挙は 15 語で、不足する 2 語は推測で補っていない。
+2026-11-11 時点の登録集合は **36 語**。既存 15 化合物（CBX, CBD, THC, CBG, HHC, THCV, THC-O, THCH, CBN, CRDH, CRDP, H4CBH, HHBD, HHCH, THCNM）に、追加 15 語（CBC, CBDV, THCB, THCP, THCJD, THCPO, CBE, HHCPO, CBND, CBL, CBGa, CBP, 10-OH-HHC, THXE, THCA）と、2026-11-11 に owner が総称 `THCA` / `THCB` の化学的解釈を置き換える検索トピックとして確認した 6 語（`Δ9-THCA-A`, `THCA-B`, `Δ8-THCA`, `Δ8-THCB`, `Δ9-THCB`, `THCB-O-acetate`）を加えた。CBC・CBDV は taxonomy に既存の canonical concept（`compound_cbc` / `compound_cbdv`）があるためその ID を再利用し、残り 13 語のうち 10 語は**管理上の登録状態カテゴリ `compound_identity_unverified`** に登録した。うち `THCP`・`THCJD` は 2026-11-11 に owner が意図された範囲を C7 同族体（tetrahydrocannabiphorol）・C8 同族体（THC-JD / 3-octyl-THC）の異性体未指定ファミリーと確認した。`THCPO` は owner が確認質問「`THCPO` は THCP-O-acetate を指しますか？」に `y` と回答し、異性体を名指ししなかったため、登録を**異性体未指定の THCP-O-acetate ファミリー**として扱う（ファミリー扱いは回答の登録上の整理であり、owner がファミリーを明示的に確認したものではない）。いずれも単一物質の同定ではなく、管理カテゴリに留まる。`THCPO` の両異性体が 2024 年の厚生労働省令の構造グループに該当することは、省令の**「麻薬を除く」除外規定**の下での法令上の構造の事実として台帳に記録する（個々の製品・検索結果の分類ではなく、owner の同一性確認の一部でもない）。カテゴリ所属は同義関係を確立せず、`compound_thcpo` の英語 `skos:altLabel` `THCP-O-acetate` は scopeNote に根拠を記録した検索スコープの別名である。`CBE` は 2026-11-11 に owner が cannabielsoin と確認し、taxonomy の `compound_cbe` を `compound_minor`（非主要フィトカンナビノイド）へ移した。`CBL` は cannabicyclol、`CBGa` は cannabigerolic acid（標準表記 CBGA）と同日に確認し、`compound_cbl` / `compound_cbga` も `compound_minor` へ移した。owner の依頼文は「17 物質」だが列挙は 15 語で、不足する 2 語は推測で補っていない。さらに 2026-11-15 に候補表の 27 形式を登録し、現在の登録集合は **63 トピック**である。候補形式の current coverage は GT12m 9/27 adopted・18 `NO_DATA`、GT5y 14/27 adopted、YouTube 20/27 adopted・7 `NO_VIDEOS`。
 
 | 範囲 | 5年 | 12ヶ月 |
 |---|---:|---:|
-| 既存 15 化合物 | 15/15 | 14/15（THC-O は NO_DATA） |
+| 既存 15 化合物 | 15/15 | 6/15 adopted、8 raw-only legacy（要照合）、1 `NO_DATA` |
 | 追加 15 語 | 14/15（NO_DATA 1） | 7/15（NO_DATA 8） |
-| 追加 6 検索トピック（2026-11-11 登録） | 0/6（未収集） | 0/6（未収集） |
-| **登録 36 語** | **29/36** | **21/36** |
+| 追加 6 検索トピック（2026-11-11 登録） | 4/6 adopted（`NO_DATA` 2） | 1/6 adopted（5 queryは系列なし、うち2 queryはHTTP 429の後） |
+| 追加 27 検索トピック（2026-11-15 登録） | 14/27 adopted（系列なし13: HTTP 429 2 query、`NO_DATA` 11 query） | 9/27 adopted（18 NO_DATA） |
+| **登録 63 語** | **47/63 adopted** | **23/63 adopted + 8 raw-only legacy（要照合）** |
+
+12ヶ月の inherited baseline 21 は既存の被覆記録を引き継いだ**履歴値**であり、この checkout の `metadata/data-catalog.json` だけでは独立再構成できない。metadata-only matrix は query/run metadata から23 topicをcatalog-adopted、別の8 topicをraw-only legacyのみ（要照合）と判定する。CBXのcanonical queryはadoptedだが、disambiguation query 2件には別個のraw-only legacy attemptがあり、topic数は増やさない。したがって31/63は系列記録のあるtopic数であり、31件がadoptedという意味ではない。run-level の事実は catalog・採用宣言・§2.1.3 と coverage matrix を正本とする。
 
 初回の追加収集では13語バッチが **14/26 adopted**（5年 9/13・12ヶ月 5/13）、CBC・CBDV が4 run中3採用だった。失敗窓13件を各1回再取得し、4系列を追加採用、残る9試行は NO_DATA として quarantine に保持した。先行失敗runも上書きせず保持する。NO_DATA は0観測ではない（§2.1.2・§2.1.3）。
 
 CBX を化合物集合に含めるかと、CBX の Google Trends raw をどちらが所有するかは [`ISS-20261024-COL-016`](../../docs/issues/active/30-production-collection-expansion/20261024_p2_cbx-in-scope.md) の決定事項である。2026-11-04 の owner 決定で **CBX の Google Trends raw もこの study が所有する**（§2.1.6）。YouTube の所有は [`ISS-20261101-YT-019`](../../docs/issues/active/30-production-collection-expansion/20261101_p2_youtube-liquid-batch-usage-cap.md) が記録する。
 
-| No. | キーワード | SKOS notation | 分類（`skos:broader`） | 12ヶ月単独 | 5年系列 |
-|---:|-----------|----------------|---------|:------:|:------:|
-| 1 | CBX | `compound_cbx` | minor | ✅ | ✅ |
-| 2 | CBD | `compound_cbd` | major | ✅ | ✅ |
-| 3 | THC | `compound_thc` | major | ✅ | ✅ |
-| 4 | CBG | `compound_cbg` | minor | ✅ | ✅ |
-| 5 | HHC | `compound_hhc` | semisynthetic | ✅ | ✅ |
-| 6 | THCV | `compound_thcv` | minor | ✅ | ✅ |
-| 7 | THC-O | `compound_thc_o` | semisynthetic | データなし | ✅ |
-| 8 | THCH | `compound_thch` | minor | ✅ | ✅ |
-| 9 | CBN | `compound_cbn` | minor | ✅ | ✅ |
-| 10 | CRDH | `compound_crdh` | synthetic | ✅ | ✅ |
-| 11 | CRDP | `compound_crdp` | synthetic | ✅ | ✅ |
-| 12 | H4CBH | `compound_h4cbh` | semisynthetic | ✅ | ✅ |
-| 13 | HHBD | `compound_hhbd` | semisynthetic | ✅ | ✅ |
-| 14 | HHCH | `compound_hhch` | synthetic | ✅ | ✅ |
-| 15 | THCNM（別名 THA） | `compound_thcnm` | semisynthetic（暫定） | ✅ | ✅ |
-| 16 | CBC | `compound_cbc` | minor | ✅ | ✅ |
-| 17 | CBDV | `compound_cbdv` | minor | データなし | ✅ |
-| 18 | THCB | `compound_thcb` | 未確認（登録状態） | データなし | ✅ |
-| 19 | THCP | `compound_thcp` | 単一物質として未確認（C7同族体ファミリー範囲確認済み、Δ8/Δ9未指定） | ✅ | ✅ |
-| 20 | THCJD | `compound_thcjd` | 単一物質として未確認（C8同族体ファミリー範囲確認済み、Δ8/Δ9未指定） | データなし | ✅ |
-| 21 | THCPO | `compound_thcpo` | 単一物質として未確認（owner 確認は THCP-O-acetate の意味のみ、異性体未指定のファミリーとして登録） | データなし | ✅ |
-| 22 | CBE（cannabielsoin） | `compound_cbe` | minor | ✅ | ✅ |
-| 23 | HHCPO | `compound_hhcpo` | 未確認（登録状態） | データなし | ✅ |
-| 24 | CBND | `compound_cbnd` | 未確認（登録状態） | ✅ | ✅ |
-| 25 | CBL（cannabicyclol） | `compound_cbl` | minor | ✅ | ✅ |
-| 26 | CBGa（cannabigerolic acid） | `compound_cbga` | minor | データなし | データなし |
-| 27 | CBP | `compound_cbp` | 未確認（登録状態） | ✅ | ✅ |
-| 28 | 10-OH-HHC | `compound_10_oh_hhc` | 未確認（登録状態） | データなし | ✅ |
-| 29 | THXE | `compound_thxe` | 未確認（登録状態） | データなし | ✅ |
-| 30 | THCA | `compound_thca` | 未確認（登録状態） | ✅ | ✅ |
-| 31 | Δ9-THCA-A | `compound_delta9_thca_a` | 未確認（登録状態） | 未収集 | 未収集 |
-| 32 | THCA-B | `compound_thca_b` | 未確認（登録状態） | 未収集 | 未収集 |
-| 33 | Δ8-THCA | `compound_delta8_thca` | 未確認（登録状態） | 未収集 | 未収集 |
-| 34 | Δ8-THCB | `compound_delta8_thcb` | 未確認（登録状態） | 未収集 | 未収集 |
-| 35 | Δ9-THCB | `compound_delta9_thcb` | 未確認（登録状態） | 未収集 | 未収集 |
-| 36 | THCB-O-acetate | `compound_thcb_o_acetate` | 未確認（登録状態） | 未収集 | 未収集 |
+| No. | キーワード | SKOS notation | 分類（`skos:broader`） | canonical general（`compound_general`） | canonical liquid（`product_liquid`） | 12ヶ月単独 | 5年系列 | X |
+|---:|-----------|----------------|---------|---------|---------|:------:|:------:|:------:|
+| 1 | CBX | `compound_cbx` | minor | `CBX; CBX カンナビノイド; CBX 大麻` | `CBX リキッド` | ✅ | ✅ | 設計外 |
+| 2 | CBD | `compound_cbd` | major | `CBD` | `CBD リキッド` | raw-only legacy（要照合） | ✅ | ✅ |
+| 3 | THC | `compound_thc` | major | `THC` | `THC リキッド` | raw-only legacy（要照合） | ✅ | ✅ |
+| 4 | CBG | `compound_cbg` | minor | `CBG` | `CBG リキッド` | raw-only legacy（要照合） | ✅ | ✅ |
+| 5 | HHC | `compound_hhc` | semisynthetic | `HHC` | `HHC リキッド` | raw-only legacy（要照合） | ✅ | ✅ |
+| 6 | THCV | `compound_thcv` | minor | `THCV` | `THCV リキッド` | ✅ | ✅ | ✅ |
+| 7 | THC-O | `compound_thc_o` | semisynthetic | `THC-O` | `THC-O リキッド` | データなし | ✅ | ✅ |
+| 8 | THCH | `compound_thch` | minor | `THCH` | `THCH リキッド` | raw-only legacy（要照合） | ✅ | ✅ |
+| 9 | CBN | `compound_cbn` | minor | `CBN` | `CBN リキッド` | raw-only legacy（要照合） | ✅ | 設計外 |
+| 10 | CRDH | `compound_crdh` | synthetic | `CRDH` | `CRDH リキッド` | ✅ | ✅ | 設計外 |
+| 11 | CRDP | `compound_crdp` | synthetic | `CRDP` | `CRDP リキッド` | raw-only legacy（要照合） | ✅ | 設計外 |
+| 12 | H4CBH | `compound_h4cbh` | semisynthetic | `H4CBH` | `H4CBH リキッド` | ✅ | ✅ | 設計外 |
+| 13 | HHBD | `compound_hhbd` | semisynthetic | `HHBD` | `HHBD リキッド` | ✅ | ✅ | 設計外 |
+| 14 | HHCH | `compound_hhch` | synthetic | `HHCH` | `HHCH リキッド` | raw-only legacy（要照合） | ✅ | 設計外 |
+| 15 | THCNM（別名 THA） | `compound_thcnm` | semisynthetic（暫定） | `THCNM` | `THCNM リキッド; THA リキッド` | ✅ | ✅ | 設計外 |
+| 16 | CBC | `compound_cbc` | minor | `CBC` | `CBC リキッド` | ✅ | ✅ | 設計外 |
+| 17 | CBDV | `compound_cbdv` | minor | `CBDV` | `CBDV リキッド` | データなし | ✅ | 設計外 |
+| 18 | THCB | `compound_thcb` | 未確認（登録状態） | `THCB` | `THCB リキッド` | データなし | ✅ | 設計外 |
+| 19 | THCP | `compound_thcp` | 単一物質として未確認（C7同族体ファミリー範囲確認済み、Δ8/Δ9未指定） | `THCP` | `THCP リキッド` | ✅ | ✅ | 設計外 |
+| 20 | THCJD | `compound_thcjd` | 単一物質として未確認（C8同族体ファミリー範囲確認済み、Δ8/Δ9未指定） | `THCJD` | `THCJD リキッド` | データなし | ✅ | 設計外 |
+| 21 | THCPO | `compound_thcpo` | 単一物質として未確認（owner 確認は THCP-O-acetate の意味のみ、異性体未指定のファミリーとして登録） | `THCPO` | `THCPO リキッド` | データなし | ✅ | 設計外 |
+| 22 | CBE（cannabielsoin） | `compound_cbe` | minor | `CBE` | `CBE リキッド` | ✅ | ✅ | 設計外 |
+| 23 | HHCPO | `compound_hhcpo` | 未確認（登録状態） | `HHCPO` | `HHCPO リキッド` | データなし | ✅ | 設計外 |
+| 24 | CBND | `compound_cbnd` | 未確認（登録状態） | `CBND` | `CBND リキッド` | ✅ | ✅ | 設計外 |
+| 25 | CBL（cannabicyclol） | `compound_cbl` | minor | `CBL` | `CBL リキッド` | ✅ | ✅ | 設計外 |
+| 26 | CBGa（cannabigerolic acid） | `compound_cbga` | minor | `CBGa` | `CBGa リキッド` | データなし | データなし | 設計外 |
+| 27 | CBP | `compound_cbp` | 未確認（登録状態） | `CBP` | `CBP リキッド` | ✅ | ✅ | 設計外 |
+| 28 | 10-OH-HHC | `compound_10_oh_hhc` | 未確認（登録状態） | `10-OH-HHC` | `10-OH-HHC リキッド` | データなし | ✅ | 設計外 |
+| 29 | THXE | `compound_thxe` | 未確認（登録状態） | `THXE` | `THXE リキッド` | データなし | ✅ | 設計外 |
+| 30 | THCA | `compound_thca` | 未確認（登録状態） | `THCA` | `THCA リキッド` | ✅ | ✅ | 設計外 |
+| 31 | Δ9-THCA-A | `compound_delta9_thca_a` | 未確認（登録状態） | `Δ9-THCA-A` | `Δ9-THCA-A リキッド` | データなし | ✅ | 設計外 |
+| 32 | THCA-B | `compound_thca_b` | 未確認（登録状態） | `THCA-B` | `THCA-B リキッド` | データなし | ✅ | 設計外 |
+| 33 | Δ8-THCA | `compound_delta8_thca` | 未確認（登録状態） | `Δ8-THCA` | `Δ8-THCA リキッド` | データなし | データなし | 設計外 |
+| 34 | Δ8-THCB | `compound_delta8_thcb` | 未確認（登録状態） | `Δ8-THCB` | `Δ8-THCB リキッド` | ✅ | ✅ | 設計外 |
+| 35 | Δ9-THCB | `compound_delta9_thcb` | 未確認（登録状態） | `Δ9-THCB` | `Δ9-THCB リキッド` | データなし | データなし | 設計外 |
+| 36 | THCB-O-acetate | `compound_thcb_o_acetate` | 未確認（登録状態） | `THCB-O-acetate` | `THCB-O-acetate リキッド` | データなし | ✅ | 設計外 |
+| 37 | Δ8-THCP | `compound_delta8_thcp` | 未確認（登録状態） | `Δ8-THCP` | `Δ8-THCP リキッド` | データなし | データなし | 設計外 |
+| 38 | Δ9-THCP | `compound_delta9_thcp` | 未確認（登録状態） | `Δ9-THCP` | `Δ9-THCP リキッド` | データなし | 失敗（429）×1 | 設計外 |
+| 39 | Δ8-THCJD | `compound_delta8_thcjd` | 未確認（登録状態） | `Δ8-THCJD` | `Δ8-THCJD リキッド` | データなし | データなし | 設計外 |
+| 40 | Δ9-THCJD | `compound_delta9_thcjd` | 未確認（登録状態） | `Δ9-THCJD` | `Δ9-THCJD リキッド` | データなし | ✅ | 設計外 |
+| 41 | Δ8-THCP-O-acetate | `compound_delta8_thcp_o_acetate` | 未確認（登録状態） | `Δ8-THCP-O-acetate` | `Δ8-THCP-O-acetate リキッド` | データなし | ✅ | 設計外 |
+| 42 | Δ9-THCP-O-acetate | `compound_delta9_thcp_o_acetate` | 未確認（登録状態） | `Δ9-THCP-O-acetate` | `Δ9-THCP-O-acetate リキッド` | データなし | データなし | 設計外 |
+| 43 | Δ8-THCB-O-acetate | `compound_delta8_thcb_o_acetate` | 未確認（登録状態） | `Δ8-THCB-O-acetate` | `Δ8-THCB-O-acetate リキッド` | データなし | ✅ | 設計外 |
+| 44 | Δ9-THCB-O-acetate | `compound_delta9_thcb_o_acetate` | 未確認（登録状態） | `Δ9-THCB-O-acetate` | `Δ9-THCB-O-acetate リキッド` | ✅ | データなし | 設計外 |
+| 45 | Δ8-THC | `compound_delta8_thc` | 未確認（登録状態） | `Δ8-THC` | `Δ8-THC リキッド` | ✅ | ✅ | 設計外 |
+| 46 | Δ6a(10a)-THC | `compound_delta6a_10a_thc` | 未確認（登録状態） | `Δ6a(10a)-THC` | `Δ6a(10a)-THC リキッド` | データなし | ✅ | 設計外 |
+| 47 | Δ6a(7)-THC | `compound_delta6a_7_thc` | 未確認（登録状態） | `Δ6a(7)-THC` | `Δ6a(7)-THC リキッド` | ✅ | データなし | 設計外 |
+| 48 | Δ7-THC | `compound_delta7_thc` | 未確認（登録状態） | `Δ7-THC` | `Δ7-THC リキッド` | データなし | ✅ | 設計外 |
+| 49 | Δ10-THC | `compound_delta10_thc` | 未確認（登録状態） | `Δ10-THC` | `Δ10-THC リキッド` | データなし | ✅ | 設計外 |
+| 50 | Δ9(11)-THC | `compound_delta9_11_thc` | 未確認（登録状態） | `Δ9(11)-THC` | `Δ9(11)-THC リキッド` | データなし | ✅ | 設計外 |
+| 51 | Δ9-THCV | `compound_delta9_thcv` | 未確認（登録状態） | `Δ9-THCV` | `Δ9-THCV リキッド` | データなし | データなし | 設計外 |
+| 52 | Δ8-THCV | `compound_delta8_thcv` | 未確認（登録状態） | `Δ8-THCV` | `Δ8-THCV リキッド` | データなし | ✅ | 設計外 |
+| 53 | THCJD-O-acetate | `compound_thcjd_o_acetate` | 未確認（登録状態） | `THCJD-O-acetate` | `THCJD-O-acetate リキッド` | データなし | ✅ | 設計外 |
+| 54 | Δ8-THCH | `compound_delta8_thch` | 未確認（登録状態） | `Δ8-THCH` | `Δ8-THCH リキッド` | データなし | データなし | 設計外 |
+| 55 | Δ9-THCH | `compound_delta9_thch` | 未確認（登録状態） | `Δ9-THCH` | `Δ9-THCH リキッド` | データなし | データなし | 設計外 |
+| 56 | 9(R)-HHC | `compound_9_r_hhc` | 未確認（登録状態） | `9(R)-HHC` | `9(R)-HHC リキッド` | ✅ | ✅ | 設計外 |
+| 57 | 9(S)-HHC | `compound_9_s_hhc` | 未確認（登録状態） | `9(S)-HHC` | `9(S)-HHC リキッド` | ✅ | ✅ | 設計外 |
+| 58 | (6aS,9S,10aS)-HHC | `compound_6as_9s_10as_hhc` | 未確認（登録状態） | `(6aS,9S,10aS)-HHC` | `(6aS,9S,10aS)-HHC リキッド` | データなし | ✅ | 設計外 |
+| 59 | (6aS,9R,10aS)-HHC | `compound_6as_9r_10as_hhc` | 未確認（登録状態） | `(6aS,9R,10aS)-HHC` | `(6aS,9R,10aS)-HHC リキッド` | ✅ | データなし | 設計外 |
+| 60 | (6aS,9S,10aR)-HHC | `compound_6as_9s_10ar_hhc` | 未確認（登録状態） | `(6aS,9S,10aR)-HHC` | `(6aS,9S,10aR)-HHC リキッド` | ✅ | ✅ | 設計外 |
+| 61 | (6aS,9R,10aR)-HHC | `compound_6as_9r_10ar_hhc` | 未確認（登録状態） | `(6aS,9R,10aR)-HHC` | `(6aS,9R,10aR)-HHC リキッド` | ✅ | データなし | 設計外 |
+| 62 | (6aR,9S,10aS)-HHC | `compound_6ar_9s_10as_hhc` | 未確認（登録状態） | `(6aR,9S,10aS)-HHC` | `(6aR,9S,10aS)-HHC リキッド` | データなし | データなし | 設計外 |
+| 63 | (6aR,9R,10aS)-HHC | `compound_6ar_9r_10as_hhc` | 未確認（登録状態） | `(6aR,9R,10aS)-HHC` | `(6aR,9R,10aS)-HHC リキッド` | ✅ | 失敗（429）×3 | 設計外 |
 
 - **「データなし」**: 取得はしたが Google Trends が閾値未満として系列を返さなかった（`NO_DATA`）。欠測であって 0 観測ではない。
 - **「失敗（429）」**: HTTP 429 で取得に失敗し、adopted run が無い。試行は quarantine に残る。0 観測でも欠測でもない。
-- **「未採用（NO_VIDEOS）」**: YouTube actor は SUCCEEDED だが `NO_VIDEOS` で動画行が 0。絶対窓を導けないため採用しない。世界全体の 0 ではない。
-- **16 語の分類欄「未確認（登録状態）」** は taxonomy の管理カテゴリ `compound_identity_unverified` を指し、経路・化学クラス・天然存在・別名・規制状態を主張しない。管理カテゴリの 10 語の adopted 系列が測るのは登録文字列に一致する検索需要であり、物質の同定ではない。`THCP`・`THCJD` は owner が検索語の範囲（C7 / C8 同族体ファミリー、いずれも Δ8/Δ9 未指定）を確認した。`THCPO` は owner が THCP-O-acetate を指すことのみ確認して異性体を名指ししなかったため、登録を異性体未指定のファミリーとして扱う。いずれも単一物質の同定ではない。`THCPO` の両異性体の 2024 年厚生労働省令の構造グループ該当は、省令の「麻薬を除く」除外規定の下での法令上の構造の事実として台帳に記録する（個々の製品・検索結果の分類ではなく、owner の同一性確認の一部でもない）。カテゴリ所属は同義関係を確立しない。`CBE`・`CBL`・`CBGa` はそれぞれ cannabielsoin・cannabicyclol・cannabigerolic acid と同定済みで `minor` に置いたが、それらの系列も `CBE` / `CBE リキッド`、`CBL` / `CBL リキッド`、`CBGa` / `CBGa リキッド` の文字列一致を測るもので、各結果がその物質を扱うことの確認ではない。2026-11-11 に登録した 6 検索トピック（`Δ9-THCA-A`, `THCA-B`, `Δ8-THCA`, `Δ8-THCB`, `Δ9-THCB`, `THCB-O-acetate`）も同じ管理カテゴリにあり、`compound_thca` / `compound_thcb` の総称概念とは別の登録である。
+- **「raw-only legacy（要照合）」**: raw-side `run_metadata.json` はあるが、現在の study catalog の adopted run ではない。adopted coverage に数えず、query / window / provenance の照合が済むまで `reconciliation_required` とする。CBX の追加 disambiguation query 2件も個別の query-level record として扱う。
+- **「未採用（NO_VIDEOS）」**: YouTube actor は SUCCEEDED だが `NO_VIDEOS` で動画行が 0。絶対窓を導けないため採用しない。現在の未採用は2026-11-15登録候補形式の7 query（HHC 6形式と`Δ7-THC`）で、`thca-liquid-ja`は2026-12-06 batchで採用済み。いずれも世界全体の0ではない。
+- **43 語の分類欄「未確認（登録状態）」** は taxonomy の管理カテゴリ `compound_identity_unverified` を指し、経路・化学クラス・天然存在・別名・規制状態を主張しない。管理カテゴリのうち 2026-11-11 登録の 10 語の adopted 系列が測るのは登録文字列に一致する検索需要であり、物質の同定ではない。`THCP`・`THCJD` は owner が検索語の範囲（C7 / C8 同族体ファミリー、いずれも Δ8/Δ9 未指定）を確認した。`THCPO` は owner が THCP-O-acetate を指すことのみ確認して異性体を名指ししなかったため、登録を異性体未指定のファミリーとして扱う。いずれも単一物質の同定ではない。`THCPO` の両異性体の 2024 年厚生労働省令の構造グループ該当は、省令の「麻薬を除く」除外規定の下での法令上の構造の事実として台帳に記録する（個々の製品・検索結果の分類ではなく、owner の同一性確認の一部でもない）。カテゴリ所属は同義関係を確立しない。`CBE`・`CBL`・`CBGa` はそれぞれ cannabielsoin・cannabicyclol・cannabigerolic acid と同定済みで `minor` に置いたが、それらの系列も `CBE` / `CBE リキッド`、`CBL` / `CBL リキッド`、`CBGa` / `CBGa リキッド` の文字列一致を測るもので、各結果がその物質を扱うことの確認ではない。2026-11-11 に登録した 6 検索トピック（`Δ9-THCA-A`, `THCA-B`, `Δ8-THCA`, `Δ8-THCB`, `Δ9-THCB`, `THCB-O-acetate`）も同じ管理カテゴリにあり、`compound_thca` / `compound_thcb` の総称概念とは別の登録である。2026-11-15に登録した27形式も同じ管理カテゴリにある。YouTubeは27 queryすべて試行済みで、20 adopted・7 `NO_VIDEOS`（未採用。2026-12-06 batchでΔ6a(7)-THCを追加採用）。Google Trendsは12ヶ月9 adopted・18 `NO_DATA`、5年は14 adopted（HTTP 429 2 query・`NO_DATA` 11 query、27 queryすべて試行済）。
 - **THCNM の系列が測っているもの**: 登録 `canonical_text`（Google Trends は `THCNM`）に一致する検索需要であり、同定された物質の存在ではない。同一性が未確認の間、本系列の解釈はこの限界に拘束される（下の同じ identity 注記）。
 - **THCNM の同一性と分類**: `skos:broader` は `compound_semisynthetic`（暫定）。供給元・市場の記載は 2 通りあり（`Tetrahydrocannabinol-N-methyl` / `1′-Dimethyl-Δ9-THCH`）、いずれも「フィトカンナビノイドを化学修飾した置換誘導体」を記述しているため、`compound_synthetic`（天然対応物を持たない）ではなく半合成に置いた。**構造の検証結果ではなく、未確認の同一性に基づく暫定配置**である（[`ISS-20261104-TAX-028`](../../docs/issues/active/50-taxonomy-standards/20261104_p2_thcnm-identity-unconfirmed.md)）。`THA` は同じ化合物の別名・商業名として登録し、別物質とも同一物質とも断定しない。外部識別子（CAS / ChEBI / Wikidata）は記録していない。
 - **CBC・CBDV の追加（2026-11-10）**: taxonomy に既存の canonical concept（`compound_cbc` = Cannabichromene / `compound_cbdv` = Cannabidivarin、いずれも `compound_minor` 配下で Wikidata `exactMatch` 付き）を再利用し、query registry に `cbc-general-ja` / `cbc-liquid-ja` / `cbdv-general-ja` / `cbdv-liquid-ja` を登録した。**CBC は 12ヶ月 53 週・5年 262 週、CBDV は 5年 262 週を adopted**。CBDV の 12ヶ月は記録された HTTP 429 の後に NO_DATA となり、adopted 系列は無い。分類は taxonomy の既存 `skos:broader` をそのまま写し、新しい分類判断をしていない。`CBC` はカナダ放送協会など化合物以外の略号と衝突するため、登録文字列は物質の同定ではない（[`ISS-20261110-TAX-039`](../../docs/issues/active/50-taxonomy-standards/20261110_p2_compound-expansion-batch.md)）。
@@ -88,8 +119,8 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 - **THCP と THCJD の検索トピック範囲（2026-11-11 追加確認）**: owner は、`THCP` は tetrahydrocannabiphorol（C7）同族体ファミリー、`THCJD` は THC-JD / 3-octyl-THC（C8）同族体ファミリーを指し、いずれも **Δ8/Δ9 未指定**であることを確認した。これは**検索語の範囲**の確認であり、異性体の同定ではない。Δ8 体と Δ9 体は別物質であり、Google Trends / YouTube の個々の結果を異性体へ割り当てない。taxonomy は単一レコードを指さないため `exactMatch` を張らず、CAS / PubChem / Wikidata の識別子は各異性体のものとして `docs/provenance/compound-taxonomy.md` にのみ記録する。天然存在・合成経路・安全性・臨床効果・規制状態はこの確認から推定しない。しばしば引用される「33 倍」は CB1 結合親和性の比（Citti et al. 2019, DOI `10.1038/s41598-019-56785-1`）、「19 倍」は業界の主張（Munger et al. 2026, DOI `10.26828/cannabis/2026/000348`）であり、ヒトでの効力の測定値ではない。**クエリ文字列と run は変更していない。**
 - **THCPO の検索トピック範囲（2026-11-11 追加確認）**: owner は確認質問「`THCPO` は THCP-O-acetate を指しますか？」に `y` と回答し、異性体を指定しなかった。したがって本登録は**異性体未指定の THCP-O-acetate ファミリー**として扱う（ファミリー扱いは回答の登録上の整理であり、owner がファミリーを明示的に確認したものではない）。これは**検索語の範囲**であり、異性体の同定ではない。Δ8 体と Δ9 体は別物質であり、Google Trends / YouTube の個々の結果を異性体へ割り当てない。taxonomy は単一レコードを指さないため `exactMatch` を張らず、CAS / PubChem / Wikidata の識別子は各異性体のものとして `docs/provenance/compound-taxonomy.md` にのみ記録する。英語 `skos:altLabel` の `THCP-O-acetate` は scopeNote に根拠を記録した検索スコープの別名で、カテゴリ所属が同義を確立するものではなく、ファミリーが単一構造であるという主張でもない。2024 年の厚生労働省令（令和6年厚生労働省令第81号、2024-05-11 施行）の構造グループは、**「麻薬を除く」除外規定**の下で Δ9/Δ8 双方の C1-アセトキシ・C3 直鎖 C7 体を含む。両異性体の該当は法令上の構造の事実であり、個々の製品・結果の分類ではなく、規制判断でも、owner の同一性確認の一部でもなく、天然存在、合成経路、薬理、安全性を主張しない。Tanaka et al. 2025（DOI `10.1002/dta.3883`）はオンライン流通のオイル製品・ハーブ製品から Δ9-THCP-O（アセテート）と Δ9-THCP-O-butanoate を同定し、あわせて **Δ8-THC-O（アセテート、C5 同族体）** も同定した。これは **Δ8-THCP-O-acetate ではなく**、後者は同定されていない。**クエリ文字列と run は変更していない。**
 - **THCA / THCB の検索トピック分割（2026-11-11 追加確認）**: owner は、`THCA` の総称的な化学解釈を `Δ9-THCA-A` / `THCA-B` / `Δ8-THCA` に、`THCB` を `Δ8-THCB` / `Δ9-THCB` / `THCB-O-acetate` に置き換えることを確認した（`ISS-20261111-TAX-041`）。6 語はすべて管理カテゴリ `compound_identity_unverified` に置き、登録文字列の単一外部レコードを選択していないため `exactMatch`・CAS・PubChem / IUPAC 名を付けず、`skos:related` も張らない。`Δ8-THCA` は構造・命名の出所も本変更で未検証である。`Δ9-THCA-A` / `THCA-B` は Moreno-Sanz 2016（DOI `10.1089/can.2016.0008`）と Filer 2021（DOI `10.1089/can.2021.0003`、PMCID `PMC8612408`）が、`Δ8-THCB` / `Δ9-THCB` は Linciano et al. 2020（DOI `10.1021/acs.jnatprod.9b00876`）と Tanaka & Kikura-Hanajiri 2024（DOI `10.1248/yakushi.24-00029`）が記録する。`THCB-O-acetate` の Δ8/Δ9 両異性体は 2024 年の厚生労働省令（令和6年厚生労働省令第81号）の別紙に列挙されている。これらは化学・命名・分析物質についての記載であり、検索結果や製品の内容を保証しない。総称の `THCA` / `THCB` の既存 run は 6 語へ付け替えない。**クエリ文字列と run は変更していない。**
-- **5年系列は登録 36 語のうち 29 語が週次 raw を持つ**（既存 15/15、追加 14/15、2026-11-11 登録の 6 検索トピック 0/6。§2.1.2）。追加語で未採用なのは CBGa（NO_DATA）のみ。10-OH-HHC・THXE・THCA の先行 HTTP 429 run は quarantine に残り、別の後続 run が採用されている。summary-only だった旧 baseline run（§2.1.1）は raw に残るが、どの化合物の引用元でもない。
-- **12ヶ月系列は登録 36 語のうち 21 語が週次 raw を持つ**（既存 14/15、追加 7/15、2026-11-11 登録の 6 検索トピック 0/6。THC-O は NO_DATA。§2.1.3）。追加語で未採用の8系列は最新の再取得が NO_DATA。CBDV・THCJD・THXE の先行 HTTP 429 run も別の失敗証跡として残る。CRDH の旧 summary（`records_crdh_12m.json`）は証跡として残るが、正本は週次系列の run。
+- **5年系列は登録 63 語のうち 47 語が週次 raw を持つ**（既存 15/15、追加 14/15、2026-11-11 登録の 6 検索トピック 4/6、2026-11-15 登録の 27 語 14/27。§2.1.2）。追加語で未採用なのは CBGa（NO_DATA）のみ。10-OH-HHC・THXE・THCA の先行 HTTP 429 run は quarantine に残り、別の後続 run が採用されている。summary-only だった旧 baseline run（§2.1.1）は raw に残るが、どの化合物の引用元でもない。
+- **12ヶ月系列の記録は登録63語のうち31 topicにある**（23 topicはcatalog-adopted、別の8 topicはraw-only legacyのみで要照合。CBXのcanonical queryはadoptedだが、disambiguation query 2件は同一topic内の別個のraw-only legacy attemptである。§1.3・§2.1.3）。候補形式の残る18 queryはNO_DATAで、9新系列は54週・最終観測日2026-11-15、inherited baselineは53週・最終観測日2026-11-08、6検索トピックの採用1系列（`Δ8-THCB`）は2025-11-30〜2026-11-29の53週であるため、全31系列を同一週次窓として比較しない。追加語で未採用の8系列は最新の再取得がNO_DATA。CBDV・THCJD・THXEの先行HTTP 429 runも別の失敗証跡として残る。CRDHの旧summary（`records_crdh_12m.json`）は証跡として残るが、正本は週次系列のrun。
 - 分類は [`metadata/taxonomy/compound-taxonomy.skos.jsonld`](../../metadata/taxonomy/compound-taxonomy.skos.jsonld) の `skos:broader`（major / minor / semisynthetic / synthetic）に従う。
 - **CBX の Google Trends は 2026-11-04 から own raw**: 12ヶ月・5年の正本は `data/raw/google_trends/20261015T042853Z-google-trends-boundary-12m` / `20261015T042857Z-google-trends-boundary-5y`。これらは `cbx-search-trends` から run id と payload バイトを変えずに移管したもので、観測のやり直しではない（§2.1.6）。YouTube の CBX リキッド run はこの study の own raw である。
 - 12ヶ月・5年以外に、比較セット（12ヶ月 `common-scale-*` / 5年 `5y-common-scale-set*` / CBX bridge の `comparison_cbx-cbd-thc.json`）と「リキッド」系クエリの run もある（`data/raw/google_trends/`）。
@@ -173,7 +204,7 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 
 ### 2.1.2 5年系列（週次 raw）
 
-5年系列は登録 36 語のうち **29 語が週次 raw を持つ**（既存 15/15、追加 14/15、2026-11-11 登録の 6 検索トピック 0/6）。既存 15 化合物はすべて週次 raw を持ち（`ISS-20261012-CBD-004`）。追加 15 語の初回は11語が adopted だったが、10-OH-HHC・THXE・THCA の再取得で3系列が加わり、現在の未採用は CBGa（NO_DATA）のみである。先行 HTTP 429 run は quarantine に保持する。CBX の正本 run は `20261015T042857Z-google-trends-boundary-5y`（2026-11-04 に `cbx-search-trends` から所有を移管。§2.1.6）で、観測範囲 2021-10-10 〜 2026-10-11・262 週・平均 48.3244・非ゼロ 262 週。2026-10-14 以降に追加した既存 5 化合物の run:
+5年系列は登録63語のうち**47語が週次rawを持つ**（既存15/15、追加14/15、2026-11-11登録の6検索トピック4/6、候補形式14/27）。候補形式27 queryは 計画窓 `2021-11-14_2026-11-15`（`today 5-y` の宣言近似）で、1 queryに対し先行窓guard停止1回と補正後のHTTP 429が3回、別の1 queryは`NO_DATA`。残る25 queryは window `2021-12-05_2026-11-29` で2026-12-05に試行し、14 adopted・`NO_DATA` 10・HTTP 429 1。6検索トピックは同じwindowで同日に6 query試行し、4 adopted・`NO_DATA` 2。HTTP 429も`NO_DATA`も0観測ではない。既存15化合物はすべて週次rawを持ち（`ISS-20261012-CBD-004`）。追加15語の初回は11語がadoptedだったが、10-OH-HHC・THXE・THCAの再取得で3系列が加わり、現在の未採用はCBGa（NO_DATA）のみである。先行HTTP 429 runはquarantineに保持する。CBX の正本 run は `20261015T042857Z-google-trends-boundary-5y`（2026-11-04 に `cbx-search-trends` から所有を移管。§2.1.6）で、観測範囲 2021-10-10 〜 2026-10-11・262 週・平均 48.3244・非ゼロ 262 週。2026-10-14 以降に追加した既存 5 化合物の run:
 
 | 化合物 | run（`data/raw/google_trends/`） | `window_id` | 週数 | 平均 | ゼロ週 |
 |---|---|---|---:|---:|---:|
@@ -194,6 +225,7 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 - Google Trends は**クエリ単位の相対指数（0-100）**であり、単独系列の平均値を化合物間で比較しないこと。
   化合物間比較は共通スケール（§2.1.4）でのみ行う。12ヶ月の共通スケールは `common-scale-*`、5年の共通スケールは
   `5y-common-scale-set*`。
+- **反復測定（5年系列）**: `ISS-20261023-GT-005` の対象 cohort（5年単独系列と5年共通スケール setA〜D）は、追加repeatを行わず、run-to-run安定性は**未測定**として扱う。既存runはそれぞれ別観測として保持し、単発runを安定性の証拠としない。別のrepeat研究は、対象 query / timeframe / attempts を owner が別途決めた場合のみ行う。
 - 数値の正本は `docs/audits/gt-summary.json`（`processing.cli gt-summary` の生成物）。
   publication ページの 5年ブロックも同じコマンド（`--write`）が書く。
 - 5年リキッド系列は `data/raw/google_trends/` の main5 run（`20261012T064246Z-google-trends-ja-rikiddo-5y-main5`、5 語）と新規 8 run（7 語が系列、THC-O リキッドは系列なしで quarantine）に収蔵する。`docs/audits/gt-summary.json` は bare 化合物 13 + CBX のみを扱いリキッドを含まないため、リキッド run の特定は `docs/audits/g2-query-inventory.json`（クエリ照合）と `g4-storage-inventory.json`（成果物）、数値は各 run の `records_*.json` を正本とする。
@@ -227,11 +259,12 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 
 - 数値の正本は各 run の `records_<term>.json` と [`metadata/data-catalog.json`](metadata/data-catalog.json)。**追加 15 語は `docs/audits/gt-summary.json` の化合物集合外**（同レポートは公開ページを持つ既存 14 化合物を扱う）。
 - 先行失敗 run と、再取得で NO_DATA となった試行は catalog に入らず `.quarantine/` に残る。NO_DATA は0観測ではなく、既存 run を置き換えない。
-- 13 語バッチの初回は5年 **9/13 adopted**、追加15語全体は **11/15**。再取得で3系列が加わり、現在は **14/15**。
+- 13語バッチの初回は5年**9/13 adopted**、追加15語全体は**11/15**。再取得で3系列が加わり、現在は**14/15**。
+- **候補形式27 query（2026-11-15）**: 各語1 plan。5年 window は `2021-11-14_2026-11-15`。当初 `(6aR,9R,10aS)-HHC` の一試行はwindow guardが `WINDOW_NOT_REPRESENTABLE` で停止した。`5b7d1d0` の窓整列後、同queryの3回はHTTP 429。試行記録の `execution.errors[].code` は collector がエラー文を payload として解釈した `PARSE_FAILED` で、HTTP 429 は payload 本文の記述に基づく。`(6aR,9S,10aS)-HHC` の5年1試行は`NO_DATA`。残る25 queryは2026-12-05に window `2021-12-05_2026-11-29`（同じ日曜グリッド近似）の plan `gt-5y-<slug>-20261205` で試行し、14 adopted・`NO_DATA` 10・HTTP 429 1（`Δ9-THCP`）。6検索トピックも同日に window `2021-12-05_2026-11-29` で6 query試行し、4 adopted・`NO_DATA` 2。失敗試行はquarantineに保持し、無応答を0系列にしない。
 
 ### 2.1.3 12ヶ月系列（週次 raw）
 
-12ヶ月系列は登録 36 語のうち **21 語が週次 raw を持つ**（既存 14/15、追加 7/15、2026-11-11 登録の 6 検索トピック 0/6）。既存の THC-O は Google Trends が系列を返さない（NO_DATA）。追加語の未採用8系列は最新再取得がすべて NO_DATA。
+12ヶ月系列は登録63語のうち**31語が週次rawを持つ**（既存inherited baseline 21/63、2026-11-11登録6 topicは1/6 adopted、候補形式9/27）。候補形式の残る18 queryは`NO_DATA`。既存のTHC-OはGoogle Trendsが系列を返さない（NO_DATA）。追加15語の未採用8系列は最新再取得がすべてNO_DATA。
 収集は `today 12-m` / geo JP、1 化合物 1 run、窓 [`metadata/windows/`](../../metadata/windows/)、
 計画書 `metadata/plans/gt-12m-recollect-*.json`（追加 15 語は `gt-12m-<term>-20261110.json`）。値は各 run の `records_<term>.json` から算出:
 
@@ -298,7 +331,8 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 
 - 数値の正本は各 run の `records_<term>.json` と [`metadata/data-catalog.json`](metadata/data-catalog.json)。**追加 15 語は `docs/audits/gt-summary.json` の化合物集合外**。
 - 12ヶ月の再取得は9窓のうちTHCAを採用し、残る8件の NO_DATA は catalog に入らず `.quarantine/` に残る。先行 HTTP 429 run も保持し、失敗・NO_DATAを0観測へ変換しない。
-- 13 語バッチの初回は12ヶ月 **5/13 adopted**、追加15語全体は **6/15**。再取得で1系列が加わり、現在は **7/15**。
+- 13語バッチの初回は12ヶ月**5/13 adopted**、追加15語全体は**6/15**。再取得で1系列が加わり、現在は**7/15**。
+- **候補形式27 query（2026-11-15）**: 27 query IDを28回試行（`(6aR,9R,10aS)-HHC` の句読点parser修正後retryを含む）。9 runがadopted、18が`NO_DATA`でquarantine。修正前parse failureも保持し、採用retryのpayloadとbyte-identicalである。宣言窓は `2025-11-09_2026-11-15` だが、新規採用系列は54週で最終観測日が2026-11-15、inherited baseline 21系列は53週で最終観測日2026-11-08。境界差を明記し、これらを同一バケット範囲の比較可能系列とは扱わない。
 
 ### 2.1.4 5年の共通スケール（週次、`compare_terms`）
 
@@ -468,6 +502,10 @@ CBX は化合物集合には含まれていたが、Google Trends raw は [`data
 
 ### 2.2 X (Twitter)
 
+**対象範囲:** 本 study の登録 63 トピックすべてを X の coverage target に含める。各 topic に登録された `compound_general` query text(s) を検索語として用いる共通の source-level 設計で、topic ごとに固有の方法論を作らない。既存の 7 語は過去の実行記録で、残る 56 語は設計に含まれるが **未実施**である。この状態は本 study の X coverage に限り、`cannabinoid-social-trends` 等の別 study の X run を自動的に割り当てない。
+
+この設計範囲の追加だけでは収集計画は作成されず、live collection も許可されない。各実行前に観測期間、`maxPages`、Actor 条件、保存・保持方針を plan に記録する。`product_liquid` は YouTube の primary intent であり、X では追加せず、canonical compound term のみを用いる。
+
 **ツール:** Apify Actor `cPYLH3QT9GyzKhB4S` (patient_discovery/twitter-search)
 
 **パラメータ:**
@@ -475,7 +513,7 @@ CBX は化合物集合には含まれていたが、Google Trends raw は [`data
 - maxPages: 2-3（キーワードに依存）
 - query: `{keyword} since:2026-09-01 until:2026-10-01`
 
-**収集キーワード:**
+**既存の収集実績（7語）:**
 
 | キーワード | maxPages |
 |-----------|----------|
@@ -514,9 +552,9 @@ CBX は化合物集合には含まれていたが、Google Trends raw は [`data
 - 理由: (a) Actor input に geo filter はない、(b) 日本語の製品語「リキッド」が検索語ベースで日本市場向け製品コンテンツを近似的に絞り込む、(c) これは geo 保証ではない。裸の化合物語は (b) を持たず、日本語製品コンテンツに限定されないため primary 外。
 - **「化合物語と製品語を必ず対で取る」規則はこの study にはない。** 裸の `HHC` run は保持された out-of-scope 証跡であり、`HHC リキッド` の必須 companion ではない。
 
-採用済み YouTube raw は catalog / declaration 上 **32 run**（primary 31 + retained 1）。primary は liquid-only `<compound> リキッド` の **31 run / 29 化合物**、primary 外の裸語 `HHC` が 1 run。required primary query は **37 本**で、**30 本に adopted run がある**。うち `compound_thcnm` が 2 本（`thcnm-liquid-ja` = `THCNM リキッド`、`tha-liquid-ja` = `THA リキッド`）を持ち、**2 本とも adopted run がある**（各 1 run）。**`thca-liquid-ja`（`THCA リキッド`）が `NO_VIDEOS` で未採用**であり、2026-11-11 登録の 6 検索トピックの liquid 6 本は未収集である。化合物被覆は **29/36**・クエリ被覆は **30/37**。CBE 331（3/354 actor requests 失敗）と CBL 269（5/296 失敗）は **partial** であり、完全な census ではない。13 語のリキッドが測るのは owner の表記に一致する検索文字列であり、物質の同定ではない。`CBE` は cannabielsoin と同定済みだが、系列自体は文字列一致サンプルであり、各動画の内容を保証しない。
+現行の読み取り専用YouTube被覆監査はadopted raw **59 run**（primary 58 + retained 1）を報告する。primaryはliquid-only `<compound> リキッド` の**58 run / 56化合物**、required primary queryは**64本中57本にadopted run**がある。`compound_thcnm` は2 query（`thcnm-liquid-ja` = `THCNM リキッド`、`tha-liquid-ja` = `THA リキッド`）を持ち、両方に各1 runがある。未被覆7 queryの内訳は2026-11-15候補形式の`NO_VIDEOS`7本（HHC 6形式と`Δ7-THC`）である。候補形式27 queryは20 adopted / 7 `NO_VIDEOS`で、未試行は0。2026-12-06 の15 query batchで8 query（6検索トピック、`thca-liquid-ja`、`delta6a-7-thc-liquid-ja`）を追加採用し、7 queryは`NO_VIDEOS` markerのまま未採用（0観測ではない）。監査は化合物被覆56/63、query被覆57/64、`partial_compounds=0`、`missing_compounds=7`、`retained_out_of_scope=1`、`violations=0`を報告する。batch開始時点はadopted raw **51 run**（primary 50 + retained 1）、化合物48/63、query 49/64、`missing_compounds=15`だった。CBE 331（3/354 actor requests失敗）とCBL 269（5/296失敗）は**partial**であり、完全なcensusではない。13語のリキッドが測るのはownerの表記に一致する検索文字列であり、物質の同定ではない。`CBE`はcannabielsoinと同定済みだが、系列自体は文字列一致サンプルであり、各動画の内容を保証しない。
 
-**checkout と catalog の差**: YouTube raw は machine-local。追加 14 run（CBC・CBDV + 追加 12 クエリ）のディレクトリは一次 checkout にあり、歴史的 18 run の payload は Git 非追跡のため clone には含まれない。いずれも catalog / declaration には残り、raw の有無は被覆判定（`make audit-youtube-coverage`）に影響しない。
+**checkout と catalog の差**: YouTube raw は machine-local・Git非追跡。11-10追加14 run、2026-11-15候補形式のadopted 19 run、2026-12-06追加8 runのrawはこのcheckoutにあるが、歴史的18 runのpayloadはcloneに含まれない。候補形式19 runと2026-12-06追加8 runのdeclaration / catalog / manifestは突合済みだが、現在のcatalog更新は未commitである。現在も未採用の7 query（HHC 6形式と`Δ7-THC`）は2026-12-06 batchでも各1件の`NO_VIDEOS` markerで、adopted raw directory・catalog entryを持たない。rawの有無は被覆判定（`make audit-youtube-coverage`）に影響しない。
 
 `metadata/query-design.json` は required primary query と安定した被覆ルールを定める。run 状態は保持せず、現在の adopted 被覆は `make audit-youtube-coverage`（query registry + catalog / declarations）を正本とする。
 
@@ -558,27 +596,54 @@ CBX は化合物集合には含まれていたが、Google Trends raw は [`data
 | primary | `CBP リキッド` | `cbp-liquid-ja` | `product_liquid` | `all` | 384 | 2010-06-03 〜 2026-10-18 | `20261110T195055Z-youtube-cannabinoid-raw-collection` |
 | primary | `10-OH-HHC リキッド` | `10-oh-hhc-liquid-ja` | `product_liquid` | `all` | 172 | 2006-02-14 〜 2026-10-06 | `20261110T200043Z-youtube-cannabinoid-raw-collection` |
 | primary | `THXE リキッド` | `thxe-liquid-ja` | `product_liquid` | `all` | 326 | 2021-09-04 〜 2026-10-18 | `20261110T200518Z-youtube-cannabinoid-raw-collection` |
+| primary | `Δ8-THCP リキッド` | `delta8-thcp-liquid-ja` | `product_liquid` | `all` | 453 | 2020-07-24 〜 2026-11-13 | `20261115T120210Z-youtube-cannabinoid-raw-collection-delta8-thcp-liquid-ja` |
+| primary | `Δ9-THCP リキッド` | `delta9-thcp-liquid-ja` | `product_liquid` | `all` | 40 | 2016-03-09 〜 2026-06-29 | `20261115T120659Z-youtube-cannabinoid-raw-collection-delta9-thcp-liquid-ja` |
+| primary | `Δ8-THCJD リキッド` | `delta8-thcjd-liquid-ja` | `product_liquid` | `all` | 47 | 2021-12-06 〜 2026-06-29 | `20261115T120659Z-youtube-cannabinoid-raw-collection-delta8-thcjd-liquid-ja` |
+| primary | `Δ9-THCJD リキッド` | `delta9-thcjd-liquid-ja` | `product_liquid` | `all` | 3 | 2022-06-23 〜 2023-10-18 | `20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcjd-liquid-ja` |
+| primary | `Δ8-THCP-O-acetate リキッド` | `delta8-thcp-o-acetate-liquid-ja` | `product_liquid` | `all` | 114 | 2021-01-28 〜 2025-08-21 | `20261115T120952Z-youtube-cannabinoid-raw-collection-delta8-thcp-o-acetate-liquid-ja` |
+| primary | `Δ9-THCP-O-acetate リキッド` | `delta9-thcp-o-acetate-liquid-ja` | `product_liquid` | `all` | 12 | 2021-12-13 〜 2025-08-21 | `20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcp-o-acetate-liquid-ja` |
+| primary | `Δ8-THCB-O-acetate リキッド` | `delta8-thcb-o-acetate-liquid-ja` | `product_liquid` | `all` | 26 | 2021-12-14 〜 2025-08-21 | `20261115T121113Z-youtube-cannabinoid-raw-collection-delta8-thcb-o-acetate-liquid-ja` |
+| primary | `Δ9-THCB-O-acetate リキッド` | `delta9-thcb-o-acetate-liquid-ja` | `product_liquid` | `all` | 5 | 2022-06-23 〜 2025-08-21 | `20261115T121113Z-youtube-cannabinoid-raw-collection-delta9-thcb-o-acetate-liquid-ja` |
+| primary | `Δ8-THC リキッド` | `delta8-thc-liquid-ja` | `product_liquid` | `all` | 362 | 2016-07-12 〜 2026-10-10 | `20261115T121228Z-youtube-cannabinoid-raw-collection-delta8-thc-liquid-ja` |
+| primary | `Δ6a(10a)-THC リキッド` | `delta6a-10a-thc-liquid-ja` | `product_liquid` | `all` | 15 | 2021-10-13 〜 2025-08-21 | `20261115T121228Z-youtube-cannabinoid-raw-collection-delta6a-10a-thc-liquid-ja` |
+| primary | `Δ10-THC リキッド` | `delta10-thc-liquid-ja` | `product_liquid` | `all` | 61 | 2012-05-10 〜 2026-10-10 | `20261115T121432Z-youtube-cannabinoid-raw-collection-delta10-thc-liquid-ja` |
+| primary | `Δ9(11)-THC リキッド` | `delta9-11-thc-liquid-ja` | `product_liquid` | `all` | 25 | 2015-09-25 〜 2026-11-09 | `20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-11-thc-liquid-ja` |
+| primary | `Δ9-THCV リキッド` | `delta9-thcv-liquid-ja` | `product_liquid` | `all` | 27 | 2011-10-28 〜 2026-09-26 | `20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-thcv-liquid-ja` |
+| primary | `Δ8-THCV リキッド` | `delta8-thcv-liquid-ja` | `product_liquid` | `all` | 193 | 2012-05-10 〜 2026-05-08 | `20261115T121950Z-youtube-cannabinoid-raw-collection-delta8-thcv-liquid-ja` |
+| primary | `THCJD-O-acetate リキッド` | `thcjd-o-acetate-liquid-ja` | `product_liquid` | `all` | 20 | 2021-12-06 〜 2024-11-29 | `20261115T122200Z-youtube-cannabinoid-raw-collection-thcjd-o-acetate-liquid-ja` |
+| primary | `Δ8-THCH リキッド` | `delta8-thch-liquid-ja` | `product_liquid` | `all` | 237 | 2015-07-06 〜 2026-11-13 | `20261115T122319Z-youtube-cannabinoid-raw-collection-delta8-thch-liquid-ja` |
+| primary | `Δ9-THCH リキッド` | `delta9-thch-liquid-ja` | `product_liquid` | `all` | 20 | 2021-11-18 〜 2026-07-15 | `20261115T122319Z-youtube-cannabinoid-raw-collection-delta9-thch-liquid-ja` |
+| primary | `9(R)-HHC リキッド` | `9r-hhc-liquid-ja` | `product_liquid` | `all` | 122 | 2008-10-13 〜 2026-10-18 | `20261115T122435Z-youtube-cannabinoid-raw-collection-9r-hhc-liquid-ja` |
+| primary | `9(S)-HHC リキッド` | `9s-hhc-liquid-ja` | `product_liquid` | `all` | 258 | 2006-09-03 〜 2026-10-18 | `20261115T122610Z-youtube-cannabinoid-raw-collection-9s-hhc-liquid-ja` |
+| primary | `Δ6a(7)-THC リキッド` | `delta6a-7-thc-liquid-ja` | `product_liquid` | `all` | 1 | 2025-08-21 〜 2025-08-21 | `20261206T033508Z-youtube-cannabinoid-raw-collection-delta6a-7-thc-liquid-ja` |
+| primary | `Δ8-THCA リキッド` | `delta8-thca-liquid-ja` | `product_liquid` | `all` | 437 | 2012-05-10 〜 2026-12-02 | `20261206T033528Z-youtube-cannabinoid-raw-collection-delta8-thca-liquid-ja` |
+| primary | `Δ8-THCB リキッド` | `delta8-thcb-liquid-ja` | `product_liquid` | `all` | 77 | 2021-11-26 〜 2025-08-21 | `20261206T033631Z-youtube-cannabinoid-raw-collection-delta8-thcb-liquid-ja` |
+| primary | `Δ9-THCA-A リキッド` | `delta9-thca-a-liquid-ja` | `product_liquid` | `all` | 59 | 2015-04-02 〜 2026-11-16 | `20261206T033734Z-youtube-cannabinoid-raw-collection-delta9-thca-a-liquid-ja` |
+| primary | `Δ9-THCB リキッド` | `delta9-thcb-liquid-ja` | `product_liquid` | `all` | 20 | 2022-06-23 〜 2025-12-26 | `20261206T033836Z-youtube-cannabinoid-raw-collection-delta9-thcb-liquid-ja` |
+| primary | `THCA-B リキッド` | `thca-b-liquid-ja` | `product_liquid` | `all` | 276 | 2010-05-25 〜 2026-11-13 | `20261206T033902Z-youtube-cannabinoid-raw-collection-thca-b-liquid-ja` |
+| primary | `THCA リキッド` | `thca-liquid-ja` | `product_liquid` | `all` | 414 | 2016-03-09 〜 2026-12-03 | `20261206T034005Z-youtube-cannabinoid-raw-collection-thca-liquid-ja` |
+| primary | `THCB-O-acetate リキッド` | `thcb-o-acetate-liquid-ja` | `product_liquid` | `all` | 47 | 2021-11-26 〜 2025-08-21 | `20261206T034107Z-youtube-cannabinoid-raw-collection-thcb-o-acetate-liquid-ja` |
 | **retained / out-of-scope** | `HHC`（裸語） | `hhc-general-ja` | `compound_general` | `all` | 482 | 2006-09-05 〜 2026-11-02 | `20261101T085920Z-youtube-cannabinoid-raw-collection` |
 
 - **request と観測窓は別物**。Actor 入力に `dateFilter` を渡していない run は、絶対日付窓もローリング窓も持たない。`date_filter: "all"` は宣言語彙であり、Actor の enum 値ではない（`src/collection/adapters/youtube/request.py` は `all` を「`dateFilter` を省略」に写す）。
 - 観測窓は payload の動画公開日を UTC の半開区間 `[start, end_exclusive)` に正規化したもの: `start` = 最小日の `00:00:00Z`、`end_exclusive` = 最大日 + 1 日の `00:00:00Z`。これは返された項目の範囲であり、検索条件でも完全性の証明でもない。
 - `collection_request` には `date_filter` / `reference_time` / actor input（`searchQueries` / `maxResults` / `maxResultsShorts` / `maxResultStreams`）を記録する。
 - CBD リキッドの 2 run は `date_filter`（`all` / `year`）と観測窓が異なる別観測である。統合しない。
-- **追加 14 run（2026-11-10）** は 1 run 1 クエリ、`maxResults` 500・`maxResultsShorts` 0・`maxResultStreams` 0、`dateFilter` なし、geo filter なしで、登録済み liquid クエリを送った。**CBE 331（3/354 actor requests 失敗）と CBL 269（5/296 失敗）は partial** で、完全な census ではない。**THCA は actor status が SUCCEEDED でも `NO_VIDEOS` で動画行が 0**、no-date/no-video payload から絶対窓を導けないため現行 declaration contract では採用しない（`thca-liquid-ja` は adopted run 0）。これは世界全体の 0 でも、採用済み primary query でもない。
+- **追加 14 run（2026-11-10）** は 1 run 1 クエリ、`maxResults` 500・`maxResultsShorts` 0・`maxResultStreams` 0、`dateFilter` なし、geo filter なしで、登録済み liquid クエリを送った。**CBE 331（3/354 actor requests 失敗）と CBL 269（5/296 失敗）は partial** で、完全な census ではない。**THCA は actor status が SUCCEEDED でも `NO_VIDEOS` で動画行が 0**、no-date/no-video payload から絶対窓を導けないため 2026-11-10 時点の declaration contract では採用しなかった（当時 `thca-liquid-ja` は adopted run 0）。この 11-10 run は世界全体の 0 でも、採用済み primary query でもない。**2026-12-06 の batch で `thca-liquid-ja` は 414 行の run `20261206T034005Z-youtube-cannabinoid-raw-collection-thca-liquid-ja` が採用され、現在は adopted。**
 - 裸の `HHC` は `compound_general` であり primary 外。`HHC リキッド` との統合・合算をしない。
 - 件数は検索結果として返された動画の標本数であり、YouTube 全体の動画数ではない。run 間で窓が違うため、件数をまたいで合算しない。
 - 2026-11-01 の liquid 8 クエリ一括実行は、最初の試行で 2 run（HHCH・THCH）だけが完走し、残り 6 クエリは Apify アカウントの請求サイクル上限で中断した。上限引き上げ後の再実行（同日 11:14〜11:33Z）で 6 クエリすべてが SUCCEEDED になり、CBG・CRDP・THC・THC-O・THCV の 5 run を採用した。CBX はその時点では採用先未決だったが、同じ 2026-11-01 の owner 決定（CBX YouTube はこの study が所有し、CBX の Google Trends / GSC raw は当時 `cbx-search-trends` に残す）を受けて採用した（Google Trends の所有は 2026-11-04 に本 study へ移管。§2.1.6）。中断時の部分 payload は raw に採用していない（[ISS-20261101-YT-019](../../docs/issues/active/30-production-collection-expansion/20261101_p2_youtube-liquid-batch-usage-cap.md)）。
 - payload の `date` は動画の公開日時であり、相対時刻ではない。`id` は動画 ID、`title` はタイトル。run 内の重複は `id` で確認する（raw は編集しない）。
-- 2026-10-02 の YouTube run は API 疎通検証であり、本研究の観測としては扱わない。
+- 2026-10-02 の YouTube 7 run は API 疎通検証であり、本研究の観測としては扱わない。exporter の `PUBLISHABLE_RUNS` から除外し、processed YouTube 集計に含めない。2026-10-08 の9 Apify run は別の観測バッチとして扱う（収集条件の未記録項目は推測で補わない。ISS-20261024-YT-013）。
 
 **注意事項:**
 - raw は **byte 単位**で保持し、Git 管理外・公開対象外とする（公開承認なし）。列は `id` / `title` / `date` / `input` / `type` などを含む。raw を書き換えない。2026-10-10/11 の 6 run と 2026-11-01 の HHC 2 run は flat CSV（`youtube-dataset-csv-v1`）、2026-11-01 の liquid 8 run（HHCH・THCH・CBG・CRDP・THC・THC-O・THCV・CBX）と 2026-11-04 の THCNM 2 run（`THCNM リキッド`・`THA リキッド`）、2026-11-10 の追加 14 run は Apify dataset JSON（`youtube-search-result-list-v1`）で保存している。
 - 保存先は `datasets/<study-id>/data/raw/youtube/<run-id>/`。`run_metadata.json`（`collection-run-v1`）と `artifact-manifest.json`（`artifact-manifest-v1`）は `make stage` / `make adopt-all` が生成する。手書きしない。
 - 重複排除は run 内の `id` で確認し、件数だけを宣言の `environment` に記録する。raw は変更せず、分析用 dedup は下流の再現可能な処理で行う。
-- 採用宣言は [`20261010-youtube-hhbd-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261010-youtube-hhbd-liquid-cannabinoid-raw-collection.json)（HHBD）、[`20261015-youtube-liquid-batch-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261015-youtube-liquid-batch-cannabinoid-raw-collection.json)（リキッド 5 run）、[`20261101-youtube-hhc-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-hhc-cannabinoid-raw-collection.json) / [`20261101-youtube-hhc-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-hhc-liquid-cannabinoid-raw-collection.json)（HHC 2 run）、2026-11-01 の HHCH・THCH 2 run は [`20261101-youtube-liquid-batch-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-liquid-batch-cannabinoid-raw-collection.json)、再実行の CBG・CRDP・THC・THC-O・THCV 5 run は [`20261101-youtube-liquid-batch2-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-liquid-batch2-cannabinoid-raw-collection.json)、CBX は [`20261101-youtube-cbx-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-cbx-liquid-cannabinoid-raw-collection.json)、THCNM 2 run は [`20261104-youtube-thcnm-tha-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261104-youtube-thcnm-tha-liquid-cannabinoid-raw-collection.json)、追加 14 run は [`20261110-youtube-cbc-cbdv-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261110-youtube-cbc-cbdv-cannabinoid-raw-collection.json) と `20261110-youtube-<query>-cannabinoid-raw-collection.json` 12 本。
+- 採用宣言は [`20261010-youtube-hhbd-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261010-youtube-hhbd-liquid-cannabinoid-raw-collection.json)（HHBD）、[`20261015-youtube-liquid-batch-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261015-youtube-liquid-batch-cannabinoid-raw-collection.json)（リキッド 5 run）、[`20261101-youtube-hhc-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-hhc-cannabinoid-raw-collection.json) / [`20261101-youtube-hhc-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-hhc-liquid-cannabinoid-raw-collection.json)（HHC 2 run）、2026-11-01 の HHCH・THCH 2 run は [`20261101-youtube-liquid-batch-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-liquid-batch-cannabinoid-raw-collection.json)、再実行の CBG・CRDP・THC・THC-O・THCV 5 run は [`20261101-youtube-liquid-batch2-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-liquid-batch2-cannabinoid-raw-collection.json)、CBX は [`20261101-youtube-cbx-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261101-youtube-cbx-liquid-cannabinoid-raw-collection.json)、THCNM 2 run は [`20261104-youtube-thcnm-tha-liquid-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261104-youtube-thcnm-tha-liquid-cannabinoid-raw-collection.json)、追加14 runは[`20261110-youtube-cbc-cbdv-cannabinoid-raw-collection.json`](../../metadata/provenance/declarations/20261110-youtube-cbc-cbdv-cannabinoid-raw-collection.json)と`20261110-youtube-<query>-cannabinoid-raw-collection.json`12本。候補形式の採用済み19 runは`metadata/provenance/declarations/20261115-youtube-candidate-form-*-cannabinoid-raw-collection.json`の19宣言（Δ8-THCPから9S-HHCまで）に記録する。
 - HHC 2 run の request 語彙・actor build・実行状態は [`20261101-youtube-hhc-request-parameters.json`](../../metadata/provenance/corrections/20261101-youtube-hhc-request-parameters.json) が訂正する。元の宣言は handover hash を保つため書き換えず、訂正版 declaration を併置する。
 - 結果上限の正規名は現行 Actor の **`maxResults`**。旧宣言の `max_videos`（HHBD の 999999、HHC 2 run の 500）は**歴史的記録**であり、新規入力には使わない。リキッド 5 run の宣言には上限の記録がない（記録がないことを 0 や無制限と読み替えない）。
-- この study の YouTube raw（catalog / declaration 上 32 run）は配布物 [`cannabinoid-platform-trends`](../cannabinoid-platform-trends/) の COL-033 slice に含まれない。配布物の `not_collected` は「slice に無い」であり、この study の未収集ではない。raw は machine-local で、追加 14 run のディレクトリは一次 checkout にあり、歴史的 18 run の payload は Git 非追跡のため clone には含まれない。
+- このstudyのYouTube raw（adopted catalog / declaration上59 run）は配布物[`cannabinoid-platform-trends`](../cannabinoid-platform-trends/)のCOL-033 sliceに含まれない。配布物の`not_collected`は「sliceに無い」であり、このstudyの未収集ではない。rawはmachine-localで、11-10追加14 run、候補形式19 run、2026-12-06追加8 runのpayloadはこのcheckoutにあるが、歴史的18 runのpayloadはcloneに含まれない。
 
 ---
 
@@ -615,9 +680,29 @@ SKOS Concept ID を使用して化合物カテゴリを分類。
 
 ### 3.4 YouTube 月別集計
 
-`make youtube-aggregate` が採用済み 32 run（primary 31 + retained 1）のうち HHBD リキッド run だけを読み、`date` を UTC の暦月に変換して `id` のユニーク件数を集計する。run 内の重複 ID は1件に数え、同じ ID が異なる月に現れた場合は処理を停止する。出力には動画 ID、タイトル、チャンネル、説明文、個別の反応数を含めない。他の primary run と retained run はまだ集計していない。
+`make youtube-aggregate` は採用済み59 run（primary 58 + retained 1）のうちHHBDリキッドrunだけを読み、`date`をUTCの暦月に変換して`id`のユニーク件数を集計する。run内の重複IDは1件に数え、同じIDが異なる月に現れた場合は処理を停止する。出力には動画ID、タイトル、チャンネル、説明文、個別の反応数を含めない。HHBD以外の残る57 primary runとretained 1 runはこの月別集計の対象外である（候補形式19 runと2026-12-06追加8 runは別集計、その他は未集計）。
 
 出力は [`data/processed/youtube_monthly_counts.csv`](data/processed/youtube_monthly_counts.csv)。月に結果がない場合は行を作らず、0件とは記録しない。件数は `HHBD リキッド` の YouTube 検索結果に含まれた動画の標本数であり、その月にYouTube全体で公開された動画数を表さない。raw の SHA-256 と件数を run metadata / artifact manifest と照合し、raw は変更しない。月別集計は公開審査済みで、承認は当該 CSV の SHA-256 に限定される（[審査記録](../../metadata/publication/youtube-hhbd-liquid-monthly-counts/decision.json)）。raw は公開対象外。外部公開・リリースは別途実施していない。
+
+`make youtube-aggregate-candidate-forms` は、2026-11-15 の19 adopted JSON run をrun単位で集計し、[`data/processed/youtube_candidate_forms_20261115/monthly_counts.csv`](data/processed/youtube_candidate_forms_20261115/monthly_counts.csv) と [`run_index.csv`](data/processed/youtube_candidate_forms_20261115/run_index.csv) を生成する。各 run / query を分けたまま保持し、動画IDはrun内だけで重複排除する。月別出力は772 run-month rows、run indexは19行で、合計2,040のrun内ユニーク動画出現と一致した。出力に動画ID・タイトル・チャンネル・説明・URL・個別反応数は含めない。rawのSHA-256、metadata、manifest、declarationを照合し、rawは変更しない。HHBDの承認は別CSVのSHA-256に限られ、この候補形式出力は未公開・未承認である。rawを持たないcheckoutでは生成コマンドは失敗し、ファイルを書かない。
+
+`make youtube-aggregate-20261206-batch` は、2026-12-06 の15 query batchで採用された8 adopted JSON run（1 run 1 query、合計1,331返却行）だけを別選択として集計し、[`data/processed/youtube_20261206_batch/monthly_counts.csv`](data/processed/youtube_20261206_batch/monthly_counts.csv) と [`run_index.csv`](data/processed/youtube_20261206_batch/run_index.csv) を生成する。選択は committed な [`staging-declaration-v1`](../../../metadata/provenance/declarations/) の8宣言（`20261206T*-youtube-cannabinoid-raw-collection-*.json`）から行い、ディレクトリ走査や候補形式 batch との混在をしない。行の解析は §3.4 の共通規則（`date` を timezone-aware として UTC の暦月に変換、run 内のユニーク `id` を数え、同じIDが異なる月に現れたら停止、run/query 間は分離・run 間重複排除なし）をそのまま使う。declaration / `run_metadata.json` / `artifact-manifest.json` の study・run・query・件数・completeness・payload SHA-256 を照合し、raw は変更しない。出力は月別の `returned_video_sample_count`（単位 `videos`、`status=observed_nonzero`）と run index のみで、動画ID・タイトル・チャンネル・説明・URL・個別反応数を含めない。
+
+- 条件は宣言の記録で、返却行から推測しない: 各 run は登録 liquid query 1本のみを送る unbounded keyword search で、`maxResults=500`、`maxResultsShorts=0`、`maxResultStreams=0`、`dateFilter` なし、`geo` なし、`sortingOrder` なし。8 run はすべて complete / success。同じ 15 query batch の残る7 query は `NO_VIDEOS` marker のみで declaration・adoption・観測窓を持たないため対象外（0観測でも未収集の0でもない）。
+- 件数は検索結果として返された動画の標本数であり、YouTube全体の投稿数でも日本限定の件数でもない。run 間で合算せず、月に行が無い場合は 0 と記録しない。
+- 出力は**ローカルな candidate のみ**で、Git ignore 対象としてコミットせず、公開・プライバシー審査は未実施（pending）である。owner への報告対象として、`delta6a-7-thc-liquid-ja` は返却1件なので `2025-08` に値1の月セルを1つ持ち（抑制しない）、他の run を含む小セルの分布は生成された `monthly_counts.csv` から数えて owner に報告し、公開しない。raw を持たない checkout では生成コマンドは失敗し、ファイルを書かない。
+
+### 3.5 Google Trends 週次系列の集計
+
+`make gt-aggregate` は、committed な [`metadata/data-catalog.json`](metadata/data-catalog.json) が `source_id=google-trends`・`artifact_type=timeseries`・`layer=raw`・`window_id=2021-12-05_2026-11-29` で名指す run を読み、[`data/processed/google_trends_2021-12-05_2026-11-29/weekly_series.csv`](data/processed/google_trends_2021-12-05_2026-11-29/weekly_series.csv) と [`run_index.csv`](data/processed/google_trends_2021-12-05_2026-11-29/run_index.csv) を書く。
+
+- 選択は catalog だけから行い、ディレクトリを走査しない。catalog が名指す raw が無い場合は停止し、ファイルを書かない。
+- 各 run は catalog の `record_count`、`run_metadata.json` の query 文字列・geo・timeframe と照合する。不一致は書き込み前に失敗する。
+- `weekly_series.csv` は **4,698 行（18 run × 261 週）**のロング形式で、`run_id`・`query_id`・`keyword`・`geo`・`timeframe`・`window_id`・`week_start`・`value` を持つ。`run_index.csv` は run ごとの週数・最初/最後の週・run 内平均・ピーク値と週・非ゼロ週数・取集時刻を 18 行で持つ。
+- 各系列は自分のピークを 100 とする相対指数なので、**run 間で値を合算・平均しない**。run をまたいだ比較は共通スケール run（§2.1.4・§2.1.6）でのみ行う。
+- 同じ入力からはバイト単位で同じ CSV を再生成する（run_id 順、系列順固定）。`processing.reproduce` はこの 2 ファイルを再導出して照合し、現在の自動監査は両方を `reproducible` と判定する。
+
+この集計は 2026-12-05 に window `2021-12-05_2026-11-29` で採用された 18 run（6 topic 4・候補形式 14）を対象にする。同じ登録語の別窓・別 run（−20261115 の系列など）は混ぜない。12ヶ月系列の集計は未作成である。
 
 ---
 
@@ -639,7 +724,7 @@ SKOS Concept ID を使用して化合物カテゴリを分類。
 | 研究カタログ（study / run の可発見性） | `research.cli audit-studies` | `docs/audits/g7-study-inventory.json` |
 | catalog / declaration の run が raw に存在するか | `make audit-raw-completeness` | 標準出力（checkout ローカル） |
 | YouTube の liquid-only primary 被覆 | `make audit-youtube-coverage` | 標準出力（クエリ単位・化合物単位。primary と retained を分離） |
-| 配布 slice と raw study のスコープ差 | `make audit-distribution-scope` | 標準出力（COL-033 の 6 run と raw の 32 run） |
+| 配布 slice と raw study のスコープ差 | `make audit-distribution-scope` | 標準出力（COL-033 の 6 run と raw の 59 adopted run） |
 | 監査スナップショットの前提（raw の完全性） | `make audit-snapshots` の前後の `snapshot-guard` | `.staging/audit-snapshot-guard.json` |
 | スナップショットの鮮度 | `pytest tests/validation/test_audit_report_freshness.py` | — |
 | 全体 | `pytest -q` | — |
@@ -655,7 +740,7 @@ X raw は Git 管理外のため、run の件数はローカル証跡でしか�
 | Google Trends の窓は相対表記 | `today 5-y` / `today 12-m` は収集時刻で解決される（`exact_window_match=false`）。窓ごとに `window_id` を切り、run 間で窓が違えば別観測として扱う（§2.1.2・§2.1.3） |
 | 閾値未満で系列が返らない語 | `status=failed` + `errors[].code=NO_DATA` として記録し、0 観測に読み替えない。現行契約では採用記録にできず quarantine 止まり（`ISS-20261023-GT-006`） |
 | HTTP 429 | その run は採用せず quarantine に残す。0 観測でも欠測でもない。追加 15 語の初回試行では THCJD 12ヶ月、10-OH-HHC 5年、THXE と THCA の両窓が該当し、10-OH-HHC・THXE・THCA は後続の別 run が採用済み。先行 429 run は失敗証跡として保持する |
-| YouTube `NO_VIDEOS` | actor が SUCCEEDED でも動画行 0・絶対窓なしでは採用しない（THCA）。世界全体の 0 ではない |
+| YouTube `NO_VIDEOS` | actorがSUCCEEDEDでも動画行0・絶対窓なしでは採用しない（現在は候補形式7 query。THCAは2026-12-06 batchで採用済み）。世界全体の0ではない |
 | YouTube actor request の部分失敗 | CBE（3/354 失敗）・CBL（5/296 失敗）は `partial` として保持し、完全な census と呼ばない |
 | X シャドウバン | 0 件でも observed_zero として記録 |
 | 多義語（CBD, THC, CBC） | コンテキスト分析で誤検知を排除する。`CBC` はカナダ放送協会などドメイン外の略号と衝突するため、登録文字列は物質の同定ではない（`ISS-20261110-TAX-039`） |
@@ -663,6 +748,22 @@ X raw は Git 管理外のため、run の件数はローカル証跡でしか�
 | THCNM の化学的同一性が未確認 | 系列は登録 `canonical_text` に一致する検索需要であり、物質の検出・存在の証拠ではない。同一性・`skos:broader` の確定は `ISS-20261104-TAX-028` の解消条件で扱う（本 doc は taxonomy を変更しない） |
 | 2026-11-11 登録 13 語のうち 10 語の化学的同一性が未確認 | 系列は登録 `canonical_text` に一致する検索需要であり、物質の検出・存在の証拠ではない。taxonomy の管理カテゴリ `compound_identity_unverified` は経路・化学クラス・天然存在・構造・別名・規制状態を主張しない。残る 10 語の確定は `ISS-20261111-TAX-040` の解消条件で扱う |
 | CBE / CBL / CBGa の同定とクエリ結果の乖離 | 3 語はそれぞれ cannabielsoin・cannabicyclol・cannabigerolic acid と同定済みだが、Google Trends / YouTube の系列は `CBE` / `CBE リキッド`、`CBL` / `CBL リキッド`、`CBGa` / `CBGa リキッド` の文字列一致を測るもので、各結果の内容がその物質であることを確認しない。同定の根拠は `ISS-20261111-TAX-040` 追記と `docs/provenance/compound-taxonomy.md` |
+
+### 4.3 HTTP 429 の観測（2026-12-05）
+
+非公式エンドポイントの rate limit を、同一セッションの連続試行で観測した。
+
+| 項目 | 観測値 |
+|---|---|
+| 対象試行 | 07:54:51〜07:55:41 UTC の6 request（12ヶ月6 query）、08:07:19〜08:08:38 UTC の31 request（5年6 topic 6 query + 候補形式25 query） |
+| 試行間隔 | 5年バッチは約1.8〜2.5秒間隔（試行の所要は1.5〜2.5秒） |
+| HTTP 429 の発生 | **37 request 中 1 件**（08:08:32 UTC、`delta9-thcp-general-ja` 5年、バッチの28件目） |
+| 429 後の挙動 | その後の3 request（08:08:35・36・38 UTC）は通常応答（`NO_DATA` 2・採用 1）。同一秒内の再試行やクールダウンはしていない |
+| 解釈の限界 | 429 の原因（IP・cookie bootstrap・時刻）は payload に残らない。同日・過去分を合わせても、単発で 0 件の状態でも 429 は起きる（2026-12-02・12-03 の 1 件目）。件数は確率を上げる目安で、閾値の保証ではない |
+
+過去の保存済み試行（`interest_over_time` 153 run、2026-10-14〜2026-12-05）全体では **16 件が HTTP 429**。同一バーストで 429 の直前に通常応答していた request 数は 26〜27（2026-11-15・12-05 の長いバースト）、観測された最長の無制限連続は 33 request である。したがって運用上は **1 バースト 25 request まで**を目安とし、それを超える plan は分割して owner の指示を待つ（[`research-google-trends` skill](../../.github/skills/research-google-trends/SKILL.md)）。
+
+同じ 429 でも、run は `status=failed`・`errors[].code=PARSE_FAILED` として保存され、payload 本文にしか HTTP 429 が現れない（§4.2）。
 
 ---
 
@@ -672,7 +773,7 @@ X raw は Git 管理外のため、run の件数はローカル証跡でしか�
 
 | Study ID | 関係 |
 |----------|------|
-| cannabinoid-platform-trends | **配布物**。YouTube は COL-033 の 6 liquid run に限定され、本 study の YouTube raw 32 run（primary 31 + retained 1）は含まれない。THCNM と追加 15 語はこの配布 slice に入らない（COL-033 に YouTube run は無く、Google Trends 系列は `gt-summary` の公開化合物集合外） |
+| cannabinoid-platform-trends | **配布物**。YouTubeはCOL-033の6 liquid runに限定され、本studyのYouTube raw 59 adopted run（primary 58 + retained 1）は含まれない。THCNMと追加15語、2026-11-11登録6トピック、候補形式20 runはこの配布sliceに入らない（COL-033にYouTube runは無く、Google Trends系列は`gt-summary`の公開化合物集合外） |
 | cbx-search-trends | CBX/H4CBH/HHBD の検索需要。**CBX の Google Trends raw は 2026-11-04 に本 study へ所有移管**（§2.1.6）。同 study に残る raw は Google Search Console だけ |
 | cbx-social-trends | CBX の SNS 言及（規制前後の比較） |
 | cbx-liquid-online-trend | CBX リキッドの週次データ |
@@ -687,6 +788,6 @@ X raw は Git 管理外のため、run の件数はローカル証跡でしか�
 
 cbx-search-trends は CBX 製品軸（CBX リキッド等の製品需要）の研究であり、cannabinoid-raw-collection は成分横断軸（CBD・THC・CBG・CBN・HHC 等の成分間比較）の研究である。両者は観測対象の軸が異なるため、クエリー設計・比較スケール・解釈を分離する。日本語「○○ リキッド」拡張（GTJA-20261012）は成分横断軸に属する。
 
-CBX の Google Trends は 2026-11-04 から **この study の own raw** である（§2.1.6）。したがって Google Trends の被覆は**登録 36 語のうち 5年 29/36・12ヶ月 21/36**（既存 15 語は 5年 15/15・12ヶ月 14/15）で、「参照込み」と「own raw」を分けて数える必要はない（§1.3）。追加15語は現在5年14/15・12ヶ月7/15を採用し、再取得でなおNO_DATAとなった試行はquarantineに残る。CBX リキッドは製品語であり、CBX 化合物語の系列とは別観測である。CBX の Google Trends の扱いは [`ISS-20261024-COL-016`](../../docs/issues/active/30-production-collection-expansion/20261024_p2_cbx-in-scope.md) の決定事項であり、CBX YouTube の所有は 2026-11-01 の owner 決定で本 study に確定した（[`ISS-20261101-YT-019`](../../docs/issues/active/30-production-collection-expansion/20261101_p2_youtube-liquid-batch-usage-cap.md)）。
+CBX の Google Trends は 2026-11-04 から**この study の own raw**である（§2.1.6）。Google Trends は登録63語のうち5年47/63がcatalog-adopted、12ヶ月23/63がcatalog-adopted。12ヶ月はさらに別の8 topicにraw-only legacyのみの記録があり、31/63 topicに系列記録がある（既存15化合物は5年15/15、12ヶ月6 adopted・8 raw-only legacy・1 `NO_DATA`。追加15語は5年14/15・12ヶ月7/15 adopted、候補27形式は5年14/27・12ヶ月9/27 adopted、2026-11-11登録6 topicは5年4/6・12ヶ月1/6 adopted）。CBXのcanonical queryはadoptedだが、disambiguation query 2件にも別個のraw-only legacy attemptがあり、topic数には加えない。歴史的inherited baseline 21は既存記録であり、今回採用した9候補系列と6 topic側の1系列とは別の証拠層である（§1.3）。候補9系列の54週とinherited baseline 21系列の53週は終端週が異なるため、全30系列を同一窓として比較しない。CBXリキッドは製品語であり、CBX化合物語の系列とは別観測である。CBX Google Trendsの扱いは[`ISS-20261024-COL-016`](../../docs/issues/active/30-production-collection-expansion/20261024_p2_cbx-in-scope.md)の決定事項であり、CBX YouTubeの所有は2026-11-01のowner決定で本studyに確定した（[`ISS-20261101-YT-019`](../../docs/issues/active/30-production-collection-expansion/20261101_p2_youtube-liquid-batch-usage-cap.md)）。
 
 YouTube のクエリ設計は [`metadata/query-design.json`](metadata/query-design.json) が正本。primary は liquid-only であり、裸の化合物語は保持しても primary coverage に数えない（§2.3）。

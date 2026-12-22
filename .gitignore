@@ -2,6 +2,11 @@
 **/data/raw/*
 !**/data/raw/.gitkeep
 
+# Private social aggregate candidates stay local until reviewed
+# (existing candidate-form output and the 2026-12-06 batch candidate).
+datasets/cannabinoid-raw-collection/data/processed/youtube_candidate_forms_20261115/
+datasets/cannabinoid-raw-collection/data/processed/youtube_20261206_batch/
+
 # Exception: Google Trends raw data is tracked (see raw-data-policy.md §4.1)
 !**/data/raw/google_trends/
 !**/data/raw/google_trends/**
