@@ -12,17 +12,17 @@
       "metadata/datapackage.json"
     ]
   },
-  "catalog_run_count": 163,
+  "catalog_run_count": 190,
   "summary": {
-    "artifact_count": 58,
-    "finding_count": 61,
+    "artifact_count": 62,
+    "finding_count": 51,
     "declared_gap_count": 44,
     "by_rule": {
-      "PC-2": 19,
+      "PC-2": 9,
       "PC-7": 42
     },
     "by_kind": {
-      "gt_run_not_named": 19,
+      "gt_run_not_named": 9,
       "publication_review_envelope_missing": 42
     }
   },
@@ -81,12 +81,6 @@
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_6as-9s-10ar-hhc.html",
       "detail": "metadata/publication/research-6as-9s-10ar-hhc/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_6as-9s-10as-hhc.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",
@@ -155,22 +149,10 @@
       "detail": "metadata/publication/research-cbp/ is missing"
     },
     {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta10-thc.html",
-      "detail": "the Google Trends section names no collection run"
-    },
-    {
       "rule": "PC-7",
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta10-thc.html",
       "detail": "metadata/publication/research-delta10-thc/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta6a-10a-thc.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",
@@ -185,12 +167,6 @@
       "detail": "metadata/publication/research-delta6a-7-thc/ is missing"
     },
     {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta7-thc.html",
-      "detail": "the Google Trends section names no collection run"
-    },
-    {
       "rule": "PC-7",
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta7-thc.html",
@@ -201,12 +177,6 @@
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta8-thc.html",
       "detail": "metadata/publication/research-delta8-thc/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta8-thcb-o-acetate.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",
@@ -239,12 +209,6 @@
       "detail": "metadata/publication/research-delta8-thcjd/ is missing"
     },
     {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta8-thcp-o-acetate.html",
-      "detail": "the Google Trends section names no collection run"
-    },
-    {
       "rule": "PC-7",
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta8-thcp-o-acetate.html",
@@ -263,22 +227,10 @@
       "detail": "metadata/publication/research-delta8-thcp/ is missing"
     },
     {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta8-thcv.html",
-      "detail": "the Google Trends section names no collection run"
-    },
-    {
       "rule": "PC-7",
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta8-thcv.html",
       "detail": "metadata/publication/research-delta8-thcv/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta9-11-thc.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",
@@ -303,12 +255,6 @@
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_delta9-thch.html",
       "detail": "metadata/publication/research-delta9-thch/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_delta9-thcjd.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",
@@ -369,12 +315,6 @@
       "kind": "publication_review_envelope_missing",
       "path": "publication/research_thcb.html",
       "detail": "metadata/publication/research-thcb/ is missing"
-    },
-    {
-      "rule": "PC-2",
-      "kind": "gt_run_not_named",
-      "path": "publication/research_thcjd-o-acetate.html",
-      "detail": "the Google Trends section names no collection run"
     },
     {
       "rule": "PC-7",

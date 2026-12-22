@@ -9,6 +9,10 @@
   tables (X excluded by owner decision)
 - ``youtube-monthly-aggregate``  monthly counts from the adopted HHBD YouTube
   search-result sample (no per-video fields)
+- ``youtube-multi-run-aggregate``  monthly counts for the declared 2026-11-15
+  candidate-form YouTube batch, keeping each run and query separate
+- ``youtube-batch-20261206-aggregate``  the same aggregate for the separate
+  2026-12-06 YouTube liquid batch (8 adopted runs)
 
 The Python API (:mod:`processing.reproduce`, :mod:`processing.classify`) is the
 primary interface; this CLI exposes it for operators and CI.
@@ -53,6 +57,24 @@ from processing.youtube_monthly_aggregate import (
     YouTubeAggregationError,
     build_youtube_monthly_aggregate,
     write_youtube_monthly_aggregate,
+)
+from processing.youtube_multi_run_aggregate import (
+    BATCH_20261206_DECLARATION_GLOB,
+    BATCH_20261206_OUTPUT_DIRECTORY,
+    CANDIDATE_FORM_DECLARATION_GLOB,
+    OUTPUT_DIRECTORY as YOUTUBE_CANDIDATE_FORM_OUTPUT_DIRECTORY,
+    MissingRawRuns,
+    YouTubeMultiRunAggregationError,
+    build_multi_run_aggregate,
+    load_declared_runs,
+    write_multi_run_aggregate,
+)
+from processing.google_trends_multi_run_aggregate import (
+    DEFAULT_WINDOW_ID as GT_AGGREGATE_WINDOW_ID,
+    DEFAULT_OUTPUT_DIRECTORY as GT_AGGREGATE_OUTPUT_DIRECTORY,
+    AggregationError as GoogleTrendsAggregationError,
+    build_aggregate as build_gt_aggregate,
+    write_aggregate as write_gt_aggregate,
 )
 from processing.reproduce import audit_processed_artifacts, reproduce_artifact
 from processing.rulespec import RuleSpecError, load_content_rules
@@ -414,6 +436,80 @@ def cmd_youtube_monthly_aggregate(args) -> int:
     return EXIT_OK
 
 
+def cmd_youtube_multi_run_aggregate(args) -> int:
+    try:
+        runs = load_declared_runs(
+            args.declarations_dir, glob_pattern=args.declaration_glob
+        )
+        result = build_multi_run_aggregate(args.study_dir, runs)
+        monthly_path, index_path = write_multi_run_aggregate(
+            result, args.output_dir
+        )
+    except MissingRawRuns as error:
+        _err(f"YouTube multi-run aggregation failed: {error}")
+        return EXIT_DATA
+    except YouTubeMultiRunAggregationError as error:
+        _err(f"YouTube multi-run aggregation failed: {error}")
+        return EXIT_DATA
+    except OSError as error:
+        _err(f"YouTube multi-run aggregation failed: {error}")
+        return EXIT_IO
+
+    summary = {
+        "study_dir": args.study_dir,
+        "output_dir": args.output_dir,
+        "monthly_path": str(monthly_path),
+        "run_index_path": str(index_path),
+        **result.diagnostics,
+    }
+    if args.format == "json":
+        print(dump_json(summary), end="")
+    else:
+        print(
+            f"YouTube multi-run aggregate written: {args.output_dir} "
+            f"runs={summary['run_count']} "
+            f"monthly_rows={summary['monthly_row_count']} "
+            f"raw_records={summary['raw_record_count']} "
+            f"distinct_video_occurrences={summary['distinct_video_occurrences']} "
+            f"duplicates_removed={summary['duplicates_removed']} "
+            f"partial_runs={summary['partial_run_count']} "
+            f"observed_zero_runs={summary['observed_zero_run_count']}"
+        )
+    return EXIT_OK
+
+
+def cmd_google_trends_aggregate(args) -> int:
+    try:
+        result, weekly_path, index_path = write_gt_aggregate(
+            args.study_dir, args.window_id, args.output_dir
+        )
+    except GoogleTrendsAggregationError as error:
+        _err(f"Google Trends aggregation failed: {error}")
+        return EXIT_DATA
+    except OSError as error:
+        _err(f"Google Trends aggregation failed: {error}")
+        return EXIT_IO
+
+    summary = {
+        "study_dir": args.study_dir,
+        "window_id": args.window_id,
+        "output_dir": args.output_dir,
+        "weekly_path": str(weekly_path),
+        "run_index_path": str(index_path),
+        "run_count": len(result.runs),
+        "weekly_row_count": result.weekly_count,
+    }
+    if args.format == "json":
+        print(dump_json(summary), end="")
+    else:
+        print(
+            f"Google Trends aggregate written: {args.output_dir} "
+            f"window={result.window_id} runs={summary['run_count']} "
+            f"weekly_rows={summary['weekly_row_count']}"
+        )
+    return EXIT_OK
+
+
 def cmd_gt_legacy_label_corrections(args) -> int:
     try:
         manifest = write_gt_legacy_label_corrections(
@@ -433,6 +529,23 @@ def cmd_gt_legacy_label_corrections(args) -> int:
             f"raw_files_modified={summary['raw_files_modified']}"
         )
     return EXIT_OK
+
+
+def _add_youtube_multi_run_arguments(
+    parser: argparse.ArgumentParser,
+    *,
+    declaration_glob: str,
+    output_dir: str,
+) -> None:
+    parser.add_argument(
+        "--study-dir", default="datasets/cannabinoid-raw-collection"
+    )
+    parser.add_argument(
+        "--declarations-dir", default="metadata/provenance/declarations"
+    )
+    parser.add_argument("--declaration-glob", default=declaration_glob)
+    parser.add_argument("--output-dir", default=output_dir)
+    parser.add_argument("--format", choices=("text", "json"), default="text")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -537,6 +650,51 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     youtube_monthly.set_defaults(func=cmd_youtube_monthly_aggregate)
+
+    youtube_multi = sub.add_parser(
+        "youtube-multi-run-aggregate",
+        help=(
+            "aggregate the 2026-11-15 candidate-form YouTube batch by UTC "
+            "month, keeping each run and query separate"
+        ),
+    )
+    _add_youtube_multi_run_arguments(
+        youtube_multi,
+        declaration_glob=CANDIDATE_FORM_DECLARATION_GLOB,
+        output_dir=YOUTUBE_CANDIDATE_FORM_OUTPUT_DIRECTORY,
+    )
+    youtube_multi.set_defaults(func=cmd_youtube_multi_run_aggregate)
+
+    youtube_batch = sub.add_parser(
+        "youtube-batch-20261206-aggregate",
+        help=(
+            "aggregate the 8 adopted 2026-12-06 YouTube liquid runs by UTC "
+            "month, keeping each run and query separate"
+        ),
+    )
+    _add_youtube_multi_run_arguments(
+        youtube_batch,
+        declaration_glob=BATCH_20261206_DECLARATION_GLOB,
+        output_dir=BATCH_20261206_OUTPUT_DIRECTORY,
+    )
+    youtube_batch.set_defaults(func=cmd_youtube_multi_run_aggregate)
+
+    gt_aggregate = sub.add_parser(
+        "google-trends-aggregate",
+        help=(
+            "aggregate the adopted single-series Google Trends runs of one "
+            "window, keeping each run separate"
+        ),
+    )
+    gt_aggregate.add_argument(
+        "--study-dir", default="datasets/cannabinoid-raw-collection"
+    )
+    gt_aggregate.add_argument("--window-id", default=GT_AGGREGATE_WINDOW_ID)
+    gt_aggregate.add_argument(
+        "--output-dir", default=GT_AGGREGATE_OUTPUT_DIRECTORY
+    )
+    gt_aggregate.add_argument("--format", choices=("text", "json"), default="text")
+    gt_aggregate.set_defaults(func=cmd_google_trends_aggregate)
 
     gt_corrections = sub.add_parser(
         "gt-legacy-label-corrections",

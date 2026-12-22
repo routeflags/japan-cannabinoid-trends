@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "record": "publication_decision",
+  "decision_id": "publication-review-research-delta8-thcb",
+  "artifact_id": "research-delta8-thcb",
+  "artifact_sha256": "34e34a4e1ad764d252647613cfd7a102165c5aa9a47da26bd6fb5974e74f0d4c",
+  "status": "approved",
+  "reviewed_at": "2026-12-05",
+  "reviewer": "owner (thread instruction: レビューOK, 2026-12-05)",
+  "criteria_version": "PC-7 / publication-contract-v1.0.0 (2026-10-15)",
+  "recorded_at": "2026-12-05",
+  "basis": "owner が 2026-12-05 のスレッドで 4 ページの内容レビューを承認した（レビューOK）。承認の対象は現行 sha256 の artifact（publication/research_delta8-thcb.html）。本ページが載せるのは収集状態のみ（5年 adopted（20261205T080742Z）・12ヶ月 adopted（20261205T075500Z, 53週）・YouTube 未収集・X 設計外）で、系列値・図・派生統計は持たない。",
+  "notes": "PC-7 は判断記録の存在と hash 固定を検査する。artifact が変われば承認は自動継承されない。版表記・公開日・DOI は owner が決める（本 decision はリリース判断を含まない）。"
+}

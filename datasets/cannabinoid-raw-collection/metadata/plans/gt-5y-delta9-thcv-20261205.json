@@ -1,0 +1,26 @@
+{
+  "plan_id": "gt-5y-delta9-thcv-20261205",
+  "study_id": "cannabinoid-raw-collection",
+  "source_id": "google-trends",
+  "collector_id": "google-trends-mcp",
+  "query_id": "delta9-thcv-general-ja",
+  "query": {
+    "text": "Δ9-THCV",
+    "geo": "JP",
+    "timeframe": "today 5-y",
+    "compound_id": "compound_delta9_thcv"
+  },
+  "required_capabilities": [
+    "geo_filter",
+    "relative_date_range"
+  ],
+  "window": {
+    "window_id": "2021-12-05_2026-11-29",
+    "start": "2021-12-05T00:00:00Z",
+    "end_exclusive": "2026-11-29T00:00:00Z",
+    "granularity": "week",
+    "week_start": "sunday",
+    "timezone": "Asia/Tokyo"
+  },
+  "purpose": "Owner-authorized current-window plan for the exact registered query string Δ9-THCV (delta9-thcv-general-ja), one of the 27 compound_general candidate forms registered on 2026-11-15 (ISS-20261115-TAX-045); its 5-year query is unattempted and the prior 2026-11-15 plan and window are preserved. This is a literal-string measurement; it does not resolve chemical identity, aliases or a result-level chemical identification. Window 2021-12-05_2026-11-29 is a Sunday weekly-grid approximation of `today 5-y`: the nominal resolve_relative_timeframe bounds at planning reference 2026-12-05T08:06:08Z are floored to Sunday 00:00Z (both bounds on the weekly grid); exact=false and the collector's request-time boundaries are unverified. No reference_time is stored in this plan. The reference time is the actual attempt time: revalidate this plan against live now with the G3 compiler immediately before each attempt and regenerate it if the window expires."
+}

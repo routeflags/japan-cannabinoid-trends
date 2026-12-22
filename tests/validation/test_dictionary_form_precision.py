@@ -37,7 +37,7 @@ FORM_HEADING = "#### 構造形式辞書"
 CROSSWALK_HEADING = "#### 検索語 → 構造形式の crosswalk"
 CANDIDATE_HEADING = "#### 未登録・未収集の候補形式"
 BATCH_HEADING = "#### 2026-11-15 登録バッチ"
-MAP_HEADING = "### 登録済みキーワードと収集状態"
+MAP_HEADING = "### 登録トピック × プラットフォーム収集状態（term-to-query map）"
 
 #: Crosswalk display labels that include a recorded alias but keep the canonical
 #: registered search term as their base string.

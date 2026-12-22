@@ -1,12 +1,12 @@
 # data/raw/google_trends
 
-この研究で追跡するGoogle Trends raw。**109 run directories**（1 directory = 1 run）。run-id形式は`<UTC>Z-google-trends-<slug>`（AGENTS.md "Run Identity"）。
+この研究で追跡するGoogle Trends raw。**128 run directories**（1 directory = 1 run）。run-id形式は`<UTC>Z-google-trends-<slug>`（AGENTS.md "Run Identity"）。
 
 このディレクトリだけが Git 追跡対象なのは `.gitignore` の例外による（`**/data/raw/*` は原則 untracked、`google_trends/` のみ追跡）。**YouTube raw はこの study の `data/raw/youtube/` に machine-local で置き、Git 非追跡・公開対象外**（このディレクトリには無い）。X raw はこの study の raw に保持していない。YouTube の集計物は [`data/processed/`](../../../data/processed) にある。
 
 ## 現在の構成
 
-- **catalog採用77 run**: `artifact-manifest.json`を持ち、[`metadata/data-catalog.json`](../../../metadata/data-catalog.json)に載る。登録63トピックのGoogle Trends被覆は5年29/63・12ヶ月30/63（追加15語は5年14/15・12ヶ月7/15）。候補形式27は12ヶ月9 adopted /18 `NO_DATA`、5年0 adopted（窓guard停止1回後に1 queryをHTTP 429で3回、26 queryは未試行）。12ヶ月のinherited baseline 21/63は既存値。2026-11-11登録の6検索topicは未収集。
+- **catalog採用96 run**: `artifact-manifest.json`を持ち、[`metadata/data-catalog.json`](../../../metadata/data-catalog.json)に載る。登録63トピックのGoogle Trends被覆は5年47/63・12ヶ月31/63（追加15語は5年14/15・12ヶ月7/15）。候補形式27は12ヶ月9 adopted /18 `NO_DATA`、5年14 adopted（系列なし13: HTTP 429 2 query、`NO_DATA` 11 query。27 queryすべて試行済）。12ヶ月のinherited baseline 21/63は既存値。2026-11-11登録6 queryは5年4 adopted（`delta8-thca-general-ja`・`delta9-thcb-general-ja`は`NO_DATA`）、12ヶ月は1 adopted（`delta8-thcb-general-ja`）・5 query 系列なし（`NO_DATA` 3、HTTP 429 の後 `NO_DATA` 2、いずれもquarantine）。
 - **manifestを持たない32 run**: catalog外（2026-10-01 / 10-02 / 10-05 / 10-08 / 10-12のrun）。rawは不変の証跡として残す。
 - **追加15語の21 adopted run**: 12ヶ月7 + 5年14。窓は12ヶ月`2025-11-09_2026-11-15`（観測2025-11-09〜2026-11-08）、5年`2021-11-07_2026-11-15`（観測2021-11-07〜2026-11-08）で、いずれも`today 12-m` / `today 5-y`をreference timeでnominalに解決した**近似窓**。
 - **候補形式の9 adopted 12ヶ月run**: 9 run全ての宣言窓は`2025-11-09_2026-11-15`、54週で最終観測日2026-11-15。前記の既存21/63 baselineは53週で最終観測日2026-11-08であり、週バケット範囲が異なる。これらの系列を同一窓の比較可能データとして扱わず、boundary verificationの完了まではcoverageとseries shapeを区別する。各系列は自分のピーク=100に正規化され、化合物間で比較できない。

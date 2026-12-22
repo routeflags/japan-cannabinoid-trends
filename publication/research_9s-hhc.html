@@ -13,7 +13,7 @@
 
 <h3>研究質問</h3>
 <p>「日本において、登録検索語 <code>9(S)-HHC</code> に一致する検索需要と、リキッド検索語 <code>9(S)-HHC リキッド</code> の検索結果サンプルは、どのように収集され、どのような状態にあるか？」</p>
-<p><strong>最終更新:</strong> 2026-11-15。</p>
+<p><strong>最終更新:</strong> 2026-12-05。</p>
 <p><strong>study:</strong> <code>cannabinoid-raw-collection</code>（<code>datasets/cannabinoid-raw-collection/</code>）。</p>
 <p><strong>登録と同一性:</strong> 本ページの <code>9(S)-HHC</code> は、2026-11-15 に候補表から検索トピックとして登録された検索文字列である（<code>ISS-20261115-TAX-045</code>）。taxonomy の管理カテゴリ <code>compound_identity_unverified</code> に置かれ、化学的同一性は未確認である。本ページは名称・構造・化学クラス・天然存在・経路／由来・別名・規制状態を主張せず、測っているのは登録文字列に一致する検索需要と検索結果サンプルである（<code>datasets/cannabinoid-raw-collection/methodology.md</code> §1.3）。本語の形式辞書の行は先行レビューが記録した registry record を持ち（その記録は <code>docs/provenance/compound-taxonomy.md</code> にある）、本登録では概念に識別子を付けず、外部 registry への再検証も行っていない（<code>ISS-20261115-TAX-045</code>）。WHO の記載は製品組成についてのレビューで、特定製品の同定でも本研究の分析でもない。</p>
 <p><strong>本ページの範囲:</strong> Google Trends の単独系列（12ヶ月・5年）の収集状態と、YouTube の liquid-only primary 1 query の収集状態だけを扱う。系列値・返却件数は載せない。X は収集していない（<code>X 設計外</code>。0 件の観測ではない）。共通スケール（<code>compare_terms</code>）の要求は未収集である。規制・COA は扱わない。</p>
@@ -24,7 +24,7 @@
   <li><strong>動画データ:</strong> YouTube Search via Apify（検索語「9(S)-HHC リキッド」、<code>product_liquid</code>）</li>
   <li><strong>X:</strong> この登録語では収集していない（<code>X 設計外</code>。0 件の観測ではない）</li>
   <li><strong>規制資料:</strong> 本ページでは扱わない（登録語の同一性が未確認のため、規制状態を推定しない）</li>
-  <li><strong>収集手段と collector:</strong> Google Trends は google-trends-mcp 0.1.1（<code>collect --live</code>、2026-11-15 収集）。YouTube は Apify の <code>streamers/youtube-scraper</code> build 0.0.333（2026-11-15 実行）。</li>
+  <li><strong>収集手段と collector:</strong> Google Trends は google-trends-mcp 0.1.1（<code>collect --live</code>、2026-11-15・2026-12-05 収集）。YouTube は Apify の <code>streamers/youtube-scraper</code> build 0.0.333（2026-11-15 実行）。</li>
   <li><strong>geo とクエリ言語の限界:</strong> <code>metadata/queries/query-registry.json</code> の <code>language: ja</code> は登録メタデータであり、API の言語フィルタではない。要求・run の記録が支えるフィルタだけを主張する。Google Trends は <code>geo=JP</code> を要求に含む（plan の <code>query.geo</code>。採用 run がある場合は run の <code>submitted_parameters.geo</code> も <code>JP</code>）。YouTube の actor input には geo パラメータも言語パラメータも無く、日本語の製品語「リキッド」による近似的な日本市場限定であり、geo 保証でも言語フィルタでもない（<code>methodology.md</code> §1.4）。</li>
   <li><strong>合算しない:</strong> Google Trends の相対指数と YouTube の検索結果サンプルは異なる現象であり、合算・換算しない。</li>
   <li><strong>値の区分:</strong> 本ページは観測値・派生値を載せず、ソース別の収集状態だけを記録する。</li>
@@ -35,20 +35,20 @@
   <h2 id="data-search">独自データ: 9(S)-HHC の Google Trends 検索需要 <span>一次データ（状態の記録）</span></h2>
   <p>データソース: Google Trends / 地域: 日本 (JP) / 要求: <code>today 12-m</code>・<code>today 5-y</code>（週次、単独系列） / 状態の出所: 表ごとに記載</p>
 
-  <h3>5年データサマリー（未試行）</h3>
+  <h3>5年データサマリー（採用）</h3>
   <table>
     <thead>
       <tr><th>項目</th><th>内容</th></tr>
     </thead>
     <tbody>
       <tr><td>系列の種類</td><td>単独系列（1 語のみを要求する系列。系列が返った場合、その語のピークが 100）</td></tr>
-      <tr><td>要求条件</td><td>geo JP / <code>today 5-y</code> / 宣言窓 <code>2021-11-14_2026-11-15</code>（<code>metadata/windows/2021-11-14_2026-11-15.json</code>）</td></tr>
-      <tr><td>状態</td><td><strong>未試行</strong>（plan はあるが dispatch していない）</td></tr>
-      <tr><td>採用 run</td><td>なし（系列値は無い）</td></tr>
+      <tr><td>要求条件</td><td>geo JP / <code>today 5-y</code> / 宣言窓 <code>2021-12-05_2026-11-29</code>（<code>metadata/windows/2021-12-05_2026-11-29.json</code>）</td></tr>
+      <tr><td>状態</td><td><strong>採用（adopted run あり）</strong></td></tr>
+      <tr><td>採用 run</td><td><code>20261205T080803Z-google-trends-cannabinoid-raw-collection</code></td></tr>
     </tbody>
   </table>
-  <p><strong>出所:</strong> plan <code>datasets/cannabinoid-raw-collection/metadata/plans/gt-5y-9s-hhc-20261115.json</code>（<code>query_id</code> <code>9s-hhc-general-ja</code> / JP / <code>today 5-y</code>）。採用 run は無く、試行も無い。状態は <code>ISS-20261115-COL-034</code> と <code>datasets/cannabinoid-raw-collection/README.md</code> の被覆表に記録する。</p>
-  <p><strong>補足:</strong> 未試行は収集失敗でも 0 観測でもない。この登録語の 5年系列は無い。宣言窓は <code>today 5-y</code> を reference time で nominal に解決した近似で、収集時刻で解決される実際の境界は未検証である（<code>methodology.md</code> §1.2）。</p>
+  <p><strong>出所:</strong> run <code>20261205T080803Z-google-trends-cannabinoid-raw-collection</code>（<code>query_id</code> <code>9s-hhc-general-ja</code> / JP / <code>today 5-y</code> / 宣言窓 <code>2021-12-05_2026-11-29</code> / 2026-12-05T08:08:03Z 収集、261 週）。計画は <code>datasets/cannabinoid-raw-collection/metadata/plans/gt-5y-9s-hhc-20261205.json</code>。系列値の正本は run の payload と series artifact である。状態は <code>ISS-20261115-COL-034</code> と <code>datasets/cannabinoid-raw-collection/README.md</code> の被覆表に記録する。</p>
+  <p><strong>補足:</strong> 本ページはこの run の系列値（平均・ピーク・非ゼロ点など）を載せない。値の利用は公開審査の対象である。宣言窓は <code>today 5-y</code> を reference time で nominal に解決した近似で、収集時刻で解決される実際の境界は未検証である（<code>methodology.md</code> §1.2）。週バケット（2021-12-05 〜 2026-11-29、261 週）は別窓の系列と一致しないため、同じ窓の比較可能な系列として扱わない。</p>
 
   <h3>12ヶ月データサマリー（採用）</h3>
   <table>
@@ -122,7 +122,7 @@
 <div>
   <h2 id="publication-status">公開状態</h2>
   <p><strong>公開状態: 公開審査待ち（<code>requires_review</code>）。</strong>本ページは 2026-11-15 に作成したドラフトである。公開契約の review envelope（<code>metadata/publication/research-9s-hhc/</code>）はまだ無く、公開判断・hash の固定は行っていない。</p>
-  <p>図は差し込んでいない。5年の推移図は採用された 5年系列を必要とするが、この登録語の 5年は採用 run を持たない（未試行）。共通スケールの図は <code>compare_terms</code> の run を必要とするが、この登録語には無い。YouTube の集計図は採用 raw の公開審査を必要とする。したがって図の生成・差し込みは行っていない。</p>
+  <p>図は差し込んでいない。5年の推移図は採用された 5年系列を必要とするが、この登録語の 5年は 2026-12-05 に採用 run を持つ。共通スケールの図は <code>compare_terms</code> の run を必要とするが、この登録語には無い。YouTube の集計図は採用 raw の公開審査を必要とする。したがって図の生成・差し込みは行っていない。</p>
   <p>公開する場合は、C1〜C45 の内容レビュー、review envelope の作成、5年系列・共通スケールを追加収集するか、状態のみで公開するかの判断、hash の固定、公開契約監査の再実行が必要である。</p>
 </div>
 

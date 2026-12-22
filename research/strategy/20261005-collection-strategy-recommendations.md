@@ -454,7 +454,7 @@ sources_reviewed:
   - datasets/cannabinoid-raw-collection/data/processed/early-warning-index-v1.csv
   - datasets/cannabinoid-raw-collection/data/processed/collection-summary.md
   - docs/plans/2026-09-18_x-data-improvement-plan.md
-  - docs/issues/active/50-taxonomy-standards/20261002_p1_unvalidated-classification.md
+  - https://github.com/routeflags/japan-cannabinoid-trends/issues/36
   - docs/issues/closed/resolved/20261002_p1_tiktok-primary-label.md
   - research/citation/opportunities.md
 

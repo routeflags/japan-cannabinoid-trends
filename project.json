@@ -4,7 +4,7 @@
   "project": {
     "id": "japan-cannabinoid-trends",
     "name": "Japan Cannabinoid Trends",
-    "description": "A reproducible longitudinal research project for collecting, validating, processing, analyzing, and publishing data about cannabinoid-related trends in Japan.",
+    "description": "A reproducible longitudinal research project aiming to build and publicly release trend evidence across all cannabinoid topics in the current research dictionaries and declared sources relevant to Japan. The operational topic set is registry-bounded, not an exhaustive chemical universe; source coverage and limitations are reported separately.",
     "status": "active",
     "type": "longitudinal-research",
     "visibility": "private"
@@ -19,7 +19,7 @@
     "population": "Publicly observable cannabinoid-related search, social, web, analytics, and market signals relevant to Japan"
   },
   "objectives": {
-    "primary": "Build a reproducible longitudinal dataset for observing cannabinoid-related trends in Japan.",
+    "primary": "Build and publish reproducible longitudinal evidence of domestic trends across all cannabinoid topics in the current research dictionaries, using the sources declared by each study and preserving source-specific scope and uncertainty.",
     "secondary": [
       "Measure changes in cannabinoid-related interest over time",
       "Compare signals across multiple platforms and data sources",

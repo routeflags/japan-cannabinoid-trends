@@ -30,6 +30,10 @@ from validation.schemas.collection_run import (
     COLLECTION_RUN_SCHEMA,
 )
 from validation.schemas.coverage import COVERAGE_MANIFEST_SCHEMA
+from validation.schemas.topic_coverage import (
+    TOPIC_PLATFORM_COVERAGE_CELL_SCHEMA,
+    TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA,
+)
 from validation.schemas.provenance import EVIDENCE_REGISTRY_SCHEMA, TRANSFORMATION_SCHEMA
 from validation.schemas.query import (
     QUERY_REGISTRY_SCHEMA,
@@ -50,6 +54,20 @@ from validation.schemas.study import (
     RESEARCH_VIEW_SCHEMA,
     STUDY_REGISTRY_SCHEMA,
 )
+from validation.schemas.task_management import (
+    TASK_ARTIFACT_SCHEMA,
+    TASK_CLAIM_SCHEMA,
+    TASK_DELIVERABLE_SCHEMA,
+    TASK_DOCUMENT_REF_SCHEMA,
+    TASK_EVALUATION_SCHEMA,
+    TASK_EVENT_SCHEMA,
+    TASK_INVENTORY_RECORD_SCHEMA,
+    TASK_LINK_SCHEMA,
+    TASK_RECORD_SCHEMA,
+    TASK_REQUIRED_REF_SCHEMA,
+    TASK_STORAGE_TARGET_SCHEMA,
+    TASK_VALIDATION_SCHEMA,
+)
 from validation.schemas.temporal import TEMPORAL_WINDOW_SCHEMA
 
 SCHEMA_REGISTRY: dict[str, dict] = {
@@ -67,6 +85,9 @@ SCHEMA_REGISTRY: dict[str, dict] = {
     # G3 temporal window (P3-5) and coverage manifest (ISS-20261015-COV-004).
     "temporal-window-v1": TEMPORAL_WINDOW_SCHEMA,
     "coverage-manifest-v1": COVERAGE_MANIFEST_SCHEMA,
+    # Study-level topic × source coverage snapshot (distinct from a run manifest).
+    "topic-platform-coverage-v1": TOPIC_PLATFORM_COVERAGE_CELL_SCHEMA,
+    "topic-platform-coverage-matrix-v1": TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA,
     # G4 artifact manifest (P3-6) and artifact registry (G4 vertical slice).
     "artifact-manifest-v1": ARTIFACT_MANIFEST_SCHEMA,
     "artifact-registry-v1": ARTIFACT_REGISTRY_SCHEMA,
@@ -84,6 +105,20 @@ SCHEMA_REGISTRY: dict[str, dict] = {
     "release-manifest-v1": RELEASE_MANIFEST_SCHEMA,
     # Collection plan (P6-1 initial contract).
     "collection-plan-v1": COLLECTION_PLAN_SCHEMA,
+    # Local task-management workflow index records (TM).  Structural shapes
+    # only; domain transition/gate semantics live in task_management.domain.
+    "task-record-v1": TASK_RECORD_SCHEMA,
+    "task-document-ref-v1": TASK_DOCUMENT_REF_SCHEMA,
+    "task-required-ref-v1": TASK_REQUIRED_REF_SCHEMA,
+    "task-event-v1": TASK_EVENT_SCHEMA,
+    "task-link-v1": TASK_LINK_SCHEMA,
+    "task-claim-v1": TASK_CLAIM_SCHEMA,
+    "task-artifact-v1": TASK_ARTIFACT_SCHEMA,
+    "task-evaluation-v1": TASK_EVALUATION_SCHEMA,
+    "task-storage-target-v1": TASK_STORAGE_TARGET_SCHEMA,
+    "task-inventory-record-v1": TASK_INVENTORY_RECORD_SCHEMA,
+    "task-validation-v1": TASK_VALIDATION_SCHEMA,
+    "task-deliverable-v1": TASK_DELIVERABLE_SCHEMA,
 }
 
 #: Contract version of each registered schema.  A document's

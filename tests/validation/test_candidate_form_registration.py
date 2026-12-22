@@ -100,11 +100,23 @@ YOUTUBE_ADOPTED = {
     "delta8-thcp", "delta9-thcp", "delta8-thcjd", "delta9-thcjd",
     "delta8-thcp-o-acetate", "delta9-thcp-o-acetate",
     "delta8-thcb-o-acetate", "delta9-thcb-o-acetate", "delta8-thc",
-    "delta6a-10a-thc", "delta10-thc", "delta9-11-thc", "delta9-thcv",
-    "delta8-thcv", "thcjd-o-acetate", "delta8-thch", "delta9-thch",
-    "9r-hhc", "9s-hhc",
+    "delta6a-7-thc", "delta6a-10a-thc", "delta10-thc", "delta9-11-thc",
+    "delta9-thcv", "delta8-thcv", "thcjd-o-acetate", "delta8-thch",
+    "delta9-thch", "9r-hhc", "9s-hhc",
 }
-GT_5Y_HTTP_429 = {"6ar-9r-10as-hhc"}
+GT_5Y_ADOPTED = {
+    "6as-9s-10ar-hhc", "6as-9s-10as-hhc", "9r-hhc", "9s-hhc",
+    "delta10-thc", "delta6a-10a-thc", "delta7-thc", "delta8-thc",
+    "delta8-thcb-o-acetate", "delta8-thcp-o-acetate", "delta8-thcv",
+    "delta9-11-thc", "delta9-thcjd", "thcjd-o-acetate",
+}
+GT_5Y_HTTP_429 = {"6ar-9r-10as-hhc", "delta9-thcp"}
+GT_5Y_NO_DATA = {
+    "6ar-9s-10as-hhc", "6as-9r-10ar-hhc", "6as-9r-10as-hhc",
+    "delta6a-7-thc", "delta8-thch", "delta8-thcjd", "delta8-thcp",
+    "delta9-thcb-o-acetate", "delta9-thch", "delta9-thcp-o-acetate",
+    "delta9-thcv",
+}
 
 #: The 75 general+liquid canonical queries the study had before this batch.
 PRE_EXISTING_GENERAL_LIQUID = 75
@@ -352,7 +364,7 @@ def test_candidate_catalog_entries_reference_registered_adopted_queries() -> Non
 
     walk(catalog)
     expected = {
-        *(f"{slug}-general-ja" for slug in GT_12M_ADOPTED),
+        *(f"{slug}-general-ja" for slug in GT_12M_ADOPTED | GT_5Y_ADOPTED),
         *(f"{slug}-liquid-ja" for slug in YOUTUBE_ADOPTED),
     }
     assert new_ids <= registered
@@ -436,11 +448,15 @@ def test_the_project_mirror_carries_every_term_without_a_coverage_status() -> No
 def test_readme_lists_current_source_specific_candidate_coverage() -> None:
     map_rows = {
         cells[0]: cells
-        for cells in _rows(_section(_readme(), "### 登録済みキーワードと収集状態"))
+        for cells in _rows(_section(_readme(), "### 登録トピック × プラットフォーム収集状態（term-to-query map）"))
     }
     assert len(map_rows) == 63
     observed_gt_12m: set[str] = set()
     observed_gt_12m_no_data: set[str] = set()
+    observed_gt_5y: set[str] = set()
+    observed_gt_5y_no_data: set[str] = set()
+    observed_gt_5y_http_429: set[str] = set()
+    observed_gt_5y_unattempted: set[str] = set()
     observed_yt: set[str] = set()
     observed_yt_no_videos: set[str] = set()
     for term, notation, slug in BATCH:
@@ -451,14 +467,31 @@ def test_readme_lists_current_source_specific_candidate_coverage() -> None:
             observed_gt_12m.add(slug)
         if "GT 12m NO_DATA" in status:
             observed_gt_12m_no_data.add(slug)
+        gt_5y = status.split("・5y ", 1)[1].split("／", 1)[0]
+        if gt_5y == "✅":
+            observed_gt_5y.add(slug)
+        elif gt_5y == "NO_DATA":
+            observed_gt_5y_no_data.add(slug)
+        elif gt_5y.startswith("HTTP 429 ×"):
+            observed_gt_5y_http_429.add(slug)
+        elif gt_5y == "未試行":
+            observed_gt_5y_unattempted.add(slug)
+        else:
+            raise AssertionError(f"{term}: unexpected 5y state {gt_5y!r}")
         if "YouTube ✅" in status:
             observed_yt.add(slug)
         if "YouTube NO_VIDEOS" in status:
             observed_yt_no_videos.add(slug)
+    batch_slugs = {slug for _, _, slug in BATCH}
     assert observed_gt_12m == GT_12M_ADOPTED
-    assert observed_gt_12m_no_data == {slug for _, _, slug in BATCH} - GT_12M_ADOPTED
+    assert observed_gt_12m_no_data == batch_slugs - GT_12M_ADOPTED
+    assert observed_gt_5y == GT_5Y_ADOPTED
+    assert observed_gt_5y_no_data == GT_5Y_NO_DATA
+    assert observed_gt_5y_http_429 == GT_5Y_HTTP_429
+    assert observed_gt_5y_unattempted == set()
+    assert GT_5Y_ADOPTED | GT_5Y_NO_DATA | GT_5Y_HTTP_429 == batch_slugs
     assert observed_yt == YOUTUBE_ADOPTED
-    assert observed_yt_no_videos == {slug for _, _, slug in BATCH} - YOUTUBE_ADOPTED
+    assert observed_yt_no_videos == batch_slugs - YOUTUBE_ADOPTED
 
 
 def test_readme_keeps_the_batch_out_of_the_identity_tables() -> None:
@@ -517,12 +550,6 @@ def test_batch_breakdown_names_thcv_in_every_current_record() -> None:
             1,
         ),
         (
-            ISSUE,
-            "THCB-O-acetate / THCH / THCV の個別異性体と "
-            "`THCJD-O-acetate`（異性体未指定）の 13 形式",
-            1,
-        ),
-        (
             IPTC,
             "THCB-O-acetate・THCH・THCV の個別異性体と THCJD-O-acetate の 13 形式",
             1,
@@ -548,8 +575,13 @@ def test_batch_breakdown_names_thcv_in_every_current_record() -> None:
         text = path.read_text(encoding="utf-8")
         assert text.count(snippet) == expected, (path, text.count(snippet))
 
-    for path in (README, DATA_DICTIONARY, ISSUE):
+    for path in (README, DATA_DICTIONARY):
         assert "6 + 13 + 8 = 27" in path.read_text(encoding="utf-8"), path
+
+    issue_pointer = ISSUE.read_text(encoding="utf-8")
+    assert "**ID:** ISS-20261115-TAX-045" in issue_pointer
+    assert "**GitHub:** [#46]" in issue_pointer
+    assert "duplicated issue details are intentionally not repeated here" in issue_pointer
 
     for path in (IPTC, IPTC_EXPORT):
         text = path.read_text(encoding="utf-8")
@@ -574,7 +606,7 @@ def _methodology_topic_rows() -> list[list[str]]:
 def test_methodology_current_table_has_all_63_topics_and_64_queries() -> None:
     methodology = METHODOLOGY.read_text(encoding="utf-8")
     assert "現在の登録集合は **63 トピック**" in methodology
-    assert "| **登録 63 語** | **29/63** | **30/63** |" in methodology
+    assert "| **登録 63 語** | **47/63 adopted** | **23/63 adopted + 8 raw-only legacy（要照合）** |" in methodology
 
     rows = _methodology_topic_rows()
     assert len(rows) == 63
@@ -588,18 +620,28 @@ def test_methodology_current_table_has_all_63_topics_and_64_queries() -> None:
         assert cells[4] == f"`{term}`", cells
         assert cells[5] == f"`{term} リキッド`", cells
         assert cells[6] == ("✅" if slug in GT_12M_ADOPTED else "データなし"), cells
-        assert cells[7] == ("失敗（429）×3" if slug in GT_5Y_HTTP_429 else "未試行"), cells
+        if slug in GT_5Y_HTTP_429:
+            assert cells[7].startswith("失敗（429）"), cells
+        else:
+            assert cells[7] == (
+                "✅"
+                if slug in GT_5Y_ADOPTED
+                else "データなし"
+                if slug in GT_5Y_NO_DATA
+                else "未試行"
+            ), cells
         assert cells[8] == "設計外", cells
 
 
 def test_readme_current_counts_are_63_topics_and_64_primary_queries() -> None:
     readme = README.read_text(encoding="utf-8")
-    assert "残る 56 トピック" in readme
+    assert "残る56は未実施" in readme
     assert "残る 29 トピック" not in readme
     assert "登録集合は 36 トピック" not in readme
     assert "required primary 64 本" in readme
     assert "required primary query 37 本" not in readme
-    assert "未被覆15 query" in readme
+    assert "未被覆7 query" in readme
+    assert "batch開始時点は50 run" in readme and "未被覆15" in readme
 
     inventory = QUERY_INVENTORY.read_text(encoding="utf-8")
     assert "登録 63 トピック" in inventory
@@ -660,7 +702,7 @@ def test_slug_normalization_prose_matches_the_stable_query_ids() -> None:
         "`Δ6a(7)-THC` → `delta6a-7-thc`",
         "`Δ9(11)-THC` → `delta9-11-thc`",
     )
-    for path in (ISSUE, PROVENANCE):
+    for path in (PROVENANCE,):
         text = path.read_text(encoding="utf-8")
         assert "括弧を除き" not in text, path
         for example in examples:
@@ -669,8 +711,10 @@ def test_slug_normalization_prose_matches_the_stable_query_ids() -> None:
 
 def test_the_12_month_baseline_is_separated_from_candidate_series() -> None:
     readme = README.read_text(encoding="utf-8")
-    assert "inherited baseline21/63 + 候補形式9/27" in readme
+    assert "23/63 topicはcatalog-adopted" in readme
+    assert "inherited baseline 21は履歴上の系列記録数" in readme
     assert "今回の候補形式9 runはraw / declarationから確認した" in readme
     methodology = METHODOLOGY.read_text(encoding="utf-8")
-    assert "12ヶ月30/63のうち inherited baseline 21/63" in methodology
+    assert "12ヶ月の inherited baseline 21 は既存の被覆記録" in methodology
+    assert "12ヶ月は23/63 topicがcatalog-adopted" in methodology
     assert "候補形式9/27" in methodology

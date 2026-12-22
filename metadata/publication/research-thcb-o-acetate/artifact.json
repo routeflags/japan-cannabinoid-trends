@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "record": "publication_artifact_descriptor",
+  "artifact_id": "research-thcb-o-acetate",
+  "path": "publication/research_thcb-o-acetate.html",
+  "layer": "publication",
+  "source_kind": "html",
+  "storage_policy_id": "publication-html-candidate",
+  "sha256": "0d6d110f1baebaa621843c383bec9040f57b46f41b5160ef8a9bb761cc97ab01",
+  "byte_length": 13085,
+  "recorded_at": "2026-12-05",
+  "notes": "2026-12-05 に新規作成した未公開 publication HTML。Google Trends の 5年採用 run と 12ヶ月の状態のみを載せ、系列値・図は持たない。承認後に対象 HTML の hash を固定した。"
+}

@@ -43,13 +43,12 @@ def test_published_run_is_exported_without_the_description(tmp_path):
     study = tmp_path / "study"
     _run(
         study,
-        "20261002T064739Z-youtube-cbd",
+        "20261008T145348Z-youtube-cbn",
         {
             "records.json": _api_items(
-                [("vid1", "CBD explained", "Chan A", "Business: someone@example.com")]
+                [("vid1", "CBN explained", "Chan A", "Business: someone@example.com")]
             )
         },
-        metadata={"search_term": "CBD", "collection_timestamp": "2026-10-02T06:47:40Z"},
     )
 
     result = build_video_export(study)
@@ -60,7 +59,7 @@ def test_published_run_is_exported_without_the_description(tmp_path):
     # The description is the field that carries third-party contact addresses,
     # so it must never reach the export.
     assert "someone@example.com" not in json.dumps(result["videos"])
-    assert [run["run_id"] for run in result["runs"]] == ["20261002T064739Z-youtube-cbd"]
+    assert [run["run_id"] for run in result["runs"]] == ["20261008T145348Z-youtube-cbn"]
     assert result["withheld"] == []
 
 
@@ -90,11 +89,34 @@ def test_unreviewed_and_withdrawn_runs_are_withheld_with_a_reason(tmp_path):
     )
 
 
+def test_oct02_api_connectivity_runs_are_withheld(tmp_path):
+    study = tmp_path / "study"
+    test_runs = [
+        "20261002T064739Z-youtube-cbd",
+        "20261002T064821Z-youtube-thc",
+        "20261002T064828Z-youtube-cbg",
+        "20261002T064850Z-youtube-hhc",
+        "20261002T064857Z-youtube-thcv",
+        "20261002T064905Z-youtube-cbd-オイル",
+        "20261002T064911Z-youtube-thc-オイル",
+    ]
+    for run_id in test_runs:
+        _run(study, run_id, {"records.json": _api_items([(run_id, "test", "Chan", "")])})
+
+    result = build_video_export(study)
+
+    assert result["videos"] == []
+    assert result["runs"] == []
+    withheld = {row["run_id"]: row["status"] for row in result["withheld"]}
+    assert set(withheld) == set(test_runs)
+    assert all("API connectivity test" in status for status in withheld.values())
+
+
 def test_duplicate_video_ids_within_a_run_collapse_to_one_row(tmp_path):
     study = tmp_path / "study"
     _run(
         study,
-        "20261002T064739Z-youtube-cbd",
+        "20261008T122605Z-youtube-thch",
         {
             "records_page1.json": {"items": _api_items([("vid1", "a", "Ch", "")])},
             "records_page2.json": {"items": _api_items([("vid1", "a", "Ch", "")])},
@@ -106,33 +128,19 @@ def test_duplicate_video_ids_within_a_run_collapse_to_one_row(tmp_path):
     assert len(result["videos"]) == 1
 
 
-def test_oct08_hhc_repeat_keeps_cross_run_duplicates(tmp_path):
-    # ISS-20261024-YT-013: HHC was observed twice (2026-10-02 and 2026-10-08).
-    # The same videoId in both runs stays two rows (one per run); a duplicate
-    # inside one run still collapses to one row.
+def test_duplicate_video_ids_across_runs_are_preserved(tmp_path):
+    # The same videoId in two distinct 2026-10-08 runs stays as two rows,
+    # while duplicates within either run collapse to one row.
     study = tmp_path / "study"
     _run(
         study,
-        "20261002T064850Z-youtube-hhc",
-        {
-            "records.json": _api_items(
-                [("shared1", "a", "Ch", ""), ("old-only", "b", "Ch", "")]
-            )
-        },
-        metadata={"search_term": "HHC", "collection_timestamp": "2026-10-02T06:48:50Z"},
+        "20261008T122515Z-youtube-hhc",
+        {"records.json": _api_items([("shared1", "a", "Ch", ""), ("hhc-only", "b", "Ch", "")])},
     )
     _run(
         study,
-        "20261008T122515Z-youtube-hhc",
-        {
-            "records.json": _api_items(
-                [
-                    ("shared1", "a", "Ch", ""),
-                    ("shared1", "a", "Ch", ""),
-                    ("new-only", "c", "Ch", ""),
-                ]
-            )
-        },
+        "20261008T122605Z-youtube-thch",
+        {"records.json": _api_items([("shared1", "a", "Ch", ""), ("shared1", "a", "Ch", ""), ("thch-only", "c", "Ch", "")])},
     )
 
     result = build_video_export(study)
@@ -140,28 +148,24 @@ def test_oct08_hhc_repeat_keeps_cross_run_duplicates(tmp_path):
     by_run: dict[str, list[str]] = {}
     for row in result["videos"]:
         by_run.setdefault(row["run_id"], []).append(row["video_id"])
-    assert sorted(by_run["20261002T064850Z-youtube-hhc"]) == ["old-only", "shared1"]
-    assert sorted(by_run["20261008T122515Z-youtube-hhc"]) == ["new-only", "shared1"]
+    assert sorted(by_run["20261008T122515Z-youtube-hhc"]) == ["hhc-only", "shared1"]
+    assert sorted(by_run["20261008T122605Z-youtube-thch"]) == ["shared1", "thch-only"]
     assert sum(1 for row in result["videos"] if row["video_id"] == "shared1") == 2
     assert len(result["videos"]) == 4
 
 
-def test_repeat_export_keeps_row_order(tmp_path):
+def test_export_keeps_row_order_across_runs(tmp_path):
     # Same raw + same exporter => same rows in the same order
     # (videos.sort key is (run_id, video_id)).
     study = tmp_path / "study"
     _run(
         study,
-        "20261002T064850Z-youtube-hhc",
-        {
-            "records.json": _api_items(
-                [("vid-b", "b", "Ch", ""), ("vid-a", "a", "Ch", "")]
-            )
-        },
+        "20261008T122515Z-youtube-hhc",
+        {"records.json": _api_items([("vid-b", "b", "Ch", ""), ("vid-a", "a", "Ch", "")])},
     )
     _run(
         study,
-        "20261008T122515Z-youtube-hhc",
+        "20261008T122605Z-youtube-thch",
         {"records.json": _api_items([("vid-c", "c", "Ch", "")])},
     )
 
@@ -207,7 +211,7 @@ def test_write_export_emits_both_tables(tmp_path):
     study = tmp_path / "study"
     _run(
         study,
-        "20261002T064739Z-youtube-cbd",
+        "20261008T122515Z-youtube-hhc",
         {"records.json": _api_items([("vid1", "a", "Ch", "")])},
     )
     out = tmp_path / "out"

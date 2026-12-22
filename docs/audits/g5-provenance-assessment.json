@@ -7733,10 +7733,10 @@
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120210Z-youtube-cannabinoid-raw-collection-delta8-thcp-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120210Z-youtube-cannabinoid-raw-collection-delta8-thcp-liquid-ja/run_metadata.json",
-      "sha256": "ac7d40599332406ee35cde9146ce43ff8209e706600535becf9466a2a74fbe51",
-      "sha256_after": "ac7d40599332406ee35cde9146ce43ff8209e706600535becf9466a2a74fbe51",
+      "run_id": "20261205T075500Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T075500Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "2b2db0f5b85b8db34709e2e498bec4f669408a8092b056e1422557309e8d0a9f",
+      "sha256_after": "2b2db0f5b85b8db34709e2e498bec4f669408a8092b056e1422557309e8d0a9f",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -7788,19 +7788,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120210Z-youtube-cannabinoid-raw-collection-delta8-thcp-liquid-ja",
+        "run_id": "20261205T075500Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120210Z-youtube-cannabinoid-raw-collection-delta8-thcp-liquid-ja-payload-json"
+          "20261205T075500Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T075500Z-google-trends-cannabinoid-raw-collection-records-δ8-thcb-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120659Z-youtube-cannabinoid-raw-collection-delta8-thcjd-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120659Z-youtube-cannabinoid-raw-collection-delta8-thcjd-liquid-ja/run_metadata.json",
-      "sha256": "24a5de435b6a9ec72d6d914510ae05484f6bfbbbec50eb423bbf80696bce942e",
-      "sha256_after": "24a5de435b6a9ec72d6d914510ae05484f6bfbbbec50eb423bbf80696bce942e",
+      "run_id": "20261205T080742Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080742Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "e395f260c04fe85f1756c57fa98743892be30bd49ab6e1880b3c89eec03b248c",
+      "sha256_after": "e395f260c04fe85f1756c57fa98743892be30bd49ab6e1880b3c89eec03b248c",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -7852,19 +7853,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120659Z-youtube-cannabinoid-raw-collection-delta8-thcjd-liquid-ja",
+        "run_id": "20261205T080742Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120659Z-youtube-cannabinoid-raw-collection-delta8-thcjd-liquid-ja-payload-json"
+          "20261205T080742Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080742Z-google-trends-cannabinoid-raw-collection-records-δ8-thcb-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120659Z-youtube-cannabinoid-raw-collection-delta9-thcp-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120659Z-youtube-cannabinoid-raw-collection-delta9-thcp-liquid-ja/run_metadata.json",
-      "sha256": "63f4320078901f594433afaf64c3584f39ded599981a3883b26f1cd301a00b3b",
-      "sha256_after": "63f4320078901f594433afaf64c3584f39ded599981a3883b26f1cd301a00b3b",
+      "run_id": "20261205T080745Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080745Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "9620a600f47e65f221d9970683336372944d010d3b11af04133e13d7946554cc",
+      "sha256_after": "9620a600f47e65f221d9970683336372944d010d3b11af04133e13d7946554cc",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -7916,19 +7918,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120659Z-youtube-cannabinoid-raw-collection-delta9-thcp-liquid-ja",
+        "run_id": "20261205T080745Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120659Z-youtube-cannabinoid-raw-collection-delta9-thcp-liquid-ja-payload-json"
+          "20261205T080745Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080745Z-google-trends-cannabinoid-raw-collection-records-δ9-thca-a-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta8-thcp-o-acetate-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120952Z-youtube-cannabinoid-raw-collection-delta8-thcp-o-acetate-liquid-ja/run_metadata.json",
-      "sha256": "c2ceadb390e4954d9f5eed6bf2c7e3ddd635f9384fa493ebbd1d8947ad55b331",
-      "sha256_after": "c2ceadb390e4954d9f5eed6bf2c7e3ddd635f9384fa493ebbd1d8947ad55b331",
+      "run_id": "20261205T080749Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080749Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "4f64c8a40281a4352642ef4722e0b165cc68c0d58e9b87823f108d61c2903f2e",
+      "sha256_after": "4f64c8a40281a4352642ef4722e0b165cc68c0d58e9b87823f108d61c2903f2e",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -7980,19 +7983,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta8-thcp-o-acetate-liquid-ja",
+        "run_id": "20261205T080749Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120952Z-youtube-cannabinoid-raw-collection-delta8-thcp-o-acetate-liquid-ja-payload-json"
+          "20261205T080749Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080749Z-google-trends-cannabinoid-raw-collection-records-thca-b-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcjd-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcjd-liquid-ja/run_metadata.json",
-      "sha256": "db86017344959e33944e374c34ca0836202c95005fe74cda9652252198604348",
-      "sha256_after": "db86017344959e33944e374c34ca0836202c95005fe74cda9652252198604348",
+      "run_id": "20261205T080752Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080752Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "47f63cb542b13e5485528211a4b469496f5ef964822a0ac716fc26f112df7e5a",
+      "sha256_after": "47f63cb542b13e5485528211a4b469496f5ef964822a0ac716fc26f112df7e5a",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8044,19 +8048,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcjd-liquid-ja",
+        "run_id": "20261205T080752Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcjd-liquid-ja-payload-json"
+          "20261205T080752Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080752Z-google-trends-cannabinoid-raw-collection-records-thcb-o-acetate-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcp-o-acetate-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcp-o-acetate-liquid-ja/run_metadata.json",
-      "sha256": "fd8f73700d71c0801cd885ced323651e3d85c24339ea828343f01974f055afc2",
-      "sha256_after": "fd8f73700d71c0801cd885ced323651e3d85c24339ea828343f01974f055afc2",
+      "run_id": "20261205T080757Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080757Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "6f89372c1e464463682fba11e346815855287380cca5aeeae84349ebc149f618",
+      "sha256_after": "6f89372c1e464463682fba11e346815855287380cca5aeeae84349ebc149f618",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8108,19 +8113,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcp-o-acetate-liquid-ja",
+        "run_id": "20261205T080757Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T120952Z-youtube-cannabinoid-raw-collection-delta9-thcp-o-acetate-liquid-ja-payload-json"
+          "20261205T080757Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080757Z-google-trends-cannabinoid-raw-collection-records-6as-9s-10ar-hhc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121113Z-youtube-cannabinoid-raw-collection-delta8-thcb-o-acetate-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121113Z-youtube-cannabinoid-raw-collection-delta8-thcb-o-acetate-liquid-ja/run_metadata.json",
-      "sha256": "cd7dbd53e9b8b164e96ee60770c0faec53316b756c2588aeabc656226db4d800",
-      "sha256_after": "cd7dbd53e9b8b164e96ee60770c0faec53316b756c2588aeabc656226db4d800",
+      "run_id": "20261205T080759Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080759Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "da07b574f23f273b21a6fa045cd49d347ecdcf89b88aba422f2b0484a5b44c80",
+      "sha256_after": "da07b574f23f273b21a6fa045cd49d347ecdcf89b88aba422f2b0484a5b44c80",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8172,19 +8178,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121113Z-youtube-cannabinoid-raw-collection-delta8-thcb-o-acetate-liquid-ja",
+        "run_id": "20261205T080759Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121113Z-youtube-cannabinoid-raw-collection-delta8-thcb-o-acetate-liquid-ja-payload-json"
+          "20261205T080759Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080759Z-google-trends-cannabinoid-raw-collection-records-6as-9s-10as-hhc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121113Z-youtube-cannabinoid-raw-collection-delta9-thcb-o-acetate-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121113Z-youtube-cannabinoid-raw-collection-delta9-thcb-o-acetate-liquid-ja/run_metadata.json",
-      "sha256": "8ac65b2786d51fbaf5e842598389c2ff3fa82679a04531ddf7f996679f722ac8",
-      "sha256_after": "8ac65b2786d51fbaf5e842598389c2ff3fa82679a04531ddf7f996679f722ac8",
+      "run_id": "20261205T080801Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080801Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "672e76f83e53ccd45fd517cb4b47e53a9e862f79f1b9b7c5ef9384c13710a4e6",
+      "sha256_after": "672e76f83e53ccd45fd517cb4b47e53a9e862f79f1b9b7c5ef9384c13710a4e6",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8236,19 +8243,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121113Z-youtube-cannabinoid-raw-collection-delta9-thcb-o-acetate-liquid-ja",
+        "run_id": "20261205T080801Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121113Z-youtube-cannabinoid-raw-collection-delta9-thcb-o-acetate-liquid-ja-payload-json"
+          "20261205T080801Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080801Z-google-trends-cannabinoid-raw-collection-records-9-r-hhc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121228Z-youtube-cannabinoid-raw-collection-delta6a-10a-thc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121228Z-youtube-cannabinoid-raw-collection-delta6a-10a-thc-liquid-ja/run_metadata.json",
-      "sha256": "4635fe4dd7dcbb4d343eb9fa508064e01a4d98a6e22c8023fc156bdb558c2cf9",
-      "sha256_after": "4635fe4dd7dcbb4d343eb9fa508064e01a4d98a6e22c8023fc156bdb558c2cf9",
+      "run_id": "20261205T080803Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080803Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "df77eb6f92f767d171018c1651f2d56e72003449cf33cf3303e06435f9b22b66",
+      "sha256_after": "df77eb6f92f767d171018c1651f2d56e72003449cf33cf3303e06435f9b22b66",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8300,19 +8308,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121228Z-youtube-cannabinoid-raw-collection-delta6a-10a-thc-liquid-ja",
+        "run_id": "20261205T080803Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121228Z-youtube-cannabinoid-raw-collection-delta6a-10a-thc-liquid-ja-payload-json"
+          "20261205T080803Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080803Z-google-trends-cannabinoid-raw-collection-records-9-s-hhc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121228Z-youtube-cannabinoid-raw-collection-delta8-thc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121228Z-youtube-cannabinoid-raw-collection-delta8-thc-liquid-ja/run_metadata.json",
-      "sha256": "b7a9184352497b992219a21a6ac3f7d80fda0738320d97c354865c9a00ac3df9",
-      "sha256_after": "b7a9184352497b992219a21a6ac3f7d80fda0738320d97c354865c9a00ac3df9",
+      "run_id": "20261205T080805Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080805Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "898e1940d4d83654e690c2b57c1b6b5d8e86ded8707dd831ce9a74027e3f2184",
+      "sha256_after": "898e1940d4d83654e690c2b57c1b6b5d8e86ded8707dd831ce9a74027e3f2184",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8364,19 +8373,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121228Z-youtube-cannabinoid-raw-collection-delta8-thc-liquid-ja",
+        "run_id": "20261205T080805Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121228Z-youtube-cannabinoid-raw-collection-delta8-thc-liquid-ja-payload-json"
+          "20261205T080805Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080805Z-google-trends-cannabinoid-raw-collection-records-δ10-thc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121432Z-youtube-cannabinoid-raw-collection-delta10-thc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121432Z-youtube-cannabinoid-raw-collection-delta10-thc-liquid-ja/run_metadata.json",
-      "sha256": "07d62dd5b9da8d204500e880c28b49a76b79652eb3e3f6c36761aaee877768a0",
-      "sha256_after": "07d62dd5b9da8d204500e880c28b49a76b79652eb3e3f6c36761aaee877768a0",
+      "run_id": "20261205T080807Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080807Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "f6fe4a887d2c4c98bec57285902305f7d5af9130def5821640accbba2fcaac41",
+      "sha256_after": "f6fe4a887d2c4c98bec57285902305f7d5af9130def5821640accbba2fcaac41",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8428,19 +8438,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121432Z-youtube-cannabinoid-raw-collection-delta10-thc-liquid-ja",
+        "run_id": "20261205T080807Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121432Z-youtube-cannabinoid-raw-collection-delta10-thc-liquid-ja-payload-json"
+          "20261205T080807Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080807Z-google-trends-cannabinoid-raw-collection-records-δ6a-10a-thc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-11-thc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-11-thc-liquid-ja/run_metadata.json",
-      "sha256": "0a6ce5b46d26975a0df0bb29eb036c95a54a8ce83553cbb758654541fc86bb0d",
-      "sha256_after": "0a6ce5b46d26975a0df0bb29eb036c95a54a8ce83553cbb758654541fc86bb0d",
+      "run_id": "20261205T080811Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080811Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "ec53e2d97ef34bd629135775a3ad4fbe038277088daef9ec2ef517d9f05df9ff",
+      "sha256_after": "ec53e2d97ef34bd629135775a3ad4fbe038277088daef9ec2ef517d9f05df9ff",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8492,19 +8503,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-11-thc-liquid-ja",
+        "run_id": "20261205T080811Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-11-thc-liquid-ja-payload-json"
+          "20261205T080811Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080811Z-google-trends-cannabinoid-raw-collection-records-δ7-thc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-thcv-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-thcv-liquid-ja/run_metadata.json",
-      "sha256": "1997ff6df6066ea19e69161aa0d575920550790dcae47f9dc21c9adaeb7bfb34",
-      "sha256_after": "1997ff6df6066ea19e69161aa0d575920550790dcae47f9dc21c9adaeb7bfb34",
+      "run_id": "20261205T080812Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080812Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "23dc8482f9853b472825a3d99bcb3cffe5eb761851ca4075b2df3f4de3318feb",
+      "sha256_after": "23dc8482f9853b472825a3d99bcb3cffe5eb761851ca4075b2df3f4de3318feb",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8556,19 +8568,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-thcv-liquid-ja",
+        "run_id": "20261205T080812Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121714Z-youtube-cannabinoid-raw-collection-delta9-thcv-liquid-ja-payload-json"
+          "20261205T080812Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080812Z-google-trends-cannabinoid-raw-collection-records-δ8-thc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T121950Z-youtube-cannabinoid-raw-collection-delta8-thcv-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T121950Z-youtube-cannabinoid-raw-collection-delta8-thcv-liquid-ja/run_metadata.json",
-      "sha256": "ce23a2a786c7077ae61bc30e64849dd5060e0cbc75526c25239bf626c9a71c7c",
-      "sha256_after": "ce23a2a786c7077ae61bc30e64849dd5060e0cbc75526c25239bf626c9a71c7c",
+      "run_id": "20261205T080814Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080814Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "243d442917a00a19856f6417c343568d947bf3a709dc0afb520c79592aa24d6a",
+      "sha256_after": "243d442917a00a19856f6417c343568d947bf3a709dc0afb520c79592aa24d6a",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8620,19 +8633,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T121950Z-youtube-cannabinoid-raw-collection-delta8-thcv-liquid-ja",
+        "run_id": "20261205T080814Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T121950Z-youtube-cannabinoid-raw-collection-delta8-thcv-liquid-ja-payload-json"
+          "20261205T080814Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080814Z-google-trends-cannabinoid-raw-collection-records-δ8-thcb-o-acetate-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T122200Z-youtube-cannabinoid-raw-collection-thcjd-o-acetate-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T122200Z-youtube-cannabinoid-raw-collection-thcjd-o-acetate-liquid-ja/run_metadata.json",
-      "sha256": "dc49869088398c538e1769f02811c564f8766db59cacb4c5e295751584b7ced4",
-      "sha256_after": "dc49869088398c538e1769f02811c564f8766db59cacb4c5e295751584b7ced4",
+      "run_id": "20261205T080821Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080821Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "3b91290ac09b793b64b985e2ef51ad2bc8091bac2c3b238e18cc58fd141b4180",
+      "sha256_after": "3b91290ac09b793b64b985e2ef51ad2bc8091bac2c3b238e18cc58fd141b4180",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8684,19 +8698,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T122200Z-youtube-cannabinoid-raw-collection-thcjd-o-acetate-liquid-ja",
+        "run_id": "20261205T080821Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T122200Z-youtube-cannabinoid-raw-collection-thcjd-o-acetate-liquid-ja-payload-json"
+          "20261205T080821Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080821Z-google-trends-cannabinoid-raw-collection-records-δ8-thcp-o-acetate-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T122319Z-youtube-cannabinoid-raw-collection-delta8-thch-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T122319Z-youtube-cannabinoid-raw-collection-delta8-thch-liquid-ja/run_metadata.json",
-      "sha256": "35cebb5edaf30e8ea287cbc4672b997746aea96ab92faface3c66aaa53ff016b",
-      "sha256_after": "35cebb5edaf30e8ea287cbc4672b997746aea96ab92faface3c66aaa53ff016b",
+      "run_id": "20261205T080823Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080823Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "233d0dfdb3fb38b4fc84accbc4877fb05970ecb0d80df754ba7c73fd056aeff1",
+      "sha256_after": "233d0dfdb3fb38b4fc84accbc4877fb05970ecb0d80df754ba7c73fd056aeff1",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8748,19 +8763,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T122319Z-youtube-cannabinoid-raw-collection-delta8-thch-liquid-ja",
+        "run_id": "20261205T080823Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T122319Z-youtube-cannabinoid-raw-collection-delta8-thch-liquid-ja-payload-json"
+          "20261205T080823Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080823Z-google-trends-cannabinoid-raw-collection-records-δ8-thcv-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T122319Z-youtube-cannabinoid-raw-collection-delta9-thch-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T122319Z-youtube-cannabinoid-raw-collection-delta9-thch-liquid-ja/run_metadata.json",
-      "sha256": "171d930c876203e914161eee63c123caa4a502276d7465be4547b117d2e8a77f",
-      "sha256_after": "171d930c876203e914161eee63c123caa4a502276d7465be4547b117d2e8a77f",
+      "run_id": "20261205T080825Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080825Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "5d4b10a4525e22b3964b15cf6d5992bd49c7a5dfd5102b3d99772fa9a19e3ada",
+      "sha256_after": "5d4b10a4525e22b3964b15cf6d5992bd49c7a5dfd5102b3d99772fa9a19e3ada",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8812,19 +8828,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T122319Z-youtube-cannabinoid-raw-collection-delta9-thch-liquid-ja",
+        "run_id": "20261205T080825Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T122319Z-youtube-cannabinoid-raw-collection-delta9-thch-liquid-ja-payload-json"
+          "20261205T080825Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080825Z-google-trends-cannabinoid-raw-collection-records-δ9-11-thc-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T122435Z-youtube-cannabinoid-raw-collection-9r-hhc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T122435Z-youtube-cannabinoid-raw-collection-9r-hhc-liquid-ja/run_metadata.json",
-      "sha256": "018b3bb16dbb9eae8145195f3af884b45dca5ad005083c6ee9a3f1ffd1e78ddc",
-      "sha256_after": "018b3bb16dbb9eae8145195f3af884b45dca5ad005083c6ee9a3f1ffd1e78ddc",
+      "run_id": "20261205T080830Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080830Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "374e1ecb873c59d522b53f4faa02603482a298d7bda132cc95fb7d57aa8995f3",
+      "sha256_after": "374e1ecb873c59d522b53f4faa02603482a298d7bda132cc95fb7d57aa8995f3",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8876,19 +8893,20 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T122435Z-youtube-cannabinoid-raw-collection-9r-hhc-liquid-ja",
+        "run_id": "20261205T080830Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T122435Z-youtube-cannabinoid-raw-collection-9r-hhc-liquid-ja-payload-json"
+          "20261205T080830Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080830Z-google-trends-cannabinoid-raw-collection-records-δ9-thcjd-json"
         ],
         "transformations": []
       },
       "evidence_refs": []
     },
     {
-      "run_id": "20261115T122610Z-youtube-cannabinoid-raw-collection-9s-hhc-liquid-ja",
-      "path": "datasets/cannabinoid-raw-collection/data/raw/youtube/20261115T122610Z-youtube-cannabinoid-raw-collection-9s-hhc-liquid-ja/run_metadata.json",
-      "sha256": "827ab5a915944fbe5b68948dd4c83422b60c7c274041f73db347df98bc0ebb3b",
-      "sha256_after": "827ab5a915944fbe5b68948dd4c83422b60c7c274041f73db347df98bc0ebb3b",
+      "run_id": "20261205T080838Z-google-trends-cannabinoid-raw-collection",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261205T080838Z-google-trends-cannabinoid-raw-collection/run_metadata.json",
+      "sha256": "7692fcd1da0f7afe107529ac33d3dcfff44d06084a37068ffc5f270a32eadb1a",
+      "sha256_after": "7692fcd1da0f7afe107529ac33d3dcfff44d06084a37068ffc5f270a32eadb1a",
       "unchanged": true,
       "strict_valid": true,
       "strict_error_codes": [],
@@ -8940,9 +8958,10 @@
         "strict valid, references resolve, artifacts verified"
       ],
       "lineage": {
-        "run_id": "20261115T122610Z-youtube-cannabinoid-raw-collection-9s-hhc-liquid-ja",
+        "run_id": "20261205T080838Z-google-trends-cannabinoid-raw-collection",
         "artifact_ids": [
-          "20261115T122610Z-youtube-cannabinoid-raw-collection-9s-hhc-liquid-ja-payload-json"
+          "20261205T080838Z-google-trends-cannabinoid-raw-collection-payload-json",
+          "20261205T080838Z-google-trends-cannabinoid-raw-collection-records-thcjd-o-acetate-json"
         ],
         "transformations": []
       },

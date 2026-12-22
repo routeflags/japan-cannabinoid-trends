@@ -722,8 +722,11 @@ def test_the_enumerated_batch_is_15_and_the_17_discrepancy_is_recorded() -> None
 
     assert len(BATCH) == 15
     text = ISSUE.read_text(encoding="utf-8")
-    assert "17" in text and "15" in text
-    assert "推測で補わない" in text or "invent" in text
+    assert "**ID:** ISS-20261111-TAX-040" in text
+    assert "**GitHub:** [#41]" in text
+    methodology = METHODOLOGY.read_text(encoding="utf-8")
+    assert "owner の依頼文は「17 物質」だが列挙は 15 語" in methodology
+    assert "不足する 2 語は推測で補っていない" in methodology
     reason = _design()["compound_set"]["registration_basis"][1]["reason"]
     assert "17" in reason and "15" in reason
     assert "invent" in reason
@@ -745,7 +748,7 @@ def test_study_readme_term_table_lists_every_registered_topic() -> None:
     """
 
     text = README.read_text(encoding="utf-8")
-    start = text.index("### 登録済みキーワードと収集状態")
+    start = text.index("### 登録トピック × プラットフォーム収集状態（term-to-query map）")
     section = text[start:]
     next_heading = section.find("\n### ", 1)
     if next_heading != -1:
