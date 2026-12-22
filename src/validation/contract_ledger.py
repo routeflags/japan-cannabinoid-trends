@@ -113,6 +113,8 @@ SCHEMA_SCOPE: dict[str, tuple[str, str]] = {
     # Derived study-level topic/source coverage matrix and its cells.
     "topic-platform-coverage-v1": ("research", "G7"),
     "topic-platform-coverage-matrix-v1": ("research", "G7"),
+    # Derived coverage-expansion cycle disposition plan (issue #53).
+    "coverage-expansion-cycle-v1": ("research", "G7"),
     # Local task-management workflow index records (TM).  Structural shapes
     # only; the producing context is the cross-cutting task_management layer
     # and validation remains the enforcer (contracts.md §4).

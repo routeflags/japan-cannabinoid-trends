@@ -4,13 +4,13 @@
   "spec": "docs/plans/20261013f.md §15 (local plan; not tracked)",
   "target_root": "datasets",
   "include_private": false,
-  "count": 831,
+  "count": 832,
   "extra_count": 44,
   "raw_modified": false,
   "state_summary": {
-    "absent": 14,
-    "ignored": 2,
-    "tracked": 859
+    "absent": 15,
+    "ignored": 1,
+    "tracked": 860
   },
   "entries": [
     {
@@ -5854,6 +5854,16 @@
       "unchanged": true
     },
     {
+      "path": "datasets/cannabinoid-raw-collection/metadata/plans/coverage-expansion-cycle-20261222.json",
+      "exists": true,
+      "state": "tracked",
+      "tracked": true,
+      "ignored": false,
+      "sha256": "95b2296f51ea7a4946839ce0ceee449013b81badf1457678e83fe2385cd41ead",
+      "sha256_after": "95b2296f51ea7a4946839ce0ceee449013b81badf1457678e83fe2385cd41ead",
+      "unchanged": true
+    },
+    {
       "path": "datasets/cannabinoid-raw-collection/metadata/plans/gt-12m-10-oh-hhc-20261110.json",
       "exists": true,
       "state": "tracked",
@@ -7959,8 +7969,8 @@
       "state": "tracked",
       "tracked": true,
       "ignored": false,
-      "sha256": "f02775bb35d899e9935dbc59b71212a305dfbf0b78494204dba35d2ce9707f8b",
-      "sha256_after": "f02775bb35d899e9935dbc59b71212a305dfbf0b78494204dba35d2ce9707f8b",
+      "sha256": "d330d615c9e76b78d31b1760dd3627c433cb400a904d443e090405d746a32c6d",
+      "sha256_after": "d330d615c9e76b78d31b1760dd3627c433cb400a904d443e090405d746a32c6d",
       "unchanged": true
     },
     {
@@ -8575,10 +8585,10 @@
     },
     {
       "path": ".staging",
-      "exists": true,
-      "state": "ignored",
+      "exists": false,
+      "state": "absent",
       "tracked": false,
-      "ignored": true,
+      "ignored": false,
       "kind": "local_only"
     },
     {

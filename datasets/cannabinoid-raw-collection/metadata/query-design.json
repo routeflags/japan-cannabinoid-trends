@@ -1,6 +1,65 @@
 {
   "schema_version": "1.0.0",
   "study_id": "cannabinoid-raw-collection",
+  "coverage_source_designs": [
+    {
+      "design_id": "google-trends-general-series",
+      "source_id": "google-trends",
+      "status": "active",
+      "query_intent_id": "compound_general",
+      "coverage_unit": "query_id",
+      "design_ref": "datasets/cannabinoid-raw-collection/methodology.md",
+      "rationale": "Google Trends measures literal search-term interest. One cell is kept per active compound_general query and declared timeframe; 12-month and 5-year windows stay separate because their request timeframes and normalisation windows differ.",
+      "attributes": [
+        {
+          "attribute_id": "google-trends-12m",
+          "source_timeframe": "today 12-m",
+          "observation_unit": "weekly-relative-index",
+          "retention_state": "git_tracked"
+        },
+        {
+          "attribute_id": "google-trends-5y",
+          "source_timeframe": "today 5-y",
+          "observation_unit": "weekly-relative-index",
+          "retention_state": "git_tracked"
+        }
+      ]
+    },
+    {
+      "design_id": "youtube-liquid-only-primary",
+      "source_id": "youtube",
+      "status": "active",
+      "query_intent_id": "product_liquid",
+      "coverage_unit": "query_id",
+      "design_ref": "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+      "rationale": "The study's YouTube primary design is the declared product_liquid query set, one query per run. The design covers the active query set rather than a fixed topic count.",
+      "attributes": [
+        {
+          "attribute_id": "youtube-product-liquid",
+          "source_timeframe": null,
+          "observation_unit": "videos",
+          "retention_state": "git_untracked"
+        }
+      ]
+    },
+    {
+      "design_id": "x-general-topic-target",
+      "source_id": "x",
+      "status": "active",
+      "query_intent_id": "compound_general",
+      "coverage_unit": "query_id",
+      "design_ref": "datasets/cannabinoid-raw-collection/methodology.md",
+      "rationale": "The X source-level target applies one shared design to every active compound_general query in the registry. Existing X records are source-specific and are not adopted coverage until provenance is reconciled.",
+      "attributes": [
+        {
+          "attribute_id": "x-compound-general",
+          "source_timeframe": null,
+          "observation_unit": null,
+          "retention_state": "not_repository_retained"
+        }
+      ]
+    }
+  ],
   "query_designs": [
     {
       "design_id": "youtube-liquid-only-primary",

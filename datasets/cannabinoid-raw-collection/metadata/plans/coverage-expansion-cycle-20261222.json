@@ -1,0 +1,3518 @@
+{
+  "schema_id": "coverage-expansion-cycle-v1",
+  "schema_version": "1.0.0",
+  "study_id": "cannabinoid-raw-collection",
+  "cycle_id": "20261222-next-coverage-expansion",
+  "as_of_date": "2026-12-22",
+  "matrix_ref": "datasets/cannabinoid-raw-collection/metadata/topic-platform-coverage-matrix.json",
+  "query_registry_ref": "metadata/queries/query-registry.json",
+  "taxonomy_ref": "metadata/taxonomy/compound-taxonomy.skos.jsonld",
+  "source_design_ref": "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+  "source_design_ids": [
+    "google-trends-general-series",
+    "youtube-liquid-only-primary",
+    "x-general-topic-target"
+  ],
+  "baseline": {
+    "cell_count": 259,
+    "covered": 125,
+    "partial": 2,
+    "reconciliation_required": 19,
+    "reinvestigation_needed": 53,
+    "unperformed": 60,
+    "not_applicable": 0,
+    "gap_cell_count": 132
+  },
+  "summary": {
+    "disposition_counts": {
+      "candidate_evidence_unresolved": 10,
+      "source_record_unverified": 7,
+      "request_failure_unresolved": 2,
+      "no_result_review_required": 53,
+      "unperformed_in_scope": 60,
+      "unresolved_requires_review": 0
+    },
+    "planning_state_counts": {
+      "review_required": 72,
+      "unplanned": 60
+    }
+  },
+  "dispositions": [
+    {
+      "compound_id": "compound_10_oh_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "10-oh-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L71",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_10_oh_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "10-oh-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L210",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9r_10as_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "6ar-9r-10as-hhc-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "request_failure_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "request_failure_not_no_result",
+      "next_action": "review_query_window_and_decide_successor_attempt",
+      "source_outcomes": [
+        "HTTP_429"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L106",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9r_10as_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6ar-9r-10as-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9r_10as_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6ar-9r-10as-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L272",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9s_10as_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "6ar-9s-10as-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L105",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9s_10as_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "6ar-9s-10as-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L105",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9s_10as_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6ar-9s-10as-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6ar_9s_10as_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6ar-9s-10as-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L271",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10ar_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "6as-9r-10ar-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L104",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10ar_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6as-9r-10ar-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10ar_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6as-9r-10ar-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L270",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10as_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "6as-9r-10as-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L102",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10as_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6as-9r-10as-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9r_10as_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6as-9r-10as-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L268",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9s_10ar_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6as-9s-10ar-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9s_10ar_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6as-9s-10ar-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L269",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9s_10as_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "6as-9s-10as-hhc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L101",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9s_10as_hhc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "6as-9s-10as-hhc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_6as_9s_10as_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "6as-9s-10as-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L267",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_9_r_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "9r-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L265",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_9_s_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "9s-hhc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L266",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L211",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbd",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbd-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T063821Z-google-trends-cbd/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L45",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbd-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L212",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbdv",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbdv-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L60",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbdv",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbdv-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L213",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbe",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbe-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L214",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbg",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbg-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T063924Z-google-trends-cbg/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L47",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbg",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbg-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L215",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbga",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbga-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L69",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbga",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "cbga-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L69",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbga",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbga-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L216",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbl",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbl-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L217",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbn",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbn-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T081839Z-google-trends-cbn-12m/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L52",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbn",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbn-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L218",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbnd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbnd-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L219",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbp",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbp-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L220",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbx-cannabinoid-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261001T132500Z-google-trends-disambiguated/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L44",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "cbx-cannabis-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261001T132500Z-google-trends-disambiguated/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L44",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "cbx-cannabinoid-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L44",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "cbx-cannabis-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L44",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbx-cannabinoid-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L221",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbx-cannabis-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L221",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_cbx",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "cbx-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L221",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_crdh",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "crdh-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L222",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_crdp",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "crdp-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T085022Z-google-trends-crdp-12m/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L54",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_crdp",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "crdp-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L223",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta10_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta10-thc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L92",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta10_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta10-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L258",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta6a_10a_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta6a-10a-thc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L89",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta6a_10a_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta6a-10a-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L255",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta6a_7_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta6a-7-thc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L90",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta6a_7_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta6a-7-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L256",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta7_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta7-thc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L91",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta7_thc",
+      "source_id": "youtube",
+      "attribute_id": "youtube-product-liquid",
+      "query_id": "delta7-thc-liquid-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_VIDEOS"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "videos"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/metadata/query-design.json",
+        "metadata/plans/youtube/20261205-batch.json",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta7_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta7-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L257",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L254",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thca",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thca-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L76",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thca",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta8-thca-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L76",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thca",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thca-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L224",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcb",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcb-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L225",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcb_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thcb-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L86",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcb_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcb-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L252",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thch-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L97",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta8-thch-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L97",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thch",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thch-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L263",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcjd",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thcjd-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L82",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcjd",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta8-thcjd-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L82",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcjd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcjd-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L248",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcp",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thcp-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L80",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcp",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta8-thcp-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L80",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcp",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcp-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L246",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcp_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thcp-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L84",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcp_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcp-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L250",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcv",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta8-thcv-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L95",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta8_thcv",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta8-thcv-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L261",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_11_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-11-thc-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L93",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_11_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-11-thc-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L259",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thca_a",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thca-a-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L74",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thca_a",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thca-a-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L226",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcb",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thcb-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L78",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcb",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thcb-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L78",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcb",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcb-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L227",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcb_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thcb-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L87",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcb_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcb-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L253",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thch-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L98",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thch-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L98",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thch",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thch-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L264",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcjd",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thcjd-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L83",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcjd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcjd-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L249",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thcp-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L81",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thcp-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "request_failure_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "request_failure_not_no_result",
+      "next_action": "review_query_window_and_decide_successor_attempt",
+      "source_outcomes": [
+        "HTTP_429"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L81",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcp-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L247",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thcp-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L85",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thcp-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L85",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcp_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcp-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L251",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcv",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "delta9-thcv-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L94",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcv",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-5y",
+      "query_id": "delta9-thcv-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L94",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_delta9_thcv",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "delta9-thcv-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L260",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_h4cbh",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "h4cbh-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L228",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhbd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "hhbd-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L229",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "hhc-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T064008Z-google-trends-hhc/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L48",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "hhc-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L230",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "hhch-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T094657Z-google-trends-hhch-12m/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L57",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhch",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "hhch-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L231",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhcpo",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "hhcpo-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L66",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_hhcpo",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "hhcpo-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L232",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thc",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thc-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T063852Z-google-trends-thc/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L46",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thc",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thc-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L233",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thc_o",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thc-o-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L50",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thc_o",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thc-o-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L241",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thca",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thca-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L234",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thca_b",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thca-b-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L75",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thca_b",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thca-b-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L235",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcb",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thcb-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L61",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcb",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcb-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L236",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcb_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thcb-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L79",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcb_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcb-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L237",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thch",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thch-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "candidate_evidence_unresolved",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "legacy_run_requires_lineage_reconciliation",
+      "next_action": "reconcile_lineage_through_normal_adoption_workflow",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "raw_only_legacy"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "git_tracked"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261002T064118Z-google-trends-thch/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L51",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thch",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thch-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L238",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcjd",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thcjd-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L63",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcjd",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcjd-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L239",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcjd_o_acetate",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thcjd-o-acetate-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L96",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcjd_o_acetate",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcjd-o-acetate-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L262",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcnm",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcnm-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L240",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcp",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcp-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L242",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcpo",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thcpo-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L64",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcpo",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcpo-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L243",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thcv",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thcv-general-ja",
+      "matrix_progress_state": "reconciliation_required",
+      "disposition": "source_record_unverified",
+      "resolution": "unresolved",
+      "triage_phase": "phase_1_reconcile_existing_evidence",
+      "planning_state": "review_required",
+      "reason_code": "documented_source_record_without_machine_readable_run",
+      "next_action": "establish_machine_readable_run_provenance_and_review",
+      "source_outcomes": [
+        "unknown"
+      ],
+      "adoption_states": [
+        "source_recorded_unverified"
+      ],
+      "observation_units": [],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L244",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thxe",
+      "source_id": "google-trends",
+      "attribute_id": "google-trends-12m",
+      "query_id": "thxe-general-ja",
+      "matrix_progress_state": "reinvestigation_needed",
+      "disposition": "no_result_review_required",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_review_no_result_and_request_failures",
+      "planning_state": "review_required",
+      "reason_code": "no_result_outcome_retained",
+      "next_action": "review_query_window_and_attempt_history",
+      "source_outcomes": [
+        "NO_DATA"
+      ],
+      "adoption_states": [
+        "not_adopted"
+      ],
+      "observation_units": [
+        "weekly-relative-index"
+      ],
+      "retention_states": [
+        "not_repository_retained"
+      ],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "datasets/cannabinoid-raw-collection/methodology.md#L72",
+        "metadata/queries/query-registry.json"
+      ]
+    },
+    {
+      "compound_id": "compound_thxe",
+      "source_id": "x",
+      "attribute_id": "x-compound-general",
+      "query_id": "thxe-general-ja",
+      "matrix_progress_state": "unperformed",
+      "disposition": "unperformed_in_scope",
+      "resolution": "unresolved",
+      "triage_phase": "phase_4_plan_unperformed_gaps",
+      "planning_state": "unplanned",
+      "reason_code": "no_recorded_attempt",
+      "next_action": "prepare_source_specific_plan_after_policy_check",
+      "source_outcomes": [],
+      "adoption_states": [],
+      "observation_units": [],
+      "retention_states": [],
+      "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/README.md#L245",
+        "datasets/cannabinoid-raw-collection/methodology.md",
+        "metadata/queries/query-registry.json"
+      ]
+    }
+  ]
+}

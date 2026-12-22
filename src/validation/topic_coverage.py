@@ -28,6 +28,7 @@ from validation.core import validate_document
 from validation.reporting import dump_json
 from validation.schema_registry import get_schema
 from validation.schemas.topic_coverage import (
+    COVERAGE_RETENTION_STATES,
     TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA_ID,
     TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA_VERSION,
 )
@@ -39,6 +40,7 @@ __all__ = [
     "STUDY_ID",
     "build_topic_platform_coverage_matrix",
     "derive_progress_state",
+    "load_coverage_source_designs",
     "write_topic_platform_coverage_matrix",
 ]
 
@@ -57,24 +59,25 @@ README_REF = f"{STUDY_DIR}/README.md"
 YOUTUBE_BATCH_PLAN_REF = "metadata/plans/youtube/20261205-batch.json"
 DECLARATIONS_DIR = "metadata/provenance/declarations"
 
-#: Source design references carried by the matrix envelope.
-SOURCE_DESIGN_REFS = (
-    ("google-trends", METHODOLOGY_REF),
-    ("x", METHODOLOGY_REF),
-    ("youtube", QUERY_DESIGN_REF),
-)
-
-_ATTRIBUTE_ORDER = {
-    "google-trends-12m": 0,
-    "google-trends-5y": 1,
-    "youtube-product-liquid": 2,
-    "x-compound-general": 3,
+#: Source design references are derived from the study's
+#: ``coverage_source_designs`` declarations, not from a fixed platform list.
+_COVERAGE_DESIGN_KEYS = {
+    "design_id",
+    "source_id",
+    "status",
+    "query_intent_id",
+    "coverage_unit",
+    "design_ref",
+    "rationale",
+    "attributes",
 }
-
-_GT_ATTRIBUTES = {
-    "today 12-m": "google-trends-12m",
-    "today 5-y": "google-trends-5y",
+_COVERAGE_ATTRIBUTE_KEYS = {
+    "attribute_id",
+    "source_timeframe",
+    "observation_unit",
+    "retention_state",
 }
+_COVERAGE_DESIGN_STATUSES = {"active", "proposed", "retired"}
 
 _GT_OBSERVATION_UNIT = "weekly-relative-index"
 _YT_OBSERVATION_UNIT = "videos"
@@ -320,12 +323,126 @@ def _active_queries(registry: dict, intent_id: str) -> list[dict]:
             continue
         if query.get("intent_id") != intent_id:
             continue
-        if query.get("intent_id") in {"compound_general", "product_liquid"}:
-            selected.append(query)
+        selected.append(query)
     return sorted(
         selected,
         key=lambda query: (query.get("compound_id") or "", query["query_id"]),
     )
+
+
+def load_coverage_source_designs(query_design: dict) -> list[dict]:
+    """Load the study's declared coverage source designs.  Declaration order
+    defines the matrix's attribute ordering; status ``active`` designs generate
+    cells.
+
+    The grid is declaration-driven so a new source design or attribute can be
+    added without treating the current platform set as a builder limit.  Raw
+    evidence ingestion remains source-specific.
+    """
+
+    designs = (
+        query_design.get("coverage_source_designs")
+        if isinstance(query_design, dict)
+        else None
+    )
+    if not isinstance(designs, list) or not designs:
+        raise ValueError(
+            "query-design.json has no coverage_source_designs list"
+        )
+    loaded: list[dict] = []
+    design_ids: set[str] = set()
+    attribute_ids: set[str] = set()
+    for index, design in enumerate(designs):
+        where = f"coverage_source_designs[{index}]"
+        if not isinstance(design, dict):
+            raise ValueError(f"{where} is not an object")
+        unknown = set(design) - _COVERAGE_DESIGN_KEYS
+        if unknown:
+            raise ValueError(
+                f"{where} has unknown fields: {sorted(unknown)}"
+            )
+        for field in (
+            "design_id",
+            "source_id",
+            "status",
+            "query_intent_id",
+            "coverage_unit",
+            "design_ref",
+            "rationale",
+        ):
+            value = design.get(field)
+            if not isinstance(value, str) or not value:
+                raise ValueError(
+                    f"{where}.{field} must be a non-empty string"
+                )
+        if design["status"] not in _COVERAGE_DESIGN_STATUSES:
+            raise ValueError(
+                f"{where}.status is not allowed: {design['status']!r}"
+            )
+        if design["design_id"] in design_ids:
+            raise ValueError(
+                "duplicate coverage source design: "
+                f"{design['design_id']}"
+            )
+        design_ids.add(design["design_id"])
+        attributes = design.get("attributes")
+        if not isinstance(attributes, list) or not attributes:
+            raise ValueError(f"{where}.attributes must be a non-empty list")
+        cleaned: list[dict] = []
+        for attr_index, attribute in enumerate(attributes):
+            attr_where = f"{where}.attributes[{attr_index}]"
+            if not isinstance(attribute, dict):
+                raise ValueError(f"{attr_where} is not an object")
+            attr_unknown = set(attribute) - _COVERAGE_ATTRIBUTE_KEYS
+            if attr_unknown:
+                raise ValueError(
+                    f"{attr_where} has unknown fields: "
+                    f"{sorted(attr_unknown)}"
+                )
+            attribute_id = attribute.get("attribute_id")
+            if not isinstance(attribute_id, str) or not attribute_id:
+                raise ValueError(
+                    f"{attr_where}.attribute_id must be a non-empty string"
+                )
+            if attribute_id in attribute_ids:
+                raise ValueError(
+                    f"duplicate coverage attribute: {attribute_id}"
+                )
+            attribute_ids.add(attribute_id)
+            source_timeframe = attribute.get("source_timeframe")
+            if source_timeframe is not None and (
+                not isinstance(source_timeframe, str)
+                or not source_timeframe
+            ):
+                raise ValueError(
+                    f"{attr_where}.source_timeframe must be a non-empty "
+                    "string or null"
+                )
+            observation_unit = attribute.get("observation_unit")
+            if observation_unit is not None and (
+                not isinstance(observation_unit, str)
+                or not observation_unit
+            ):
+                raise ValueError(
+                    f"{attr_where}.observation_unit must be a non-empty "
+                    "string or null"
+                )
+            retention_state = attribute.get("retention_state")
+            if retention_state not in COVERAGE_RETENTION_STATES:
+                raise ValueError(
+                    f"{attr_where}.retention_state is not allowed: "
+                    f"{retention_state!r}"
+                )
+            cleaned.append(
+                {
+                    "attribute_id": attribute_id,
+                    "source_timeframe": source_timeframe,
+                    "observation_unit": observation_unit,
+                    "retention_state": retention_state,
+                }
+            )
+        loaded.append({**design, "attributes": cleaned})
+    return loaded
 
 
 def _query_index(registry: dict) -> dict[str, dict]:
@@ -430,6 +547,15 @@ def build_topic_platform_coverage_matrix(
     if youtube_design is None or youtube_design.get("primary_intent_id") != "product_liquid":
         raise ValueError("query-design.json has no youtube product_liquid primary design")
 
+    # Coverage axes are declared data (source, query intent, attributes), not
+    # a hard-coded platform set.  Adding an active design adds its cells.
+    coverage_designs = load_coverage_source_designs(query_design)
+    active_coverage_designs = [
+        design for design in coverage_designs if design["status"] == "active"
+    ]
+    if not active_coverage_designs:
+        raise ValueError("query-design.json has no active coverage source designs")
+
     # Validate documented tables cover exactly the registered topic set; a
     # shifted or mis-parsed row must fail closed rather than map by position.
     for table_name, rows in (
@@ -443,52 +569,94 @@ def build_topic_platform_coverage_matrix(
                 f"extra={sorted(set(rows) - set(registered_compounds))})"
             )
 
+    attribute_order: dict[str, int] = {}
+    for design in active_coverage_designs:
+        for attribute in design["attributes"]:
+            attribute_order[attribute["attribute_id"]] = len(attribute_order)
+
+    # The built-in ingestion adapters stay source-specific; their declared
+    # units/retention must agree with the declaration so evidence and grid do
+    # not drift.  A new source design needs no grid code here.
+    gt_attributes: dict[str, str] = {}
+    for design in active_coverage_designs:
+        source_id = design["source_id"]
+        for attribute in design["attributes"]:
+            if source_id == "google-trends":
+                if attribute["source_timeframe"] is None:
+                    raise ValueError(
+                        "google-trends attribute requires source_timeframe: "
+                        + attribute["attribute_id"]
+                    )
+                if attribute["observation_unit"] != _GT_OBSERVATION_UNIT:
+                    raise ValueError(
+                        "google-trends attribute observation_unit mismatch: "
+                        + attribute["attribute_id"]
+                    )
+                if attribute["retention_state"] != _GT_POLICY_RETENTION:
+                    raise ValueError(
+                        "google-trends attribute retention_state mismatch: "
+                        + attribute["attribute_id"]
+                    )
+                gt_attributes[attribute["source_timeframe"]] = attribute["attribute_id"]
+            elif source_id == "youtube":
+                if attribute["observation_unit"] != _YT_OBSERVATION_UNIT:
+                    raise ValueError(
+                        "youtube attribute observation_unit mismatch: "
+                        + attribute["attribute_id"]
+                    )
+                if attribute["retention_state"] != _YT_POLICY_RETENTION:
+                    raise ValueError(
+                        "youtube attribute retention_state mismatch: "
+                        + attribute["attribute_id"]
+                    )
+            elif source_id == "x":
+                if attribute["retention_state"] != _X_POLICY_RETENTION:
+                    raise ValueError(
+                        "x attribute retention_state mismatch: "
+                        + attribute["attribute_id"]
+                    )
+
     cells: dict[tuple, dict] = {}
 
     # --- cell grid ---------------------------------------------------------
-    # GT uses the registered compound_general query per attribute; X uses the
-    # same query set for its source-level target; YouTube uses the declared
-    # product_liquid primary query set.  A multi-query compound therefore has
-    # one cell per query per attribute, never one collapsed cell.
-    for query in general_queries:
-        compound_id = query["compound_id"]
-        qid = query["query_id"]
-        method_row = methodology_statuses[compound_id]["line"]
-        readme_row = readme_x_statuses[compound_id]["line"]
-        for attribute_id in ("google-trends-12m", "google-trends-5y"):
-            _new_cell_state(
-                cells,
-                compound_id,
-                "google-trends",
-                attribute_id,
-                qid,
-                [
-                    QUERY_REGISTRY_REF,
-                    METHODOLOGY_REF,
-                    f"{METHODOLOGY_REF}#L{method_row}",
-                ],
+    # One cell per active design × active query × declared attribute.  A
+    # multi-query compound therefore has one cell per query per attribute,
+    # never one collapsed cell.  Source designs declared in
+    # ``coverage_source_designs`` receive their grid cells here.
+    for design in active_coverage_designs:
+        source_id = design["source_id"]
+        queries = _active_queries(query_registry, design["query_intent_id"])
+        if not queries:
+            raise ValueError(
+                "active coverage source design matches no active queries: "
+                f"{design['design_id']} ({design['query_intent_id']})"
             )
-        _new_cell_state(
-            cells,
-            compound_id,
-            "x",
-            "x-compound-general",
-            qid,
-            [
-                QUERY_REGISTRY_REF,
-                METHODOLOGY_REF,
-                f"{README_REF}#L{readme_row}",
-            ],
-        )
-    for query in liquid_queries:
-        _new_cell_state(
-            cells,
-            query["compound_id"],
-            "youtube",
-            "youtube-product-liquid",
-            query["query_id"],
-            [QUERY_REGISTRY_REF, QUERY_DESIGN_REF],
-        )
+        for query in queries:
+            compound_id = query["compound_id"]
+            qid = query["query_id"]
+            for attribute in design["attributes"]:
+                attribute_id = attribute["attribute_id"]
+                if source_id == "google-trends":
+                    row = methodology_statuses[compound_id]["line"]
+                    refs = [
+                        QUERY_REGISTRY_REF,
+                        METHODOLOGY_REF,
+                        f"{METHODOLOGY_REF}#L{row}",
+                    ]
+                elif source_id == "x":
+                    row = readme_x_statuses[compound_id]["line"]
+                    refs = [
+                        QUERY_REGISTRY_REF,
+                        METHODOLOGY_REF,
+                        f"{README_REF}#L{row}",
+                    ]
+                elif source_id == "youtube":
+                    refs = [QUERY_REGISTRY_REF, QUERY_DESIGN_REF]
+                else:
+                    refs = [QUERY_REGISTRY_REF, design["design_ref"]]
+                _new_cell_state(
+                    cells, compound_id, source_id, attribute_id, qid, refs
+                )
 
     declaration_runs = _load_declaration_runs(repo_root, study_id, study_resolver)
     catalog_runs = _catalog_runs(catalog, study_id, study_resolver)
@@ -524,7 +692,7 @@ def build_topic_platform_coverage_matrix(
         submitted = temporal_provenance.get("submitted_parameters")
         if not isinstance(submitted, dict):
             continue
-        attribute_id = _GT_ATTRIBUTES.get(submitted.get("timeframe"))
+        attribute_id = gt_attributes.get(submitted.get("timeframe"))
         if attribute_id is None:
             continue
         if submitted.get("tool") != "interest_over_time":
@@ -593,7 +761,7 @@ def build_topic_platform_coverage_matrix(
                 group_type = group.get("type")
                 if group_type not in (None, "interest_over_time"):
                     continue
-                attribute_id = _GT_ATTRIBUTES.get(group.get("timeframe"))
+                attribute_id = gt_attributes.get(group.get("timeframe"))
                 if attribute_id is None:
                     continue
                 terms = []
@@ -846,7 +1014,7 @@ def build_topic_platform_coverage_matrix(
         cells.items(),
         key=lambda item: (
             item[0][0],
-            _ATTRIBUTE_ORDER.get(item[0][2], 99),
+            attribute_order.get(item[0][2], 99),
             item[0][3] or "",
             item[0][1],
         ),
@@ -883,7 +1051,12 @@ def build_topic_platform_coverage_matrix(
         "taxonomy_ref": TAXONOMY_REF,
         "source_design_refs": [
             {"source_id": source_id, "ref": ref}
-            for source_id, ref in sorted(SOURCE_DESIGN_REFS)
+            for source_id, ref in sorted(
+                {
+                    (design["source_id"], design["design_ref"])
+                    for design in active_coverage_designs
+                }
+            )
         ],
         "cells": output_cells,
     }
