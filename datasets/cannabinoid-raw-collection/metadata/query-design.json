@@ -304,6 +304,94 @@
       "rationale": "12 ヶ月の common-scale では、窓内の最大値（CBD の 2026-05 の週 = 100）が共通スケールの分母になるため、THCNM のような低容量語は 0 に丸められる。3 ヶ月は同じアンカー CBD・THC と THCNM を 1 要求で測る日次補足系列で、分母が窓内最大値に限られるため 12 ヶ月より低容量語を分解しやすい。ただし値は 12 ヶ月 common-scale とも単独系列とも直接比較できない（別の共通スケール）。窓は収集時点の today 3-m の公称 90 日で、絶対窓の正本は metadata/windows。",
       "decided": "2026-11-04",
       "decided_by": "owner"
+    },
+    {
+      "scale_id": "gt-5y-common-scale-product-liquid-cbd-thc",
+      "source_id": "google-trends",
+      "comparison_scale": "common_scale",
+      "anchor_query_ids": [
+        "cbd-liquid-ja",
+        "thc-liquid-ja"
+      ],
+      "anchor_terms": [
+        "CBD リキッド",
+        "THC リキッド"
+      ],
+      "request": {
+        "tool": "compare_terms",
+        "geo": "JP",
+        "locale": "ja",
+        "timeframe": "today 5-y",
+        "window_id": "2021-12-19_2026-12-20"
+      },
+      "compound_set": {
+        "authority": "metadata/queries/query-registry.json: the 13 legacy active product_liquid queries selected for the product-liquid common scale (owner decision on ISS-20261024-GT-012, 2026-12-24). Newer product_liquid queries are not claimed by this policy.",
+        "query_intent_id": "product_liquid",
+        "included_query_ids": [
+          "cbd-liquid-ja",
+          "thc-liquid-ja",
+          "cbg-liquid-ja",
+          "cbn-liquid-ja",
+          "hhc-liquid-ja",
+          "thcv-liquid-ja",
+          "thc-o-liquid-ja",
+          "thch-liquid-ja",
+          "h4cbh-liquid-ja",
+          "hhbd-liquid-ja",
+          "hhch-liquid-ja",
+          "crdp-liquid-ja",
+          "crdh-liquid-ja"
+        ],
+        "excluded_compound_ids": [],
+        "excluded_query_ids": []
+      },
+      "rationale": "Standalone Google Trends series are normalized to each term's own peak. Product-liquid terms are compared only within one compare_terms request that includes both CBD リキッド and THC リキッド anchors; the scope is the 13 legacy product words approved for this cycle, not the full active product_liquid set.",
+      "decided": "2026-12-24",
+      "decided_by": "owner"
+    },
+    {
+      "scale_id": "gt-12m-common-scale-product-liquid-cbd-thc",
+      "source_id": "google-trends",
+      "comparison_scale": "common_scale",
+      "anchor_query_ids": [
+        "cbd-liquid-ja",
+        "thc-liquid-ja"
+      ],
+      "anchor_terms": [
+        "CBD リキッド",
+        "THC リキッド"
+      ],
+      "request": {
+        "tool": "compare_terms",
+        "geo": "JP",
+        "locale": "ja",
+        "timeframe": "today 12-m",
+        "window_id": "2025-12-21_2026-12-20"
+      },
+      "compound_set": {
+        "authority": "metadata/queries/query-registry.json: the 13 legacy active product_liquid queries selected for the product-liquid common scale (owner decision on ISS-20261024-GT-012, 2026-12-24). Newer product_liquid queries are not claimed by this policy.",
+        "query_intent_id": "product_liquid",
+        "included_query_ids": [
+          "cbd-liquid-ja",
+          "thc-liquid-ja",
+          "cbg-liquid-ja",
+          "cbn-liquid-ja",
+          "hhc-liquid-ja",
+          "thcv-liquid-ja",
+          "thc-o-liquid-ja",
+          "thch-liquid-ja",
+          "h4cbh-liquid-ja",
+          "hhbd-liquid-ja",
+          "hhch-liquid-ja",
+          "crdp-liquid-ja",
+          "crdh-liquid-ja"
+        ],
+        "excluded_compound_ids": [],
+        "excluded_query_ids": []
+      },
+      "rationale": "Standalone Google Trends series are normalized to each term's own peak. Product-liquid terms are compared only within one compare_terms request that includes both CBD リキッド and THC リキッド anchors; the scope is the 13 legacy product words approved for this cycle, not the full active product_liquid set.",
+      "decided": "2026-12-24",
+      "decided_by": "owner"
     }
   ]
 }

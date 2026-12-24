@@ -39,10 +39,10 @@ def test_build_platform_trends_outputs_expected_release_slice(tmp_path) -> None:
         )
     }
     assert manifest["row_counts"] == {
-        "trend_observations": 76,
+        "trend_observations": 102,
         "platform_coverage": 28,
-        "metric_dictionary": 6,
-        "source_run_index": 20,
+        "metric_dictionary": 8,
+        "source_run_index": 29,
     }
 
     observations = _rows(tmp_path / "trend_observations.csv")
@@ -160,10 +160,83 @@ def test_normalized_metrics_say_they_are_not_comparable_between_compounds(
 
     observations = _rows(tmp_path / "trend_observations.csv")
     google_trends = [row for row in observations if row["platform"] == "google_trends"]
-    assert google_trends
+    single_series = [
+        row
+        for row in google_trends
+        if row["metric"] in normalized
+    ]
+    assert single_series
     assert all(
         "not comparable between compounds" in row["limitations"]
-        for row in google_trends
+        for row in single_series
+    )
+
+
+def test_product_liquid_common_scale_rows_use_only_the_selected_anchor_consistent_batch(
+    tmp_path,
+) -> None:
+    build_platform_trends(REPO_ROOT, tmp_path)
+
+    observations = _rows(tmp_path / "trend_observations.csv")
+    metrics = _rows(tmp_path / "metric_dictionary.csv")
+    products = [
+        row
+        for row in observations
+        if row["metric"].startswith("common_scale_relative_interest_mean_")
+    ]
+    assert len(products) == 26
+    assert {row["metric"] for row in products} == {
+        "common_scale_relative_interest_mean_5y",
+        "common_scale_relative_interest_mean_12m",
+    }
+    assert {row["query_id"] for row in products} == {
+        "cbd-liquid-ja",
+        "thc-liquid-ja",
+        "cbg-liquid-ja",
+        "cbn-liquid-ja",
+        "hhc-liquid-ja",
+        "thcv-liquid-ja",
+        "thc-o-liquid-ja",
+        "thch-liquid-ja",
+        "h4cbh-liquid-ja",
+        "hhbd-liquid-ja",
+        "hhch-liquid-ja",
+        "crdp-liquid-ja",
+        "crdh-liquid-ja",
+    }
+    assert {
+        row["value"]
+        for row in products
+        if row["metric"] == "common_scale_relative_interest_mean_5y"
+        and row["query_id"] in {"cbd-liquid-ja", "thc-liquid-ja", "hhc-liquid-ja"}
+    } == {"26", "4", "3"}
+    assert {
+        row["value"]
+        for row in products
+        if row["metric"] == "common_scale_relative_interest_mean_12m"
+        and row["query_id"] in {"cbd-liquid-ja", "thc-liquid-ja"}
+    } == {"53", "1"}
+    assert all(
+        row["unit"] == "google_trends_common_scale_index_0_100_mean"
+        for row in products
+    )
+    assert all(
+        "Comparable between product-liquid terms only within this policy/timeframe/window"
+        in row["limitations"]
+        for row in products
+    )
+    # The first 5-year batch lacked the HHC co-anchor and was not scale-consistent.
+    five_year_runs = {
+        row["run_id"]
+        for row in products
+        if row["metric"] == "common_scale_relative_interest_mean_5y"
+    }
+    assert len(five_year_runs) == 5
+    assert all("product-liquid-5y-hhc-set" in run_id for run_id in five_year_runs)
+    assert any(
+        row["metric"] == "common_scale_relative_interest_mean_5y"
+        and row["unit"] == "google_trends_common_scale_index_0_100_mean"
+        for row in metrics
     )
 
 

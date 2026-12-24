@@ -379,6 +379,7 @@ def test_repository_window_registry_is_present_and_valid():
         "2025-11-02_2026-11-08",
         "2025-11-09_2026-11-15",
         "2025-11-30_2026-11-29",
+        "2025-12-21_2026-12-20",
         "2026-08-06_2026-11-04",
     }
     for document in documents:

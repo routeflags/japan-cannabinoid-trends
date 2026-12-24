@@ -1,0 +1,45 @@
+{
+  "plan_id": "gt-12m-common-scale-product-setA",
+  "study_id": "cannabinoid-raw-collection",
+  "source_id": "google-trends",
+  "collector_id": "google-trends-mcp",
+  "query_id": "comparison-liquid-setA",
+  "query": {
+    "terms": [
+      "CBD リキッド",
+      "THC リキッド",
+      "CBG リキッド",
+      "CBN リキッド"
+    ],
+    "geo": "JP",
+    "timeframe": "today 12-m",
+    "compound_id": "compound_cbd",
+    "text": "CBD リキッド vs THC リキッド vs CBG リキッド vs CBN リキッド"
+  },
+  "comparison": {
+    "comparison_scale": "common_scale",
+    "policy_id": "gt-12m-common-scale-product-liquid-cbd-thc",
+    "anchor_query_ids": [
+      "cbd-liquid-ja",
+      "thc-liquid-ja"
+    ],
+    "anchor_terms": [
+      "CBD リキッド",
+      "THC リキッド"
+    ],
+    "locale": "ja"
+  },
+  "required_capabilities": [
+    "geo_filter",
+    "relative_date_range"
+  ],
+  "window": {
+    "window_id": "2025-12-21_2026-12-20",
+    "start": "2025-12-21T00:00:00Z",
+    "end_exclusive": "2026-12-20T00:00:00Z",
+    "granularity": "week",
+    "week_start": "sunday",
+    "timezone": "Asia/Tokyo"
+  },
+  "purpose": "製品語リキッド旧13語の12m共通スケール（owner 決定 2026-12-24、ISS-20261024-GT-012）。CBD リキッド・THC リキッドを同一 compare_terms 要求のアンカーとして含め、geo JP・locale ja・today 12-m で測る。単独系列は各語のピーク=100 に正規化されるため製品語間比較には使わない。"
+}

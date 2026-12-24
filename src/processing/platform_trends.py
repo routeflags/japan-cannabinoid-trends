@@ -94,9 +94,27 @@ RUN_INDEX_COLUMNS = (
 )
 
 DATASET_ID = "cannabinoid-platform-trends"
+STUDY_ID = "cannabinoid-raw-collection"
 GT_SUMMARY = "docs/audits/gt-summary.json"
 YOUTUBE_DECLARATION = "metadata/provenance/declarations/20261015-youtube-csv-adoption.json"
 QUERY_REGISTRY = "metadata/queries/query-registry.json"
+QUERY_DESIGN = f"datasets/{STUDY_ID}/metadata/query-design.json"
+GT_RAW_ROOT = f"datasets/{STUDY_ID}/data/raw/google_trends"
+PROCESSED_OBSERVATIONS_REF = (
+    f"datasets/{STUDY_ID.replace('-raw-collection', '-platform-trends')}"
+    "/data/processed/trend_observations.csv"
+)
+PRODUCT_SCALE_METRICS = {
+    "today 5-y": (
+        "common_scale_relative_interest_mean_5y",
+        "5-year",
+    ),
+    "today 12-m": (
+        "common_scale_relative_interest_mean_12m",
+        "12-month",
+    ),
+}
+COMMON_SCALE_UNIT = "google_trends_common_scale_index_0_100_mean"
 
 
 @dataclass(frozen=True)
@@ -219,6 +237,44 @@ def _metric_rows() -> list[dict[str, str]]:
             "limitations": "Zero means Google Trends returned 0 for the normalized series; it is not YouTube absence.",
         },
         {
+            "metric": "common_scale_relative_interest_mean_5y",
+            "unit": COMMON_SCALE_UNIT,
+            "platform": "google_trends",
+            "meaning": (
+                "Mean of weekly Google Trends shared-scale values for a product-liquid "
+                "term in a 5-year compare_terms request (0-100; the maximum across "
+                "all compared terms is 100)."
+            ),
+            "comparable_across_platforms": "no",
+            "evidence_level": "derived",
+            "limitations": (
+                "Comparable between product-liquid terms only within the same "
+                "common-scale policy, request timeframe and window. Not comparable "
+                "to standalone Google Trends series (each normalized to its own "
+                "peak), to other timeframes or windows, or to YouTube counts. "
+                "Anchor averages match across sets; weekly anchor values can differ "
+                "by integer rounding (methodology §2.1.4)."
+            ),
+        },
+        {
+            "metric": "common_scale_relative_interest_mean_12m",
+            "unit": COMMON_SCALE_UNIT,
+            "platform": "google_trends",
+            "meaning": (
+                "Mean of weekly Google Trends shared-scale values for a product-liquid "
+                "term in a 12-month compare_terms request (0-100; the maximum across "
+                "all compared terms is 100)."
+            ),
+            "comparable_across_platforms": "no",
+            "evidence_level": "derived",
+            "limitations": (
+                "Comparable between product-liquid terms only within the same "
+                "common-scale policy, request timeframe and window. Not comparable "
+                "to standalone Google Trends series (each normalized to its own "
+                "peak), to other timeframes or windows, or to YouTube counts."
+            ),
+        },
+        {
             "metric": "returned_count",
             "unit": "search_result_count",
             "platform": "youtube",
@@ -228,6 +284,236 @@ def _metric_rows() -> list[dict[str, str]]:
             "limitations": "Search-result sample count; not a YouTube census and not comparable to Google Trends indices.",
         },
     ]
+
+
+def _product_scale_runs(repo_root: Path, policy: dict) -> list[dict]:
+    """Successful raw runs that satisfy one product-liquid scale policy."""
+
+    raw_root = repo_root / GT_RAW_ROOT
+    if not raw_root.is_dir():
+        return []
+    scale_id = policy.get("scale_id")
+    request = policy.get("request") if isinstance(policy.get("request"), dict) else {}
+    policy_anchors = [
+        term for term in policy.get("anchor_terms") or () if isinstance(term, str)
+    ]
+    candidates = []
+    for run_dir in sorted(raw_root.iterdir(), key=lambda item: item.name):
+        metadata_path = run_dir / "run_metadata.json"
+        manifest_path = run_dir / "artifact-manifest.json"
+        if not metadata_path.is_file() or not manifest_path.is_file():
+            continue
+        document = json.loads(metadata_path.read_text(encoding="utf-8"))
+        comparison = document.get("comparison") if isinstance(document.get("comparison"), dict) else {}
+        temporal = document.get("temporal_provenance") if isinstance(document.get("temporal_provenance"), dict) else {}
+        submitted = temporal.get("submitted_parameters") if isinstance(temporal.get("submitted_parameters"), dict) else {}
+        if document.get("study_id") != STUDY_ID or document.get("source_id") != "google-trends":
+            continue
+        if comparison.get("policy_id") != scale_id:
+            continue
+        if comparison.get("comparison_scale") != "common_scale":
+            continue
+        if temporal.get("window_id") != request.get("window_id"):
+            continue
+        if submitted.get("timeframe") != request.get("timeframe"):
+            continue
+        if (document.get("execution") or {}).get("status") != "success":
+            continue
+        anchor_terms = [term for term in comparison.get("anchor_terms") or () if isinstance(term, str)]
+        if any(anchor not in anchor_terms for anchor in policy_anchors):
+            continue
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        artifact_entry = next(
+            (
+                entry
+                for entry in manifest.get("artifacts") or ()
+                if entry.get("artifact_type") == "comparison"
+            ),
+            None,
+        )
+        if artifact_entry is None:
+            continue
+        artifact_rel = f"{GT_RAW_ROOT}/{run_dir.name}/{artifact_entry['path']}"
+        artifact = json.loads((run_dir / artifact_entry["path"]).read_text(encoding="utf-8"))
+        dates = sorted(row["date"] for row in artifact.get("data") or () if isinstance(row.get("date"), str))
+        candidates.append(
+            {
+                "run_id": document.get("run_id") or run_dir.name,
+                "document": document,
+                "artifact_rel": artifact_rel,
+                "artifact": artifact,
+                "anchor_terms": tuple(anchor_terms),
+                "period_start": dates[0] if dates else "",
+                "period_end": dates[-1] if dates else "",
+            }
+        )
+    return candidates
+
+
+def _select_product_scale_runs(repo_root: Path, policy: dict, required_terms: set[str]) -> list[dict]:
+    """Pick the anchor-consistent complete run set for one product policy.
+
+    Repeated collection can leave earlier batches in raw.  A batch is valid only
+    if it covers every required term and its runs share the same anchor terms;
+    a batch that declares more common anchors (for example the HHC co-anchor
+    needed in the 5-year scale) is preferred over one that omits it.
+    """
+
+    candidates = _product_scale_runs(repo_root, policy)
+    if not candidates:
+        return []
+    groups: dict[tuple[str, ...], list[dict]] = {}
+    for candidate in candidates:
+        groups.setdefault(candidate["anchor_terms"], []).append(candidate)
+    complete = []
+    for anchor_terms, runs in groups.items():
+        covered = {
+            term
+            for run in runs
+            for term in run["artifact"].get("terms") or ()
+            if isinstance(term, str)
+        }
+        if required_terms <= covered:
+            complete.append((len(anchor_terms), len(runs), anchor_terms, runs))
+    if not complete:
+        return []
+    complete.sort(key=lambda item: (item[0], item[1], item[2]))
+    return complete[-1][3]
+
+
+def _product_scale_observations(repo_root: Path, query_by_id: dict[str, QueryInfo]) -> tuple[list[dict], list[dict]]:
+    """Shared-scale product-liquid rows and their run-index records."""
+
+    design_path = repo_root / QUERY_DESIGN
+    if not design_path.is_file():
+        return [], []
+    design = json.loads(design_path.read_text(encoding="utf-8"))
+    policies = design.get("comparison_scales") if isinstance(design, dict) else None
+    if not isinstance(policies, list):
+        return [], []
+
+    observations: list[dict] = []
+    run_index: list[dict] = []
+    for policy in policies:
+        if not isinstance(policy, dict) or policy.get("source_id") != "google-trends":
+            continue
+        compound_set = policy.get("compound_set") if isinstance(policy.get("compound_set"), dict) else {}
+        if compound_set.get("query_intent_id") != "product_liquid":
+            continue
+        request = policy.get("request") if isinstance(policy.get("request"), dict) else {}
+        timeframe = request.get("timeframe")
+        metric_spec = PRODUCT_SCALE_METRICS.get(timeframe)
+        if metric_spec is None:
+            raise ValueError(f"no product common-scale metric for timeframe {timeframe!r}")
+        metric, timeframe_label = metric_spec
+        included_ids = [
+            query_id
+            for query_id in compound_set.get("included_query_ids") or ()
+            if isinstance(query_id, str) and query_id in query_by_id
+        ]
+        required_terms = {query_by_id[query_id].canonical_text for query_id in included_ids}
+        selected = _select_product_scale_runs(repo_root, policy, required_terms)
+        if not selected:
+            continue
+        common_anchors = set(selected[0]["anchor_terms"])
+        for run in selected[1:]:
+            common_anchors &= set(run["anchor_terms"])
+        term_runs: dict[str, list[dict]] = {}
+        for run in selected:
+            for term in run["artifact"].get("terms") or ():
+                if not isinstance(term, str):
+                    continue
+                term_runs.setdefault(term, []).append(run)
+        chosen_run: dict[str, dict] = {}
+        for term, runs in term_runs.items():
+            if len(runs) == 1:
+                chosen_run[term] = runs[0]
+                continue
+            if term not in common_anchors:
+                raise ValueError(
+                    f"product common-scale term {term!r} appears in more than one selected run"
+                )
+            values = []
+            for run in runs:
+                averages = run["artifact"].get("average_interest") or {}
+                values.append(averages.get(term))
+            if len(set(values)) != 1:
+                raise ValueError(
+                    f"product common-scale anchor {term!r} has inconsistent averages across selected runs"
+                )
+            chosen_run[term] = sorted(runs, key=lambda item: item["run_id"])[0]
+        anchors = ", ".join(selected[0]["anchor_terms"])
+        for query_id in sorted(included_ids):
+            query = query_by_id[query_id]
+            run = chosen_run.get(query.canonical_text)
+            if run is None:
+                raise ValueError(
+                    f"product common-scale run set does not cover {query.canonical_text!r}"
+                )
+            artifact = run["artifact"]
+            averages = artifact.get("average_interest") if isinstance(artifact.get("average_interest"), dict) else {}
+            value = averages.get(query.canonical_text)
+            if value is None:
+                raise ValueError(
+                    f"comparison artifact for {run['run_id']} has no average for {query.canonical_text!r}"
+                )
+            compound = _compound_from_query_id(query_id)
+            observations.append(
+                {
+                    "observation_id": f"gt-{query_id}-{metric}",
+                    "compound": compound,
+                    "compound_id": query.compound_id,
+                    "platform": "google_trends",
+                    "source": "google_trends",
+                    "metric": metric,
+                    "unit": COMMON_SCALE_UNIT,
+                    "period_start": run["period_start"],
+                    "period_end": run["period_end"],
+                    "granularity": "week",
+                    "value": value,
+                    "status": _status_for_value(value),
+                    "query_id": query_id,
+                    "query_text": query.canonical_text,
+                    "run_id": run["run_id"],
+                    "collection_method": "google_trends_collection",
+                    "observation_scope": "jp_search_relative_interest_common_scale",
+                    "provenance_ref": f"{run['artifact_rel']}#{query.canonical_text}",
+                    "limitations": (
+                        f"Shared-scale Google Trends value from one compare_terms request "
+                        f"under policy {policy.get('scale_id')} ({timeframe_label} window "
+                        f"{request.get('window_id')}; anchors: {anchors}). Comparable between "
+                        "product-liquid terms only within this policy/timeframe/window; "
+                        "not comparable to standalone series, other timeframes/windows, "
+                        "or YouTube counts."
+                    ),
+                }
+            )
+        for run in selected:
+            document = run["document"]
+            submitted = (document.get("temporal_provenance") or {}).get("submitted_parameters") or {}
+            terms = [term for term in submitted.get("terms") or () if isinstance(term, str)]
+            run_index.append(
+                {
+                    "run_id": run["run_id"],
+                    "source": "google_trends",
+                    "platform": "google_trends",
+                    "study_id": STUDY_ID,
+                    "collector": "google_trends",
+                    "query_id": (document.get("query_provenance") or {}).get("query_id", ""),
+                    "query_text": (document.get("query_provenance") or {}).get("submitted_query", ""),
+                    "collection_timestamp": document.get("collection_finished_at", ""),
+                    "request_parameters": (
+                        f"geo={submitted.get('geo', '')}; timeframe={submitted.get('timeframe', '')}; "
+                        f"terms={' | '.join(terms)}"
+                    ),
+                    "observed_period_start": run["period_start"],
+                    "observed_period_end": run["period_end"],
+                    "processed_artifact": PROCESSED_OBSERVATIONS_REF,
+                    "provenance_ref": run["artifact_rel"],
+                    "publication_status": "derived_common_scale_summary",
+                }
+            )
+    return observations, run_index
 
 
 def build_platform_trends(repo_root: str | Path, output_dir: str | Path) -> dict:
@@ -324,6 +610,12 @@ def build_platform_trends(repo_root: str | Path, output_dir: str | Path) -> dict
                 "publication_status": "published_summary",
             }
         )
+
+    product_observations, product_run_index = _product_scale_observations(
+        repo_root, query_by_id
+    )
+    observations.extend(product_observations)
+    run_index.extend(product_run_index)
 
     youtube_by_compound: dict[str, list[dict]] = {}
     for run in youtube_declaration["runs"]:
@@ -423,7 +715,7 @@ def build_platform_trends(repo_root: str | Path, output_dir: str | Path) -> dict
         "schema_version": "1.0.0",
         "dataset_id": DATASET_ID,
         "generated_by": "processing.platform_trends.build_platform_trends",
-        "sources": [GT_SUMMARY, YOUTUBE_DECLARATION, QUERY_REGISTRY],
+        "sources": [GT_SUMMARY, YOUTUBE_DECLARATION, QUERY_REGISTRY, QUERY_DESIGN],
         "excluded_sources": {
             "x": "Excluded from this dataset release by owner decision on 2026-10-15. X coarse aggregates remain separate and are not part of the cross-platform release scope."
         },

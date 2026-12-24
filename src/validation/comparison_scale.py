@@ -376,6 +376,56 @@ def _check_policy(
                         "required compounds",
                     )
                 )
+            intent_id = compound_set.get("query_intent_id")
+            if intent_id is not None and (
+                not isinstance(intent_id, str) or not intent_id
+            ):
+                issues.append(
+                    _issue(
+                        "COMPARISON_COMPOUND_SET_INVALID",
+                        f"{prefix}/compound_set/query_intent_id",
+                        "query_intent_id must be a non-empty string when declared",
+                    )
+                )
+            included_queries = compound_set.get("included_query_ids")
+            if included_queries is not None and not isinstance(included_queries, list):
+                issues.append(
+                    _issue(
+                        "COMPARISON_COMPOUND_SET_INVALID",
+                        f"{prefix}/compound_set/included_query_ids",
+                        "included_query_ids must be a list when declared",
+                    )
+                )
+            for position, item in enumerate(included_queries or ()):
+                if not isinstance(item, str) or not item:
+                    issues.append(
+                        _issue(
+                            "COMPARISON_COMPOUND_SET_INVALID",
+                            f"{prefix}/compound_set/included_query_ids/{position}",
+                            "an included query is named by query_id",
+                        )
+                    )
+                    continue
+                if queries and item not in query_index:
+                    issues.append(
+                        _issue(
+                            "COMPARISON_COMPOUND_QUERY_UNREGISTERED",
+                            f"{prefix}/compound_set/included_query_ids/{position}",
+                            "included query is not registered in the query registry",
+                        )
+                    )
+                elif (
+                    isinstance(intent_id, str)
+                    and intent_id
+                    and query_index[item].get("intent_id") != intent_id
+                ):
+                    issues.append(
+                        _issue(
+                            "COMPARISON_COMPOUND_SET_INVALID",
+                            f"{prefix}/compound_set/included_query_ids/{position}",
+                            "included query does not belong to query_intent_id",
+                        )
+                    )
             excluded_compounds = compound_set.get("excluded_compound_ids")
             if excluded_compounds is not None and not isinstance(excluded_compounds, list):
                 issues.append(
@@ -1511,14 +1561,30 @@ def check_run_comparison(
 
 
 def _required_compound_queries(policy, queries):
-    """The policy's required compound queries and its recorded exclusions."""
+    """The policy's required queries and its recorded exclusions.
+
+    ``compound_set.query_intent_id`` selects the query intent the policy
+    requires (default ``compound_general``).  ``included_query_ids`` narrows
+    the policy to an explicitly declared subset, so a policy can cover the
+    recorded terms of one scale without claiming every later query.
+    """
 
     compound_set = policy.get("compound_set")
     compound_set = compound_set if isinstance(compound_set, dict) else None
+    intent_id = "compound_general"
+    included_ids = None
     excluded = []
     excluded_ids = set()
     excluded_compounds = set()
     if compound_set is not None:
+        declared_intent = compound_set.get("query_intent_id")
+        if isinstance(declared_intent, str) and declared_intent:
+            intent_id = declared_intent
+        declared_included = compound_set.get("included_query_ids")
+        if isinstance(declared_included, list):
+            included_ids = {
+                item for item in declared_included if isinstance(item, str) and item
+            }
         for item in compound_set.get("excluded_compound_ids") or ():
             if isinstance(item, dict) and isinstance(item.get("compound_id"), str):
                 excluded_compounds.add(item["compound_id"])
@@ -1541,9 +1607,11 @@ def _required_compound_queries(policy, queries):
     for query in queries or ():
         if not isinstance(query, dict):
             continue
-        if query.get("intent_id") != "compound_general":
+        if query.get("intent_id") != intent_id:
             continue
         if query.get("status") != "active":
+            continue
+        if included_ids is not None and query.get("query_id") not in included_ids:
             continue
         if query.get("query_id") in excluded_ids:
             continue

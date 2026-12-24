@@ -725,14 +725,19 @@ def test_audit_design_only_accepts_the_repository_declaration():
         design_only=True,
     )
     assert report["valid"] is True
-    assert report["policy_count"] == 3
+    assert report["policy_count"] == 5
     assert [policy["scale_id"] for policy in report["policies"]] == [
         "gt-5y-common-scale-cbd-thc",
         "gt-12m-common-scale-cbd-thc",
         "gt-3m-common-scale-cbd-thc",
+        "gt-5y-common-scale-product-liquid-cbd-thc",
+        "gt-12m-common-scale-product-liquid-cbd-thc",
     ]
     for policy in report["policies"]:
-        assert policy["anchor_terms"] == ["CBD", "THC"]
+        if "product-liquid" in policy["scale_id"]:
+            assert policy["anchor_terms"] == ["CBD リキッド", "THC リキッド"]
+        else:
+            assert policy["anchor_terms"] == ["CBD", "THC"]
 
 
 def test_pipeline_adopts_a_declared_comparison_run_and_the_audit_marks_it_compliant(

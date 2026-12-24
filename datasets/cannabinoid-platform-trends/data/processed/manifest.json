@@ -5,7 +5,8 @@
   "sources": [
     "docs/audits/gt-summary.json",
     "metadata/provenance/declarations/20261015-youtube-csv-adoption.json",
-    "metadata/queries/query-registry.json"
+    "metadata/queries/query-registry.json",
+    "datasets/cannabinoid-raw-collection/metadata/query-design.json"
   ],
   "excluded_sources": {
     "x": "Excluded from this dataset release by owner decision on 2026-10-15. X coarse aggregates remain separate and are not part of the cross-platform release scope."
@@ -17,9 +18,9 @@
     "source_run_index": "source_run_index.csv"
   },
   "row_counts": {
-    "trend_observations": 76,
+    "trend_observations": 102,
     "platform_coverage": 28,
-    "metric_dictionary": 6,
-    "source_run_index": 20
+    "metric_dictionary": 8,
+    "source_run_index": 29
   }
 }

@@ -297,8 +297,9 @@ Google Trends の系列・窓・欠測は [methodology.md](methodology.md) §2.1
 単独系列の平均と比較セット（`common-scale-*` の**共通スケール**値）は別物なので混ぜない。
 単独系列の平均は化合物間でも比べない（正規化が語ごとに違う）。比較は共通スケールでのみ行う。
 **5年の共通スケールは、アンカー CBD/THC を含む legacy setA〜D（旧窓）と、現行窓の setA〜D / THCNM anchored run が catalog にある**（[methodology.md](methodology.md) §2.1.4・§2.1.6）。
-12ヶ月の共通スケールは `common-scale-*` の各 run。**追加 15 語と 6 検索トピックには共通スケール run が無い**ので、単独系列の値を既存化合物と比較しない。
-**CBX は 2026-11-04 に、CBX + CBD + THC を 1 リクエストで測る bridge を 12ヶ月・5年とも収集した**（[methodology.md](methodology.md) §2.1.6）。bridge の値は同一 run 内の共通スケールであり、単独系列の平均から作った値ではない。単独系列のほかに、比較セット（12ヶ月 `common-scale-*`・5年 `5y-common-scale-set*`・CBX bridge）、表記事前調査、リキッド系クエリの run がある（[methodology.md](methodology.md) §2.1.4〜§2.1.6）。
+**製品語リキッド旧 13 語は 2026-12-24 に 5年・12ヶ月の共通スケールを収集した**（5年は CBD/THC + HHC リキッドの 5 セット、12ヶ月は CBD/THC リキッドの 4 セット。§2.1.4）。
+12ヶ月の共通スケールは `common-scale-*` の各 run と上記製品語セット。**旧13語以外の製品語、追加 15 語と 6 検索トピックには共通スケール run が無い**ので、単独系列の値を既存化合物や共通スケール値と比較しない。
+**CBX は 2026-11-04 に、CBX + CBD + THC を 1 リクエストで測る bridge を 12ヶ月・5年とも収集した**（[methodology.md](methodology.md) §2.1.6）。bridge の値は同一 run 内の共通スケールであり、単独系列の平均から作った値ではない。単独系列のほかに、比較セット（12ヶ月 `common-scale-*`・5年 `5y-common-scale-set*`・製品語共通スケール・CBX bridge）、表記事前調査、リキッド系クエリの run がある（[methodology.md](methodology.md) §2.1.4〜§2.1.6）。
 
 Google Trends は run ごとの相対指数（0-100）、YouTube は検索結果として返された動画件数で、**単位が異なる。両者を比較・合算しない**。
 
@@ -361,8 +362,10 @@ X (Twitter):
 |---|---|---|---|---|
 | Google Trends | 既存15語: 2026-10-02〜11-04 / 追加15語・再取得: 2026-11-10 UTC / 候補形式27 query: 2026-11-15 / 6 topic計画: 2026-12-02 | 既存15化合物のうち6 topicと追加15語の7 topicが12ヶ月catalog-adopted。候補形式9 topicと6 topic側の1 topicを合わせ、12ヶ月は23/63 topicがcatalog-adopted。別の8 topicはraw-only legacyのみ（要照合）で、系列記録のあるtopicは31/63。CBXのcanonical queryはadoptedだが、disambiguation query 2件には別個のraw-only legacy attemptがある。候補の18 queryは`NO_DATA`。2026-11-11登録6 topicは1/6 adopted（`Δ8-THCB`。他5 queryは`NO_DATA`、うち2 queryはHTTP 429の後） | 既存リキッド13語（8語が系列、5語はNO_DATA） | 12ヶ月・単独系列 |
 | Google Trends | 既存15語: 2026-10-02〜11-04 / 追加15語・再取得: 2026-11-10 UTC / 候補形式27 query: 2026-11-15 / 6 topic計画: 2026-12-02 | 既存15 + 追加15語の29 adoptedに候補形式14と6 topic 4を加え、現在47/63 adopted。候補形式の系列なしは13（HTTP 429 2・`NO_DATA` 11）；6 topicの非採用は`NO_DATA` 2 | 既存リキッド13語中12語が系列（main5の5語 + 別窓の新規7語）。THC-Oは系列なし | 5年・単独系列 |
-| Google Trends | 2026-10-02, 10-05, 10-08, 10-12 | 12ヶ月の語の部分集合 | リキッド（phase-a/b）+ `CBX リキッド` | 比較セット / 共通スケール（12ヶ月） |
+| Google Trends | 2026-10-02, 10-05, 10-08, 10-12 | 12ヶ月の語の部分集合 | リキッド（phase-a/b）+ `CBX リキッド`（legacy） | 比較セット / 共通スケール（12ヶ月） |
 | Google Trends | 2026-10-23, 11-04 | 既存 13 語（アンカー CBD/THC を含む 4 セット）+ THCNM の anchored run | なし | 5年の共通スケール（`compare_terms`） |
+| Google Trends | 2026-12-24 | —（製品語のみ） | 旧13語のリキッド（アンカー CBD/THC/HHC、5 セット） | 5年の共通スケール（`compare_terms`。§2.1.4） |
+| Google Trends | 2026-12-24 | —（製品語のみ） | 旧13語のリキッド（アンカー CBD/THC、4 セット） | 12ヶ月の共通スケール（`compare_terms`。§2.1.4） |
 | Google Trends | 2026-11-04 | CBX + アンカー CBD/THC の 3 語 | なし | CBX bridge の共通スケール（12ヶ月・5年、`compare_terms`。§2.1.6） |
 | X (Twitter) | 2026-10-02, 10-08 | CBD, THC, CBG, HHC, THCV, THC-O, THCH（7 語） | なし | 単一クエリ（`{keyword} since:2026-09-01 until:2026-10-01`）。CBD は追加 3 run（条件未記録） |
 | YouTube | 既存15化合物: 2026-10-10〜11-04 / 追加14 query: 2026-11-10 / 候補27 query: 2026-11-15 / 15 query batch: 2026-12-06 | 裸語HHC1 run（primary外） | リキッド56化合物 / 58 primary run（57/64 query。未被覆7: 候補形式の NO_VIDEOS 7。batch開始時点は48化合物 / 50 primary run / 49/64 query / 未被覆15） | 1 query/run、date/geo filterなし、maxResults500、Shorts/streams0 |
@@ -376,10 +379,11 @@ X (Twitter):
 - **CBX の Google Trends 系列**: 単独系列は 5年 `20261015T042857Z-google-trends-boundary-5y`（2021-10-10 〜 2026-10-11、262 週）と 12ヶ月 `20261015T042853Z-google-trends-boundary-12m`（2025-10-12 〜 2026-10-11、53 週）、加えて 1m・3m の boundary probe と 2026-10-01 の legacy 4 run。**run id と payload は 2026-11-04 の所有移管の前後で同一**で、観測のやり直しではない（[methodology.md](methodology.md) §2.1.6）。YouTube の CBX はこの study の own raw で、`CBX リキッド` は CBX 化合物語の系列とは別観測である。
 - **製品語のリキッドは Google Trends と YouTube で使う**。YouTube の primary は liquid-only で、未被覆と partial の内訳は「収集被覆」。裸の `HHC` 1 run は保持するが primary 外で、対の必須 run でもない。
   Google Trends の比較セットは単独系列とは別の共通スケール値であり、混ぜない。
-- **5年のリキッドは 13 語中 12 語が系列**（`20261012T064246Z-google-trends-ja-rikiddo-5y-main5` の 5 語 + 新規 8 run のうち 7 語）。
+- **5年のリキッドは 13 語中 12 語が単独系列**（`20261012T064246Z-google-trends-ja-rikiddo-5y-main5` の 5 語 + 新規 8 run のうち 7 語）。
   新規 8 run は main5 と窓が異なる別観測であり（main5 は 2021-10-10 〜 2026-10-11、新規は 2021-10-17 〜 2026-10-18）、単独系列の値をまたいで比較しない。
-  THC-O リキッドは 5年でも系列なし（`NO_DATA`）。12ヶ月が no data でも 5年は取れることがある（HHC リキッドがその例）。
-- **12ヶ月のリキッドは 13 語照会して 8 語が系列、5 語（HHC / CRDH / CRDP / THC-O / THCV リキッド）は no data**。
+  THC-O リキッドは 5年でも単独系列なし（`NO_DATA`）。12ヶ月が no data でも 5年は取れることがある（HHC リキッドがその例）。
+- **12ヶ月のリキッドは 13 語照会して 8 語が単独系列、5 語（HHC / CRDH / CRDP / THC-O / THCV リキッド）は no data**。
+- **製品語の共通スケール（2026-12-24）は単独系列とは別に、旧 13 語すべてを 5年（5 セット）・12ヶ月（4 セット）で測定した**。値と制約は [methodology.md](methodology.md) §2.1.4、処理層は `common_scale_relative_interest_mean_5y` / `_12m`。単独系列の平均と混ぜない。
 - **X は化合物語だけ**（製品語なし）。
 
 ### YouTube の収集と追跡

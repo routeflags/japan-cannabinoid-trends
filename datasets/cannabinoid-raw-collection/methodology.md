@@ -357,6 +357,33 @@ CBX を化合物集合に含めるかと、CBX の Google Trends raw をどち�
 - 平均が 0 の語（THCV・CRDH・CRDP・H4CBH・HHBD・THC-O）は、262 週のうち非ゼロがごく少ない語である。0 観測ではない。
 - **追加 15 語には共通スケール（`compare_terms`）run が無い**。追加語の単独系列の値を、既存の共通スケール値や他化合物の単独系列と比較しない。比較が必要な場合は、アンカー CBD/THC を含む別 plan を §2.1.6 のポリシーで収集する。
 
+#### 製品語リキッドの共通スケール（2026-12-24、`ISS-20261024-GT-012`）
+
+リキッド製品語のうち旧 13 化合物の 13 語（`CBD リキッド` 〜 `CRDH リキッド`）を対象に、5年・12ヶ月の共通スケールを収集した。オイルは対象外、2026-11-11/15 に登録した liquid 48 本もこの cycle の対象外である。対象は `query-design.json` の `compound_set.included_query_ids` に明示した active `product_liquid` 13 query で、`query_intent_id = product_liquid` により required 集合を導出する。
+
+- **5年（`gt-5y-common-scale-product-liquid-cbd-thc`、窓 `2021-12-19_2026-12-20`、262 週）**: ポリシーのアンカー `CBD リキッド` / `THC リキッド` に加え、全セット共通の co-anchor `HHC リキッド` を各 plan で宣言した 5 セット。初回の 4 セット（`20261224T081152Z-...-5y-setA` 等）では `HHC リキッド` が 2022-03-06 に 100 となり、HHC を含む setB の CBD/THC アンカー（26 / 4）が HHC を含まない他セット（34 / 6）と一致しなかった。この 4 run は raw に保持し、現行の被覆・処理層には使わない。5 セットの平均（共通スケール）は CBD 26 / THC 4 / HHC 3、CBG 0・CBN 1・THCV 0・THC-O 0・THCH 3・H4CBH 0・HHBD 0・HHCH 1・CRDP 0・CRDH 0。
+
+| セット | run（`data/raw/google_trends/`） | 語 |
+|---|---|---|
+| A | `20261224T081556Z-google-trends-product-liquid-5y-hhc-setA` | CBD リキッド, THC リキッド, HHC リキッド, CBG リキッド, CBN リキッド |
+| B | `20261224T081605Z-google-trends-product-liquid-5y-hhc-setB` | CBD リキッド, THC リキッド, HHC リキッド, THCV リキッド, THC-O リキッド |
+| C | `20261224T081613Z-google-trends-product-liquid-5y-hhc-setC` | CBD リキッド, THC リキッド, HHC リキッド, THCH リキッド, H4CBH リキッド |
+| D | `20261224T081621Z-google-trends-product-liquid-5y-hhc-setD` | CBD リキッド, THC リキッド, HHC リキッド, HHBD リキッド, HHCH リキッド |
+| E | `20261224T081629Z-google-trends-product-liquid-5y-hhc-setE` | CBD リキッド, THC リキッド, HHC リキッド, CRDP リキッド, CRDH リキッド |
+
+- **12ヶ月（`gt-12m-common-scale-product-liquid-cbd-thc`、窓 `2025-12-21_2026-12-20`、53 週）**: アンカー `CBD リキッド` / `THC リキッド` の 4 セット。平均（共通スケール）は CBD 53 / THC 1 / CBN 1、他の語は 0。
+
+| セット | run（`data/raw/google_trends/`） | 語 |
+|---|---|---|
+| A | `20261224T081227Z-google-trends-product-liquid-12m-setA` | CBD リキッド, THC リキッド, CBG リキッド, CBN リキッド |
+| B | `20261224T081235Z-google-trends-product-liquid-12m-setB` | CBD リキッド, THC リキッド, HHC リキッド, THCV リキッド, THC-O リキッド |
+| C | `20261224T081243Z-google-trends-product-liquid-12m-setC` | CBD リキッド, THC リキッド, THCH リキッド, H4CBH リキッド, HHBD リキッド |
+| D | `20261224T081251Z-google-trends-product-liquid-12m-setD` | CBD リキッド, THC リキッド, HHCH リキッド, CRDP リキッド, CRDH リキッド |
+
+- **アンカー検証**: 12ヶ月は CBD リキッド・THC リキッドの週次系列が 4 セットで完全一致した。5年は CBD リキッド・HHC リキッドが 5 セットで完全一致し、THC リキッドは 261/262 週で一致した（D/E の最終週のみ 2 対 1。Google Trends の整数丸めによる非決定性で、平均は全セット 4 で一致）。この差は選別・補正せず、非決定性として記録する。
+- **旧 12ヶ月製品語セット（JA1〜JA4、アンカー `CBX リキッド` / `CBD リキッド`、2026-10-12）は legacy** として保持し、現行 12ヶ月セットと直接比較しない。5年と 12ヶ月も別の共通スケールであり、相互に比較しない。
+- **処理層**: `cannabinoid-platform-trends` の `trend_observations.csv` には、上記の現行 run の `average_interest` だけを `common_scale_relative_interest_mean_5y` / `common_scale_relative_interest_mean_12m` として載せる。単独系列、他 timeframe、YouTube の値と混ぜない。
+
 ### 2.1.5 表記ゆれ（THCO / THCO リキッド）の別観測
 
 THC-O の canonical text は変えず、表記ゆれを `metadata/queries/query-variants.json`
@@ -419,9 +446,17 @@ Google Trendsの単独系列は各語のピーク=100に正規化されるため
   `thc-general-ja`、anchor term `CBD` / `THC`、request `compare_terms` /
   `geo=JP` / `locale=ja` / `today 5-y`、window `2021-10-31_2026-11-08`（owner 決定 B）。
   旧窓 `2021-10-17_2026-10-18` の setA〜D は legacy として残し、現行窓の被覆に数えない。
+- 製品語用ポリシー `gt-5y-common-scale-product-liquid-cbd-thc` と
+  `gt-12m-common-scale-product-liquid-cbd-thc`（2026-12-24、owner 決定）は、
+  anchor を `CBD リキッド` / `THC リキッド`、`compound_set.query_intent_id =
+  product_liquid`、`included_query_ids` で旧 13 語に限定する。5年は観測最大語
+  `HHC リキッド` を全 plan の共通 co-anchor に含める。監査は両ポリシーとも
+  required 13 / missing 0 を報告する。
 - 必須化合物集合は `metadata/queries/query-registry.json` の active
   `compound_general` クエリを権威とする。化合物を追加すれば自動的に必須になる。
-  除外は `excluded_compound_ids` に理由付きで宣言する。
+  除外は `excluded_compound_ids` に理由付きで宣言する。`query_intent_id` と
+  `included_query_ids` を宣言するポリシーは、その intent と選択 query を required
+  集合とする。
 - **収集前**: `make gate-plan PLAN=<plan>` は、`common_scale` で両アンカーが
   同一要求に無い場合、geo / timeframe / window / locale がポリシーと一致しない
   場合、宣言のない複数語 plan の場合に停止する。単独系列 plan は許可するが
