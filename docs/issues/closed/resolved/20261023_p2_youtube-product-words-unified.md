@@ -2,7 +2,7 @@
 
 **ID:** ISS-20261023-YT-011  
 **優先度:** P2 (Medium)  
-**ステータス:** OPEN  
+**ステータス:** RESOLVED (2026-12-24) — 現行の liquid-only primary 設計で旧 13 化合物の `<term> リキッド` は 13/13 coverage complete。2026-10-02 のオイル 2 run は API 接続試験であり `youtube_export.py` の `EXCLUSION_REASONS` で除外済み。  
 **対象:** `datasets/cannabinoid-raw-collection/data/processed/youtube_runs.csv`,
 `README.md` のキーワード表, `methodology.md` §2.3・§6  
 **GitHub:** [#7](https://github.com/routeflags/japan-cannabinoid-trends/issues/7)

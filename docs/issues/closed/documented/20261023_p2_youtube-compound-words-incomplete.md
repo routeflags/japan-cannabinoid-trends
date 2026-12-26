@@ -2,7 +2,7 @@
 
 **ID:** ISS-20261023-YT-010  
 **優先度:** P2 (Medium)  
-**ステータス:** OPEN  
+**ステータス:** DOCUMENTED (2026-12-24) — owner 決定 `y` により現行の liquid-only primary 設計へ置換（supersede）して close。裸の化合物語 8 語は追加せず、対応する liquid primary query はすべて coverage complete。2026-10-08 の既存 raw 9 run の扱いは #10 に残す。  
 **対象:** `datasets/cannabinoid-raw-collection/data/processed/youtube_runs.csv`,
 `youtube_videos.csv`, `methodology.md` §2.3  
 **GitHub:** [#6](https://github.com/routeflags/japan-cannabinoid-trends/issues/6)
