@@ -259,6 +259,13 @@ study の `datasets/<study>/metadata/query-design.json` の `comparison_scales` 
 plan は `comparison` ブロックで `policy_id` / anchor query ids / anchor terms / locale を
 宣言する。宣言のない複数語 plan は共通スケール比較として扱わない。
 
+製品語リキッド用には `gt-5y-common-scale-product-liquid-cbd-thc` と
+`gt-12m-common-scale-product-liquid-cbd-thc` を宣言する（2026-12-24、owner 決定）。
+anchor は `CBD リキッド` / `THC リキッド`、`compound_set.query_intent_id = product_liquid`
+と `included_query_ids` で旧 13 語に限定する。5年は観測最大語 `HHC リキッド` を
+全 plan の共通 co-anchor に含める。監査は両ポリシーとも required 13 / missing 0 を
+報告する。
+
 ### 8.3 ゲートと監査
 
 | 段階 | コマンド | 規則 |
@@ -288,8 +295,9 @@ plan は `comparison` ブロックで `policy_id` / anchor query ids / anchor te
   2 つで、どちらかを採用すれば THCNM の被覆は `complete` になる（他 13 化合物は
   別 run の採用が必要）。
 - 12ヶ月の legacy comparison sets（`common-scale-expansion` の setB/setD、
-  `common-scale-missing`、製品語セット）は 5年ポリシーの範囲外
+  `common-scale-missing`、旧製品語セット）は 5年ポリシーの範囲外
   (`legacy_out_of_scope`) だが、anchor 欠落は `legacy_missing_anchor_sets` に残る。
-  12ヶ月を同じ規則で扱うには別の `comparison_scales` ポリシーが必要である。
+  製品語リキッド旧 13 語は `gt-5y-common-scale-product-liquid-cbd-thc` /
+  `gt-12m-common-scale-product-liquid-cbd-thc` で収集済み（methodology §2.1.4）。
 - この規則は §1 の `exact` と独立である。共通スケールであることは、境界が暦日一致
   したことを主張しない（`exact_window_match=false` は limitations に残る）。

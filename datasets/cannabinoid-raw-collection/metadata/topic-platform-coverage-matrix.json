@@ -2084,10 +2084,26 @@
       "source_id": "google-trends",
       "attribute_id": "google-trends-5y",
       "design_state": "in_scope",
-      "progress_state": "unperformed",
+      "progress_state": "covered",
       "query_id": "cbx-cannabinoid-ja",
-      "attempts": [],
+      "attempts": [
+        {
+          "source_study_id": "cannabinoid-raw-collection",
+          "run_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y",
+          "source_outcome": "unknown",
+          "adoption_state": "adopted",
+          "source_status_raw": "success",
+          "study_relation": "current_study",
+          "design_match": "matches",
+          "window_id": "2021-12-19_2026-12-20",
+          "observation_unit": "weekly-relative-index",
+          "retention_state": "git_tracked",
+          "evidence_ref": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/run_metadata.json"
+        }
+      ],
       "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/metadata/data-catalog.json",
         "datasets/cannabinoid-raw-collection/methodology.md",
         "datasets/cannabinoid-raw-collection/methodology.md#L44",
         "metadata/queries/query-registry.json"
@@ -2098,10 +2114,26 @@
       "source_id": "google-trends",
       "attribute_id": "google-trends-5y",
       "design_state": "in_scope",
-      "progress_state": "unperformed",
+      "progress_state": "covered",
       "query_id": "cbx-cannabis-ja",
-      "attempts": [],
+      "attempts": [
+        {
+          "source_study_id": "cannabinoid-raw-collection",
+          "run_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y",
+          "source_outcome": "unknown",
+          "adoption_state": "adopted",
+          "source_status_raw": "success",
+          "study_relation": "current_study",
+          "design_match": "matches",
+          "window_id": "2021-12-19_2026-12-20",
+          "observation_unit": "weekly-relative-index",
+          "retention_state": "git_tracked",
+          "evidence_ref": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/run_metadata.json"
+        }
+      ],
       "evidence_refs": [
+        "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/run_metadata.json",
+        "datasets/cannabinoid-raw-collection/metadata/data-catalog.json",
         "datasets/cannabinoid-raw-collection/methodology.md",
         "datasets/cannabinoid-raw-collection/methodology.md#L44",
         "metadata/queries/query-registry.json"

@@ -25,6 +25,7 @@ EXPECTED_COVERAGE = {
     "coverage-manifest-v1": "test_coverage.py",
     "topic-platform-coverage-v1": "test_topic_platform_coverage.py",
     "topic-platform-coverage-matrix-v1": "test_topic_platform_coverage.py",
+    "coverage-expansion-cycle-v1": "test_coverage_expansion_cycle.py",
     "artifact-manifest-v1": "test_artifact_manifest.py",
     "artifact-registry-v1": "test_artifact_registry.py",
     "transformation-v1": "test_transformation.py",

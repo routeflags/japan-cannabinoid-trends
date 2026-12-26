@@ -1,0 +1,48 @@
+{
+  "plan_id": "gt-5y-common-scale-product-hhc-setC",
+  "study_id": "cannabinoid-raw-collection",
+  "source_id": "google-trends",
+  "collector_id": "google-trends-mcp",
+  "query_id": "comparison-liquid-hhc-setC",
+  "query": {
+    "terms": [
+      "CBD リキッド",
+      "THC リキッド",
+      "HHC リキッド",
+      "THCH リキッド",
+      "H4CBH リキッド"
+    ],
+    "geo": "JP",
+    "timeframe": "today 5-y",
+    "compound_id": "compound_cbd",
+    "text": "CBD リキッド vs THC リキッド vs HHC リキッド vs THCH リキッド vs H4CBH リキッド"
+  },
+  "comparison": {
+    "comparison_scale": "common_scale",
+    "policy_id": "gt-5y-common-scale-product-liquid-cbd-thc",
+    "anchor_query_ids": [
+      "cbd-liquid-ja",
+      "thc-liquid-ja",
+      "hhc-liquid-ja"
+    ],
+    "anchor_terms": [
+      "CBD リキッド",
+      "THC リキッド",
+      "HHC リキッド"
+    ],
+    "locale": "ja"
+  },
+  "required_capabilities": [
+    "geo_filter",
+    "relative_date_range"
+  ],
+  "window": {
+    "window_id": "2021-12-19_2026-12-20",
+    "start": "2021-12-19T00:00:00Z",
+    "end_exclusive": "2026-12-20T00:00:00Z",
+    "granularity": "week",
+    "week_start": "sunday",
+    "timezone": "Asia/Tokyo"
+  },
+  "purpose": "製品語リキッド旧13語の5年共通スケール（owner 決定 2026-12-24、ISS-20261024-GT-012）。初回4セットでは HHC リキッドの2022年スパイクが共通スケールの最大値（100）となり、HHC を含む setB の CBD/THC アンカーが他セットと一致しなかった。そこで全セットに共通項 HHC リキッドを含め、CBD リキッド・THC リキッドに加える第3のアンカーとして宣言する（HHC は5年で尺度の最大語）。geo JP・locale ja・today 5-y で測る。"
+}

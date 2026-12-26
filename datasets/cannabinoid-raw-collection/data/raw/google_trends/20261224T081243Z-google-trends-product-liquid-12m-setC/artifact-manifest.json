@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20261224T081243Z-google-trends-product-liquid-12m-setC",
+  "artifacts": [
+    {
+      "artifact_id": "20261224T081243Z-google-trends-product-liquid-12m-setC-payload-json",
+      "path": "payload.json",
+      "artifact_type": "raw_response",
+      "format": "json",
+      "schema_id": "google-trends-mcp-tool-result-v1",
+      "byte_length": 2672,
+      "sha256": "9234aa5a91f8f2764b25b13922153e88140405ebfb9a04d41f460c41d5462176",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 53
+    },
+    {
+      "artifact_id": "20261224T081243Z-google-trends-product-liquid-12m-setC-comparison-cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド-json",
+      "path": "comparison_cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド.json",
+      "artifact_type": "comparison",
+      "format": "json",
+      "schema_id": "google-trends-comparison-v1",
+      "byte_length": 10489,
+      "sha256": "c84ce1bccccb6c8d266703ec576aebbe1b9d5a433c0fbe9ddbc1f42c0981913f",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 53,
+      "derived_from": [
+        "20261224T081243Z-google-trends-product-liquid-12m-setC-payload-json"
+      ]
+    }
+  ]
+}

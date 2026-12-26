@@ -3,10 +3,10 @@
   "profile": "g3_temporal_inventory",
   "spec": "docs/plans/20261013c.md §15 (local plan; not tracked)",
   "target_glob": "datasets/**/run_metadata.json",
-  "count": 125,
+  "count": 140,
   "raw_modified": false,
   "classification_summary": {
-    "verified": 96,
+    "verified": 111,
     "inferred": 29,
     "unknown": 0,
     "ambiguous": 0
@@ -3427,6 +3427,381 @@
       "observed_bounds": {
         "start": "2021-12-05T00:00:00Z",
         "end_exclusive": "2026-12-06T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y/run_metadata.json",
+      "sha256": "fd8781d8397d65fe283db00744516b257ad0666b2cefdbabb1e05e04cc6154db",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "records_cbx-カンナビノイド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-22T13:47:39.618601Z",
+        "source": "records_cbx-カンナビノイド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261222T134746Z-google-trends-cbx-cannabis-ja-5y/run_metadata.json",
+      "sha256": "3f5a67dc929ea8df8148f726fbe5fff681a19d4e60f252bc1b081a67972cd6fa",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "records_cbx-大麻.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-22T13:47:46.763074Z",
+        "source": "records_cbx-大麻.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081152Z-google-trends-product-liquid-5y-setA",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081152Z-google-trends-product-liquid-5y-setA/run_metadata.json",
+      "sha256": "bfbaa2bc845e1cd6753f1b0519388695fefae1e0a90f9edeeae7b209c6eccc4c",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-cbg-リキッド-cbn-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:11:54.131317Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-cbg-リキッド-cbn-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081201Z-google-trends-product-liquid-5y-setB",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081201Z-google-trends-product-liquid-5y-setB/run_metadata.json",
+      "sha256": "3f59f40a00f4549e97fa8040cdc8353ab2dc86f0f5f862533d7d1170353cdadb",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:02.626059Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081210Z-google-trends-product-liquid-5y-setC",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081210Z-google-trends-product-liquid-5y-setC/run_metadata.json",
+      "sha256": "69aae79f071f2e2d8932a35d943b66d355949004f8aec02caea205623be6314f",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:11.095344Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081218Z-google-trends-product-liquid-5y-setD",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081218Z-google-trends-product-liquid-5y-setD/run_metadata.json",
+      "sha256": "aa8b41edcb1924fe88b95caf85605f3ed54ad42c0b6507b6b959ac24aa290712",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhch-リキッド-crdp-リキッド-crdh-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:19.489290Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhch-リキッド-crdp-リキッド-crdh-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081227Z-google-trends-product-liquid-12m-setA",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081227Z-google-trends-product-liquid-12m-setA/run_metadata.json",
+      "sha256": "167d2eabeabccaeb507ac21f309f27dc966ef43e063ff062beb57a04af411b2d",
+      "timeframes": [
+        {
+          "value": "today 12-m",
+          "source": "comparison_cbd-リキッド-thc-リキッド-cbg-リキッド-cbn-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:28.042703Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-cbg-リキッド-cbn-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2025-12-21T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081235Z-google-trends-product-liquid-12m-setB",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081235Z-google-trends-product-liquid-12m-setB/run_metadata.json",
+      "sha256": "dbe3521b0b6219a69be55952cbfe71e1c7d137d7ad6f7ce7490a4618986ea657",
+      "timeframes": [
+        {
+          "value": "today 12-m",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:36.116182Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2025-12-21T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081243Z-google-trends-product-liquid-12m-setC",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081243Z-google-trends-product-liquid-12m-setC/run_metadata.json",
+      "sha256": "2fde1ec3c76b7569fdce6d2b1cba002ade69831339892d96475007beca7ab89c",
+      "timeframes": [
+        {
+          "value": "today 12-m",
+          "source": "comparison_cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:44.212813Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-thch-リキッド-h4cbh-リキッド-hhbd-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2025-12-21T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081251Z-google-trends-product-liquid-12m-setD",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081251Z-google-trends-product-liquid-12m-setD/run_metadata.json",
+      "sha256": "6731900e083bd51218e99f453f11ac74d6b6d8d45a85c4076368f15f95383179",
+      "timeframes": [
+        {
+          "value": "today 12-m",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhch-リキッド-crdp-リキッド-crdh-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:12:52.711328Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhch-リキッド-crdp-リキッド-crdh-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2025-12-21T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081556Z-google-trends-product-liquid-5y-hhc-setA",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081556Z-google-trends-product-liquid-5y-hhc-setA/run_metadata.json",
+      "sha256": "c8281accddd48cff824372a36caabfd7ef6725ccfbc56a509fa819dd540f3c5f",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-cbg-リキッド-cbn-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:15:57.530117Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-cbg-リキッド-cbn-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081605Z-google-trends-product-liquid-5y-hhc-setB",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081605Z-google-trends-product-liquid-5y-hhc-setB/run_metadata.json",
+      "sha256": "fd1177ffdac5432b345a420b609aaf43e7838d6dcff7d1302ee4c9729013afa7",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:16:05.942744Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thcv-リキッド-thc-o-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081613Z-google-trends-product-liquid-5y-hhc-setC",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081613Z-google-trends-product-liquid-5y-hhc-setC/run_metadata.json",
+      "sha256": "016721b17a59cf4ca2fded6669773a8066bc84aef4c9a1ff78a78cc3c5525aa9",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thch-リキッド-h4cbh-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:16:14.213803Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-thch-リキッド-h4cbh-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081621Z-google-trends-product-liquid-5y-hhc-setD",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081621Z-google-trends-product-liquid-5y-hhc-setD/run_metadata.json",
+      "sha256": "59a5bea6db28872686f81acf5204b6ed7e414e21f5ac6f7bac587cccbd8f9b3f",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-hhbd-リキッド-hhch-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:16:22.644721Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-hhbd-リキッド-hhch-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
+        "basis": "bucket_labels"
+      },
+      "pagination": true,
+      "completeness_evidence": [],
+      "classification": "verified",
+      "resolved_absolute_window": null,
+      "resolution_note": "not derived: conversion of legacy relative periods into absolute windows is prohibited (P1, c.md §15)"
+    },
+    {
+      "run_id": "20261224T081629Z-google-trends-product-liquid-5y-hhc-setE",
+      "path": "datasets/cannabinoid-raw-collection/data/raw/google_trends/20261224T081629Z-google-trends-product-liquid-5y-hhc-setE/run_metadata.json",
+      "sha256": "d1d32349489b11ef962500cba70fe612626a5a88dd9a9a8a74fd767489d3a806",
+      "timeframes": [
+        {
+          "value": "today 5-y",
+          "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-crdp-リキッド-crdh-リキッド.json"
+        }
+      ],
+      "reference": {
+        "value": "2026-12-24T08:16:30.764794Z",
+        "source": "comparison_cbd-リキッド-thc-リキッド-hhc-リキッド-crdp-リキッド-crdh-リキッド.json"
+      },
+      "observed_bounds": {
+        "start": "2021-12-19T00:00:00Z",
+        "end_exclusive": "2026-12-27T00:00:00Z",
         "basis": "bucket_labels"
       },
       "pagination": true,

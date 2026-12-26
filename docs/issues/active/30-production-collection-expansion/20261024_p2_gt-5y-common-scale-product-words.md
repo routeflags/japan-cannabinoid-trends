@@ -77,10 +77,22 @@ grep '^gt-' datasets/cannabinoid-platform-trends/data/processed/trend_observatio
 - 計画書は `metadata/plans/gt-5y-common-scale-set{A..D}.json` と同じ形式で用意する（既存 4 本の `terms` / `geo` / `timeframe` / `window_id` を写す）。
 - 受け入れ検証は `ISS-20261023-GT-009` と同じ形にする: アンカー（`CBD リキッド`）の平均と週次系列が 4 セットで一致し、各セットの語が共通スケールに載ること。
 
+## 決定（2026-12-24、owner）
+
+- D1=2: アンカーは `CBD リキッド` + `THC リキッド`。D2: オイルは打たない。D3: 12ヶ月の製品語セットも同じアンカーで測り直す。D4: 処理層には共通スケール値のみ載せる。対象は旧 13 語、窓は収集時点の現行 Sunday 窓（5年 `2021-12-19_2026-12-20`、12ヶ月 `2025-12-21_2026-12-20`）。64 active `product_liquid` 全体は別 cycle。
+
+## 結果（2026-12-24）
+
+- 5年は初回 4 セットで `HHC リキッド` の 2022-03-06 スパイクが最大値 100 となり、HHC を含む setB の CBD/THC アンカーが他セット（34 / 6）と一致しなかった（26 / 4）。この 4 run は raw に保持し、現行被覆・処理層には使わない。全セットに `HHC リキッド` を co-anchor として含めた 5 セット（setA〜E）を収集し、CBD・HHC の週次系列は完全一致、THC は 261/262 週一致（最終週の整数丸め差のみ、平均は全セット 4）を確認した。
+- 12ヶ月はアンカー `CBD リキッド` / `THC リキッド` の 4 セット（setA〜D）を収集し、両アンカーの週次系列が完全一致した。
+- `methodology.md` §2.1.4・§2.1.6、`README.md` を更新。`query-design.json` に製品語用 comparison policy 2 件（`query_intent_id = product_liquid`、`included_query_ids` 13 語）を追加。
+- `src/processing/platform_trends.py` に共通スケール平均（`common_scale_relative_interest_mean_5y` / `_12m`）を追加し、`metric_dictionary.csv`・`trend_observations.csv`・`source_run_index.csv` を再生成した。
+- `metadata/data-catalog.json` と監査スナップショットを再生成した。
+
 ## 完了条件
 
-- [ ] 方針の決定（owner、D1〜D4）
-- [ ] 選んだ構成の収集と、アンカー週次一致の独立検証
-- [ ] `README.md` のキーワード表と `methodology.md` §2.1.4 が実データと一致している（打たない選択なら「5年の製品語比較は不可」の明記）
-- [ ] 処理層に載せる場合の `src/processing/platform_trends.py` と `metric_dictionary.csv` の更新
-- [ ] 監査スナップショットの再生成
+- [x] 方針の決定（owner、D1〜D4）
+- [x] 選んだ構成の収集と、アンカー週次一致の独立検証
+- [x] `README.md` のキーワード表と `methodology.md` §2.1.4 が実データと一致している（打たない選択なら「5年の製品語比較は不可」の明記）
+- [x] 処理層に載せる場合の `src/processing/platform_trends.py` と `metric_dictionary.csv` の更新
+- [x] 監査スナップショットの再生成

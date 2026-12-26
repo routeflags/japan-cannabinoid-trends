@@ -674,6 +674,70 @@
       "status": "active"
     },
     {
+      "query_id": "comparison-liquid-setA",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs CBG リキッド vs CBN リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-setB",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHC リキッド vs THCV リキッド vs THC-O リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-setC",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs THCH リキッド vs H4CBH リキッド vs HHBD リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-setD",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHCH リキッド vs CRDP リキッド vs CRDH リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-hhc-setA",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHC リキッド vs CBG リキッド vs CBN リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-hhc-setC",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHC リキッド vs THCH リキッド vs H4CBH リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-hhc-setD",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHC リキッド vs HHBD リキッド vs HHCH リキッド",
+      "status": "active"
+    },
+    {
+      "query_id": "comparison-liquid-hhc-setE",
+      "compound_id": "compound_cbd",
+      "intent_id": "other",
+      "language": "ja",
+      "canonical_text": "CBD リキッド vs THC リキッド vs HHC リキッド vs CRDP リキッド vs CRDH リキッド",
+      "status": "active"
+    },
+    {
       "query_id": "delta8-thcp-general-ja",
       "compound_id": "compound_delta8_thcp",
       "intent_id": "compound_general",

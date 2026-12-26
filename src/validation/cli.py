@@ -42,6 +42,10 @@ Commands
                         build the derived topic × platform coverage matrix
                         snapshot from committed metadata only (no raw
                         payload reads)
+- ``build-coverage-expansion-cycle``
+                        build the derived coverage-expansion cycle
+                        disposition plan from committed metadata only (no
+                        raw payload reads)
 - ``contract-ledger``     the derived inventory of every declared contract
 - ``audit-publication``   the publication contract (record-only; see the module)
 - ``gate-publication``    record-only G6 §10 publication eligibility gate
@@ -121,6 +125,10 @@ from validation.raw_completeness import (
 from validation.raw_retention import build_retention_report
 from validation.snapshot_guard import postflight as snapshot_postflight
 from validation.snapshot_guard import preflight as snapshot_preflight
+from validation.coverage_expansion import (
+    DEFAULT_CYCLE_ID as COVERAGE_CYCLE_DEFAULT_ID,
+    build_coverage_expansion_cycle,
+)
 from validation.topic_coverage import (
     DEFAULT_AS_OF_DATE,
     STUDY_ID as COVERAGE_STUDY_ID,
@@ -1373,6 +1381,51 @@ def cmd_build_topic_coverage(args) -> int:
         + " ".join(
             f"{state}={progress_counts[state]}"
             for state in sorted(progress_counts)
+        )
+    )
+    return EXIT_OK
+
+
+def cmd_build_coverage_expansion_cycle(args) -> int:
+    """Build the metadata-derived coverage-expansion cycle disposition plan."""
+    try:
+        cycle = build_coverage_expansion_cycle(
+            args.repo_root,
+            study_id=args.study,
+            cycle_id=args.cycle_id,
+            as_of_date=args.as_of_date,
+        )
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        _err(
+            f"coverage expansion cycle build failed: "
+            f"{error.__class__.__name__}: {error}"
+        )
+        return EXIT_CONFIG
+
+    if args.output:
+        try:
+            _write_output(args.output, cycle)
+        except OSError as error:
+            _err(
+                f"cannot write coverage expansion cycle: {args.output} "
+                f"({error.__class__.__name__})"
+            )
+            return EXIT_IO
+    elif args.format == "json":
+        print(dump_json(cycle), end="")
+
+    summary = cycle["summary"]
+    baseline = cycle["baseline"]
+    _err(
+        f"coverage expansion cycle: study={cycle['study_id']} "
+        f"cycle_id={cycle['cycle_id']} as_of_date={cycle['as_of_date']} "
+        f"cells={baseline['cell_count']} gap_cells={baseline['gap_cell_count']} "
+        f"dispositions={len(cycle['dispositions'])} "
+        + " ".join(
+            f"{state}={count}"
+            for state, count in sorted(
+                summary["planning_state_counts"].items()
+            )
         )
     )
     return EXIT_OK
@@ -2928,6 +2981,29 @@ def build_parser() -> argparse.ArgumentParser:
         "--format", choices=("text", "json"), default="text"
     )
     build_topic_coverage.set_defaults(handler=cmd_build_topic_coverage)
+
+    build_coverage_cycle = sub.add_parser(
+        "build-coverage-expansion-cycle",
+        help=(
+            "build the derived coverage-expansion cycle disposition plan "
+            "from committed metadata only (no raw payload reads)"
+        ),
+    )
+    build_coverage_cycle.add_argument("--repo-root", default=".")
+    build_coverage_cycle.add_argument("--study", default=COVERAGE_STUDY_ID)
+    build_coverage_cycle.add_argument(
+        "--cycle-id", default=COVERAGE_CYCLE_DEFAULT_ID
+    )
+    build_coverage_cycle.add_argument(
+        "--as-of-date", default=DEFAULT_AS_OF_DATE
+    )
+    build_coverage_cycle.add_argument("--output", default=None)
+    build_coverage_cycle.add_argument(
+        "--format", choices=("text", "json"), default="text"
+    )
+    build_coverage_cycle.set_defaults(
+        handler=cmd_build_coverage_expansion_cycle
+    )
 
     comparison_scale = sub.add_parser(
         "audit-comparison-scale",

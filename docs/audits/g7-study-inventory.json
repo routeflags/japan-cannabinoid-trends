@@ -41,8 +41,8 @@
       "research_questions_quoted": [
         "日本におけるカンナビノイド成分へのオンライン関心は、どのように推移しているか？"
       ],
-      "run_count": 125,
-      "catalog_entry_count": 214,
+      "run_count": 140,
+      "catalog_entry_count": 244,
       "layout": [
         "README.md",
         "analysis",
@@ -50,9 +50,9 @@
         "metadata",
         "methodology.md"
       ],
-      "data_file_count": 490,
+      "data_file_count": 550,
       "has_data_raw": true,
-      "data_raw_file_count": 484,
+      "data_raw_file_count": 544,
       "sources": [
         "google-trends",
         "google-trends-mcp"
@@ -133,6 +133,8 @@
         "cbn-liquid-ja",
         "cbnd-general-ja",
         "cbp-general-ja",
+        "cbx-cannabinoid-ja",
+        "cbx-cannabis-ja",
         "cbx-general-ja",
         "cbx-liquid-ja",
         "comparison-5y-current-setD",
@@ -142,6 +144,14 @@
         "comparison-5y-setD",
         "comparison-5y-thcnm",
         "comparison-cbx-bridge",
+        "comparison-liquid-hhc-setA",
+        "comparison-liquid-hhc-setC",
+        "comparison-liquid-hhc-setD",
+        "comparison-liquid-hhc-setE",
+        "comparison-liquid-setA",
+        "comparison-liquid-setB",
+        "comparison-liquid-setC",
+        "comparison-liquid-setD",
         "comparison-thcnm-anchored",
         "crdh-general-ja",
         "crdh-liquid-ja",
@@ -202,11 +212,13 @@
         "2021-10-31_2026-11-08",
         "2021-11-07_2026-11-15",
         "2021-12-05_2026-11-29",
+        "2021-12-19_2026-12-20",
         "2025-10-15T04:28:53Z_2026-10-15T04:28:53Z",
         "2025-10-19_2026-10-18",
         "2025-11-02_2026-11-08",
         "2025-11-09_2026-11-15",
         "2025-11-30_2026-11-29",
+        "2025-12-21_2026-12-20",
         "2026-07-17T04:28:49Z_2026-10-15T04:28:49Z",
         "2026-08-06_2026-11-04",
         "2026-09-15T04:28:45Z_2026-10-15T04:28:45Z"
@@ -536,9 +548,9 @@
       ]
     }
   ],
-  "raw_file_count": 486,
+  "raw_file_count": 546,
   "raw_modified": false,
-  "raw_combined_sha256": "a362b8228e548c3b1961c018ada8be433f7f1d3b8e5b1faa41acecea40376923",
+  "raw_combined_sha256": "8983c06310b2aec8483a8aca5f27f6979503bc6e1bec673f8895bf291c486454",
   "note": "non-destructive: study boundaries intact, raw and old metadata only read"
 }
 

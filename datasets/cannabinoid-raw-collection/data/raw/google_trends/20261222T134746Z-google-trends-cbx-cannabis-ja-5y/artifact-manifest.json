@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y",
+  "artifacts": [
+    {
+      "artifact_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-payload-json",
+      "path": "payload.json",
+      "artifact_type": "raw_response",
+      "format": "json",
+      "schema_id": "google-trends-mcp-tool-result-v1",
+      "byte_length": 7573,
+      "sha256": "306557b6e750fe2e0dc369ad230171791ead14a4ecc8b9cf1c1026a38ed56475",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 262
+    },
+    {
+      "artifact_id": "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-records-cbx-大麻-json",
+      "path": "records_cbx-大麻.json",
+      "artifact_type": "timeseries",
+      "format": "json",
+      "schema_id": "google-trends-interest-over-time-v1",
+      "byte_length": 15338,
+      "sha256": "76b2c0efea4bf442ea4ca8c72e69b9cf73396efa9855c4ea9669d949cc68c2e2",
+      "layer": "raw",
+      "completeness": "complete",
+      "record_count": 262,
+      "derived_from": [
+        "20261222T134746Z-google-trends-cbx-cannabis-ja-5y-payload-json"
+      ]
+    }
+  ]
+}

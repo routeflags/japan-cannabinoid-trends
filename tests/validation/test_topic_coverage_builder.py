@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 
 import pytest
 from pathlib import Path
+import shutil
 
 from validation.cli import main
 from validation.core import validate_document
@@ -201,7 +202,7 @@ def test_catalog_adopted_counts_and_raw_only_legacy_not_adopted():
     gt_12m = [cell for cell in cells.values() if cell["attribute_id"] == "google-trends-12m"]
     gt_5y = [cell for cell in cells.values() if cell["attribute_id"] == "google-trends-5y"]
     assert sum(cell["progress_state"] == "covered" for cell in gt_12m) == 23
-    assert sum(cell["progress_state"] == "covered" for cell in gt_5y) == 47
+    assert sum(cell["progress_state"] == "covered" for cell in gt_5y) == 49
 
     query_by_id = {query["query_id"]: query for query in _query_registry()}
     for compound_id in LEGACY_12M_COMPOUNDS:
@@ -251,19 +252,23 @@ def test_catalog_adopted_counts_and_raw_only_legacy_not_adopted():
 
     # The extra CBX general queries are also not collapsed into the canonical
     # CBX cell: their 12m legacy run stays reconciliation-required and their
-    # 5y cells have no attempt.
+    # 5y cells are covered by the current-study runs.
     assert cells[
         ("compound_cbx", "google-trends", "google-trends-12m", "cbx-cannabinoid-ja")
     ]["progress_state"] == "reconciliation_required"
     assert cells[
         ("compound_cbx", "google-trends", "google-trends-12m", "cbx-cannabis-ja")
     ]["progress_state"] == "reconciliation_required"
-    assert cells[
-        ("compound_cbx", "google-trends", "google-trends-5y", "cbx-cannabinoid-ja")
-    ]["progress_state"] == "unperformed"
-    assert cells[
-        ("compound_cbx", "google-trends", "google-trends-5y", "cbx-cannabis-ja")
-    ]["progress_state"] == "unperformed"
+    for query_id, run_id in (
+        ("cbx-cannabinoid-ja", "20261222T134738Z-google-trends-cbx-cannabinoid-ja-5y"),
+        ("cbx-cannabis-ja", "20261222T134746Z-google-trends-cbx-cannabis-ja-5y"),
+    ):
+        cell = cells[
+            ("compound_cbx", "google-trends", "google-trends-5y", query_id)
+        ]
+        assert cell["progress_state"] == "covered"
+        assert [attempt["run_id"] for attempt in cell["attempts"]] == [run_id]
+        assert cell["attempts"][0]["adoption_state"] == "adopted"
 
 
 def test_youtube_seven_no_videos_and_two_partial_stay_distinct():
@@ -482,6 +487,174 @@ def test_builder_rejects_an_unsupported_study_id():
         build_topic_platform_coverage_matrix(
             REPO_ROOT, study_id="another-study"
         )
+
+
+def test_new_topic_and_shared_source_design_extend_the_matrix(tmp_path):
+    """A new topic and a new shared source design are declaration-only adds.
+
+    The builder must not treat the current 63 topics or the four current
+    platform attributes as a cap: registering an active topic adds its cells
+    under every declared design, and adding an active coverage source design
+    adds its own cells without editing the builder.
+    """
+
+    root = tmp_path / "repo"
+    study_rel = "datasets/cannabinoid-raw-collection"
+    (root / "metadata/studies").mkdir(parents=True)
+    (root / "metadata/taxonomy").mkdir(parents=True)
+    shutil.copytree(REPO_ROOT / "metadata/queries", root / "metadata/queries")
+    shutil.copy(
+        REPO_ROOT / "metadata/studies/study-registry.json",
+        root / "metadata/studies/study-registry.json",
+    )
+    shutil.copy(
+        REPO_ROOT / "metadata/taxonomy/compound-taxonomy.skos.jsonld",
+        root / "metadata/taxonomy/compound-taxonomy.skos.jsonld",
+    )
+    study = root / study_rel
+    (study / "metadata").mkdir(parents=True)
+    for name in ("query-design.json",):
+        shutil.copy(
+            REPO_ROOT / study_rel / "metadata" / name,
+            study / "metadata" / name,
+        )
+    methodology_text = (
+        REPO_ROOT / study_rel / "methodology.md"
+    ).read_text(encoding="utf-8").replace(
+        "raw-only legacy", "データなし"
+    )
+    (study / "methodology.md").write_text(methodology_text, encoding="utf-8")
+    shutil.copy(REPO_ROOT / study_rel / "README.md", study / "README.md")
+    (study / "metadata/data-catalog.json").write_text(
+        json.dumps({"entries": []}), encoding="utf-8"
+    )
+
+    registry_path = root / "metadata/queries/query-registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    registry["queries"].extend(
+        [
+            {
+                "query_id": "probe-general-ja",
+                "compound_id": "compound_probe",
+                "intent_id": "compound_general",
+                "language": "ja",
+                "canonical_text": "PROBE",
+                "status": "active",
+            },
+            {
+                "query_id": "probe-liquid-ja",
+                "compound_id": "compound_probe",
+                "intent_id": "product_liquid",
+                "language": "ja",
+                "canonical_text": "PROBE リキッド",
+                "status": "active",
+            },
+        ]
+    )
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+    taxonomy_path = root / "metadata/taxonomy/compound-taxonomy.skos.jsonld"
+    taxonomy = json.loads(taxonomy_path.read_text(encoding="utf-8"))
+    taxonomy["@graph"].append(
+        {
+            "@id": "jptr:compound-probe",
+            "@type": "skos:Concept",
+            "skos:inScheme": "jptr:compound-taxonomy",
+            "skos:broader": "jptr:compound-major",
+            "skos:prefLabel": [
+                {"@value": "Probe compound", "@language": "en"}
+            ],
+            "skos:notation": "compound_probe",
+        }
+    )
+    taxonomy_path.write_text(json.dumps(taxonomy), encoding="utf-8")
+
+    design_path = study / "metadata/query-design.json"
+    design_document = json.loads(design_path.read_text(encoding="utf-8"))
+    design_document["coverage_source_designs"].append(
+        {
+            "design_id": "probe-platform-shared-target",
+            "source_id": "probe-platform",
+            "status": "active",
+            "query_intent_id": "compound_general",
+            "coverage_unit": "query_id",
+            "design_ref": f"{study_rel}/methodology.md",
+            "rationale": "Synthetic shared source design for the extensibility check.",
+            "attributes": [
+                {
+                    "attribute_id": "probe-platform-trend",
+                    "source_timeframe": None,
+                    "observation_unit": "probe-index",
+                    "retention_state": "not_repository_retained",
+                }
+            ],
+        }
+    )
+    design_path.write_text(json.dumps(design_document), encoding="utf-8")
+
+    with (study / "methodology.md").open("a", encoding="utf-8") as handle:
+        handle.write(
+            "\n| 64 | PROBE | `compound_probe` | minor | `PROBE` | "
+            "`probe-general-ja` | `NO_DATA` | `NO_DATA` | 設計外 |\n"
+        )
+    with (study / "README.md").open("a", encoding="utf-8") as handle:
+        handle.write(
+            "\n| PROBE | `compound_probe` | `PROBE` — `probe-general-ja` | "
+            "`PROBE リキッド` — `probe-liquid-ja` | GT 12m NO_DATA・5y "
+            "NO_DATA／YouTube ✅／X 未実施 |\n"
+        )
+
+    matrix = build_topic_platform_coverage_matrix(root)
+    cells = _cells_by_key(matrix)
+    # 259 baseline cells + 4 cells for the new topic under existing designs
+    # + 66 cells for the new shared design over every active general query.
+    assert len(matrix["cells"]) == 329
+    assert (
+        "compound_probe",
+        "google-trends",
+        "google-trends-12m",
+        "probe-general-ja",
+    ) in cells
+    assert (
+        "compound_probe",
+        "google-trends",
+        "google-trends-5y",
+        "probe-general-ja",
+    ) in cells
+    assert (
+        "compound_probe",
+        "x",
+        "x-compound-general",
+        "probe-general-ja",
+    ) in cells
+    assert (
+        "compound_probe",
+        "youtube",
+        "youtube-product-liquid",
+        "probe-liquid-ja",
+    ) in cells
+    new_design_cells = [
+        cell
+        for cell in matrix["cells"]
+        if cell["source_id"] == "probe-platform"
+    ]
+    assert len(new_design_cells) == 66
+    assert all(cell["design_state"] == "in_scope" for cell in new_design_cells)
+    assert all(cell["progress_state"] == "unperformed" for cell in new_design_cells)
+    assert all(cell["attempts"] == [] for cell in new_design_cells)
+    assert (
+        "compound_cbd",
+        "probe-platform",
+        "probe-platform-trend",
+        "cbd-general-ja",
+    ) in cells
+    assert {entry["source_id"] for entry in matrix["source_design_refs"]} == {
+        "google-trends",
+        "x",
+        "youtube",
+        "probe-platform",
+    }
+    assert len({cell["compound_id"] for cell in matrix["cells"]}) == 64
 
 
 def test_cli_regenerates_the_committed_snapshot(tmp_path):

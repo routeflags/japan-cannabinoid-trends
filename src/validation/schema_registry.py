@@ -30,6 +30,9 @@ from validation.schemas.collection_run import (
     COLLECTION_RUN_SCHEMA,
 )
 from validation.schemas.coverage import COVERAGE_MANIFEST_SCHEMA
+from validation.schemas.coverage_expansion import (
+    COVERAGE_EXPANSION_CYCLE_SCHEMA,
+)
 from validation.schemas.topic_coverage import (
     TOPIC_PLATFORM_COVERAGE_CELL_SCHEMA,
     TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA,
@@ -88,6 +91,8 @@ SCHEMA_REGISTRY: dict[str, dict] = {
     # Study-level topic × source coverage snapshot (distinct from a run manifest).
     "topic-platform-coverage-v1": TOPIC_PLATFORM_COVERAGE_CELL_SCHEMA,
     "topic-platform-coverage-matrix-v1": TOPIC_PLATFORM_COVERAGE_MATRIX_SCHEMA,
+    # Derived coverage-expansion cycle disposition plan (issue #53).
+    "coverage-expansion-cycle-v1": COVERAGE_EXPANSION_CYCLE_SCHEMA,
     # G4 artifact manifest (P3-6) and artifact registry (G4 vertical slice).
     "artifact-manifest-v1": ARTIFACT_MANIFEST_SCHEMA,
     "artifact-registry-v1": ARTIFACT_REGISTRY_SCHEMA,

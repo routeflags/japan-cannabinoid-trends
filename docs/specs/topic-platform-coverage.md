@@ -79,7 +79,20 @@ timeseries contents. Each cell retains source-native units, identifiers,
 status candidates and evidence references; raw values and prose are not copied
 into the snapshot.
 
-The grid follows the source designs:
+## Source-design declarations
+
+The coverage axes are declared in
+`datasets/cannabinoid-raw-collection/metadata/query-design.json` under
+`coverage_source_designs`. Each active design names a `source_id`, a
+`query_intent_id`, and one or more attributes (`attribute_id`,
+`source_timeframe`, `observation_unit`, `retention_state`). The builder derives
+the grid and `source_design_refs` from these declarations; it does not cap the
+matrix at the current 63 topics or four attributes. Adding an active design or
+an active query adds its cells without changing the builder, while evidence
+ingestion for a new source remains a source-specific adapter. An active design
+that matches no active query fails closed.
+
+The grid follows the declared source designs:
 
 - `google-trends-12m` and `google-trends-5y`: one cell for every active
   `compound_general` query (both attributes).
@@ -110,3 +123,42 @@ represented with `adoption_state=raw_only_legacy` and
 documented outcome has no machine-readable run record, the attempt preserves
 the documented enum outcome and its evidence reference instead of fabricating
 a run ID, window or observation.
+
+## Coverage-expansion cycle plan
+
+The next cycle's dispositions are committed as
+`datasets/cannabinoid-raw-collection/metadata/plans/coverage-expansion-cycle-20261222.json`
+(`coverage-expansion-cycle-v1`). Regenerate it with
+`validation.coverage_expansion.build_coverage_expansion_cycle` or
+`python -m validation.cli build-coverage-expansion-cycle --output <path>`.
+The builder reads the same committed metadata as the matrix builder and never
+opens raw payload, result or timeseries contents; the output regenerates
+deterministically.
+
+Every cell whose `progress_state` is `reconciliation_required`,
+`reinvestigation_needed`, or `unperformed` receives exactly one disposition
+entry; covered, partial and not-applicable cells receive none. Each entry keeps
+the query-level cell identity, original `matrix_progress_state`, source
+outcomes, adoption states, observation units, retention states and evidence
+references. `resolution` is always `unresolved`: the plan never promotes
+unresolved evidence to adopted coverage and never changes the matrix. The
+dispositions distinguish:
+
+- `candidate_evidence_unresolved`: raw-only legacy evidence that still needs
+  lineage/design reconciliation through the normal adoption workflow.
+- `source_record_unverified`: a documented source-side record with no
+  machine-readable run/provenance yet.
+- `request_failure_unresolved`: request failures such as HTTP 429; they are not
+  no-result observations, zeros, or retry authorization.
+- `no_result_review_required`: `NO_DATA` / `NO_VIDEOS` outcomes stay exact and
+  require query/window/attempt review, never `observed_zero`.
+- `unperformed_in_scope`: an in-scope cell with no recorded attempt, left
+  `unplanned` until a source-specific plan and policy check exist.
+- `unresolved_requires_review`: fallback for any other unresolved cell.
+
+`planning_state` is `review_required` for reconciliation and reinvestigation
+cells, and `unplanned` for unperformed cells. `triage_phase` maps each entry to
+the reconcile phase or the review/plan phase. The plan is a disposition record,
+not collection or publication authorization; standard source workflow,
+privacy, rights, access, retention, and source-policy controls still apply
+before any collection, and publication remains a separate gate.

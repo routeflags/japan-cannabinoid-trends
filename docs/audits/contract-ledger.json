@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "generated_by": "validation.cli contract-ledger",
   "summary": {
-    "contract_count": 44,
-    "document_count": 45,
+    "contract_count": 45,
+    "document_count": 47,
     "by_kind": {
       "gate_contract": 7,
       "interface_contract": 3,
-      "schema_contract": 34
+      "schema_contract": 35
     },
     "by_owner": {
       "collection": 11,
       "contract": 7,
       "publication": 1,
-      "research": 7,
+      "research": 8,
       "storage": 4,
       "task_management": 12,
       "validation": 2
@@ -25,7 +25,7 @@
       "G4": 3,
       "G5": 4,
       "G6": 5,
-      "G7": 6,
+      "G7": 7,
       "P6": 4,
       "TM": 12
     },
@@ -187,6 +187,16 @@
       "kind": "schema_contract",
       "group": "G1",
       "owner": "collection",
+      "version": "1.0.0",
+      "declared_at": "src/validation/schemas/",
+      "enforced_by": "validation.cli validate-all",
+      "test": "tests/validation/test_schema_coverage.py"
+    },
+    {
+      "contract_id": "coverage-expansion-cycle-v1",
+      "kind": "schema_contract",
+      "group": "G7",
+      "owner": "research",
       "version": "1.0.0",
       "declared_at": "src/validation/schemas/",
       "enforced_by": "validation.cli validate-all",
@@ -571,6 +581,12 @@
       "exists": true
     },
     {
+      "path": "metadata/windows/2021-12-19_2026-12-20.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
       "path": "metadata/windows/2025-10-12_2026-10-12.json",
       "kind": "registry_document",
       "schema_contract": "temporal-window-v1",
@@ -596,6 +612,12 @@
     },
     {
       "path": "metadata/windows/2025-11-30_2026-11-29.json",
+      "kind": "registry_document",
+      "schema_contract": "temporal-window-v1",
+      "exists": true
+    },
+    {
+      "path": "metadata/windows/2025-12-21_2026-12-20.json",
       "kind": "registry_document",
       "schema_contract": "temporal-window-v1",
       "exists": true
